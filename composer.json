@@ -1,17 +1,17 @@
 {
-    "name": "laravel/laravel",
+    "name": "datacreativa/sanborns",
     "type": "project",
-    "description": "The Laravel Framework.",
+    "description": "Plataforma de lealtad para Sanborns.",
     "keywords": [
-        "framework",
-        "laravel"
+        "sanborns",
+        "datacreativa"
     ],
-    "license": "MIT",
     "require": {
         "php": "^7.1.3",
         "fideloper/proxy": "^4.0",
         "laravel/framework": "5.8.*",
-        "laravel/tinker": "^1.0"
+        "laravel/tinker": "^1.0",
+        "laravel/nova": "*"
     },
     "require-dev": {
         "beyondcode/laravel-dump-server": "^1.0",
@@ -20,6 +20,12 @@
         "mockery/mockery": "^1.0",
         "nunomaduro/collision": "^3.0",
         "phpunit/phpunit": "^7.5"
+    },
+    "repositories": {
+        "laravel/nova": {
+            "type": "path",
+            "url": "/Users/juliomtz/Desktop/nova"
+        }
     },
     "config": {
         "optimize-autoloader": true,
