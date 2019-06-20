@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Sanborns'),
 
     /*
     |--------------------------------------------------------------------------
@@ -175,6 +175,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\MacrosServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+        App\Providers\NovaServiceProvider::class,
 
     ],
 

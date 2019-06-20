@@ -2,11 +2,11 @@
 
 namespace Tests\Unit\Policies;
 
-use Illuminate\Support\Facades\Gate;
 use Tests\TestCase;
 use App\Policies\Policy;
 use App\Policies\UserEmailPolicy;
 use App\Models\{ User, UserEmail };
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class UserEmailPolicyTest extends TestCase
