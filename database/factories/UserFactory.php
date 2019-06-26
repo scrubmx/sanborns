@@ -2,9 +2,8 @@
 
 /* @var $factory \Illuminate\Database\Eloquent\Factory */
 
-use App\Models\Role;
-use App\Models\User;
 use Faker\Generator as Faker;
+use App\Models\{ User, Role };
 
 $factory->define(User::class, function (Faker $faker) {
     return [

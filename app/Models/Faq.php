@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
 class Faq extends Model
 {
     use Traits\Presentable,
-        Traits\Sluggable,
         SoftDeletes;
 
     /**

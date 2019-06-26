@@ -18,15 +18,15 @@ class CreateContestsTable extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->text('subtitle')->nullable();
-            $table->text('content')->nullable();
+            $table->text('content');
             $table->text('excerpt')->nullable();
             $table->string('web')->nullable();
-            $table->text('legal')->nullable();
+            $table->text('legal');
             $table->string('index_image')->nullable();
             $table->string('single_image')->nullable();
             $table->enum('status', ['published', 'draft', 'scheduled'])->default('published');
             $table->enum('category', ['tradicional', 'plus'])->default('tradicional');
-            $table->date('closing_at')->comment('Deadline to answer the trivia');
+            $table->date('valid_to')->comment('Deadline to answer the trivia');
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
             $table->softDeletes();

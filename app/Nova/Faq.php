@@ -44,6 +44,10 @@ class Faq extends Resource
                 ->sortable()
                 ->rules('required', 'max:255'),
 
+            Text::make('Categoria', 'category')
+                ->sortable()
+                ->onlyOnIndex(),
+
             Select::make('Categoria', 'category')->options([
                 'usuario' => 'Usuario',
                 'cuenta' => 'Cuenta',

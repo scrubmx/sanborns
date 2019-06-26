@@ -26,7 +26,7 @@ class Contest extends Model
         'web',
         'legal',
         'status',
-        'closing_at',
+        'valid_to',
         'deleted_at',
         'published_at'
     ];
@@ -36,7 +36,7 @@ class Contest extends Model
      *
      * @var array
      */
-    protected $dates = ['deleted_at', 'published_at', 'closing_at'];
+    protected $dates = ['deleted_at', 'published_at', 'valid_to'];
 
     /**
      * Return the column name to generate the slug from.
@@ -83,7 +83,7 @@ class Contest extends Model
      */
     public function scopeActive($query) : Builder
     {
-        return $query->where('closing_at', '>=', $this->freshtimestamp());
+        return $query->where('valid_to', '>=', $this->freshtimestamp());
     }
 
     /**
@@ -94,6 +94,6 @@ class Contest extends Model
      */
     public function scopeClosed(Builder $query) : Builder
     {
-        return $query->where('closing_at', '<', $this->freshtimestamp());
+        return $query->where('valid_to', '<', $this->freshtimestamp());
     }
 }

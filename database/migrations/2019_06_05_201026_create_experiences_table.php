@@ -20,12 +20,12 @@ class CreateExperiencesTable extends Migration
             $table->text('content');
             $table->text('legal');
             $table->text('excerpt');
-            $table->string('city');
-            $table->string('venue');
+            $table->string('location');
+            $table->enum('category', ['tradicional', 'plus'])->default('tradicional');
             $table->boolean('reservable')->default(0);
             $table->smallInteger('stock')->unsigned();
             $table->date('valid_to')->nullable();
-            $table->dateTime('published_at')->nullable();
+            $table->timestamp('published_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

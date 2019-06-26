@@ -46,7 +46,7 @@ class Experience extends Resource
                 ->rules('required', 'max:255'),
 
             Computed::make('Publicado', function () {
-                return $this->exists ? $this->published_at->format('F d, Y') : '—';
+                return $this->exists ? $this->published_at->format('F d Y') : '—';
             }),
 
             DateTime::make('Publicado', 'published_at')
@@ -79,10 +79,6 @@ class Experience extends Resource
 
             Trix::make('Legales', 'legal')
                 ->rules('required')
-                ->hideFromIndex(),
-
-            Textarea::make('Descripción', 'description')
-                ->sortable()
                 ->hideFromIndex(),
 
             Imgix::make('Imagen', 'index_image')

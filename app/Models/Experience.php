@@ -24,6 +24,7 @@ class Experience extends Model
         'legal',
         'stock',
         'valid_to',
+        'published_at',
     ];
 
     /**
@@ -31,7 +32,7 @@ class Experience extends Model
      *
      * @var array
      */
-    protected $dates = ['valid_to', 'deleted_at'];
+    protected $dates = ['valid_to', 'deleted_at', 'published_at'];
 
     /**
      * Return the column name to generate the slug from.

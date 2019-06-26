@@ -47,7 +47,7 @@ class Answer extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Pregunta', 'text')
+            Text::make('Respuesta', 'text')
                 ->sortable()
                 ->rules('required'),
 
