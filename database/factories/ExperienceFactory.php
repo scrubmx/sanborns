@@ -13,7 +13,7 @@ $factory->define(Experience::class, function (Faker $faker) {
         'excerpt' => $faker->text(),
         'location' => $faker->address,
         'stock' => 0,
-        'valid_to' => $faker->dateTimeBetween('-2 months', '+2 months'),
+        'valid_to' => $faker->dateTimeBetween('now', '+2 months'),
         'published_at' => $faker->dateTimeBetween('-2 months', '+2 months'),
     ];
 });

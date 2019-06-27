@@ -20,3 +20,9 @@ $factory->define(Article::class, function (Faker $faker) {
         'published_at' => $faker->dateTimeBetween('-2 months', '+2 months'),
     ];
 });
+
+$factory->state(Article::class, 'published', function (Faker $faker) {
+    return [
+        'published_at' => $faker->dateTimeBetween('-2 months', 'now')
+    ];
+});
