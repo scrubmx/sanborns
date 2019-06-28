@@ -1,8 +1,36 @@
-// Fonts
-@import url('https://fonts.googleapis.com/css?family=Nunito');
+@charset "utf-8";
 
-// Variables
-@import 'variables';
+@import "variables";
 
-// Bootstrap
-@import '~bootstrap/scss/bootstrap';
+@import "~bootstrap/scss/bootstrap.scss";
+@import "~font-awesome/scss/font-awesome";
+@import "~slick-carousel/slick/slick.scss";
+@import "~sweetalert/dev/sweetalert";
+
+@import "general";
+
+@import "animations";
+@import "box";
+@import "buttons";
+@import "carousel";
+@import "forms";
+@import "icons";
+@import "images";
+@import "links";
+@import "lists";
+@import "loaders";
+@import "pagination";
+@import "type";
+
+@import "regions/alerts";
+@import "regions/featured";
+@import "regions/footer";
+@import "regions/header";
+@import "regions/modals";
+@import "regions/navbar";
+@import "regions/register";
+@import "regions/sidebar";
+
+@import "pages/home";
+@import "pages/legal";
+@import "pages/single";

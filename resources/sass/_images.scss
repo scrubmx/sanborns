@@ -1,0 +1,347 @@
+.image-bg {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.navbar-brand img {
+  height: 100%;
+  width: 200px;
+}
+
+.image-featured {
+  border-radius: $border-radius * 2;
+  position: relative;
+  width: 100%;
+  @include media-breakpoint-up(gt) {
+    height: 215px;
+  }
+  @include media-breakpoint-between(lg, xl) {
+    height: 155px;
+  }
+  @include media-breakpoint-between(sm, md) {
+    height: 200px;
+  }
+  @include media-breakpoint-down(xs) {
+    height: 250px;
+  }
+}
+
+.image-featured--lg {
+  border-radius: $border-radius * 2;
+  position: relative;
+  width: 100%;
+  @include media-breakpoint-up(xg) {
+    height: 300px;
+  }
+  @include media-breakpoint-only(gt) {
+    height: 250px;
+  }
+  @include media-breakpoint-between(sm, xl) {
+    height: 210px;
+  }
+  @include media-breakpoint-down(xs) {
+    height: 250px;
+  }
+}
+
+.image-contest-featured {
+  border-radius: $border-radius;
+  height: 100%;
+  position: relative;
+  width: 100%;
+  @include media-breakpoint-up(md) {
+    min-height: 430px;
+  }
+  @include media-breakpoint-down(sm) {
+    min-height: 270px;
+  }
+}
+
+.image-benefit {
+  border-radius: $border-radius;
+  object-fit: cover;
+  @include media-breakpoint-up(lg) {
+    width: 100%;
+  }
+  @include media-breakpoint-between(sm, md) {
+    display: block;
+    margin: 0 auto;
+    width: 50%;
+  }
+  @include media-breakpoint-down(xs) {
+    width: 100%;
+  }
+}
+
+.image-experience-show {
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-single {
+  border-radius: $border-radius;
+  width: 100%;
+}
+
+.image--error {
+  @include media-breakpoint-up(lg) {
+    width: 680px;
+  }
+  @include media-breakpoint-down(md) {
+    width: 100%;
+  }
+}
+
+.image-account {
+  width: 35px;
+  @include media-breakpoint-only(lg) {
+    width: 20px;
+  }
+}
+
+.magazine__single-content img {
+  border-radius: $border-radius;
+  display: block;
+  height: auto;
+  margin: 0 auto $spacer;
+  max-width: 100%;
+}
+
+.account--membership-image {
+  object-fit: cover;
+  width: 100%;
+  @include media-breakpoint-up(xg) {
+    height: 140px;
+  }
+  @include media-breakpoint-only(gt) {
+    height: 110px;
+  }
+  @include media-breakpoint-between(sm, xl) {
+    height: 90px;
+  }
+  @include media-breakpoint-down(xs) {
+    height: 120px;
+  }
+}
+
+.modal__container--image {
+  height: auto;
+  width: 40%;
+  @include media-breakpoint-down(sm) {
+    width: 90%;
+  }
+}
+
+.ticket--movie-icon {
+  width: 35px;
+}
+
+.footer--logo-image {
+  @include media-breakpoint-up(xl) {
+    width: 170px;
+  }
+  @include media-breakpoint-only(lg) {
+    width: 150px;
+  }
+  @include media-breakpoint-down(md) {
+    width: 140px;
+  }
+}
+
+.contests--image-modal {
+  height: 130px;
+  @include media-breakpoint-up(sm) {
+    margin-left: 10%;
+    width: 80%;
+  }
+  @include media-breakpoint-down(xs) {
+    margin-left: 50%;
+    max-width: 340px;
+    transform: translateX(-50%);
+    width: 100%;
+  }
+}
+
+.carousel--image {
+  border-radius: $border-radius * 2;
+  position: relative;
+  width: 100%;
+  @include media-breakpoint-up(gt) {
+    height: 470px;
+  }
+  @include media-breakpoint-between(md, xl) {
+    height: 350px;
+  }
+  @include media-breakpoint-only(sm) {
+    height: 200px;
+  }
+  @include media-breakpoint-down(xs) {
+    height: 230px;
+  }
+}
+
+.tickets--image {
+  border-radius: $border-radius * 2;
+  object-fit: cover;
+  width: 100%;
+  @include media-breakpoint-up(gt) {
+    height: 480px;
+  }
+  @include media-breakpoint-between(md, xl) {
+    height: 400px;
+  }
+  @include media-breakpoint-down(sm) {
+    height: 250px;
+  }
+}
+
+.article--image-responsive {
+  @include media-breakpoint-up(gt) {
+    height: 600px;
+    object-fit: cover;
+  }
+}
+
+.login--image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+  @include media-breakpoint-up(md) {
+    border-bottom-left-radius: $border-radius + .3;
+    border-top-left-radius: $border-radius + .3;
+  }
+}
+
+.message--cookies-close {
+  position: absolute;
+  right: 15px;
+  @include media-breakpoint-up(lg) {
+    top: -8px;
+  }
+  @include media-breakpoint-only(md) {
+    top: 10px;
+  }
+  @include media-breakpoint-down(sm) {
+    top: -20px;
+  }
+
+  .svg {
+    border: 2px solid $white;
+    border-radius: 50%;
+    @include media-breakpoint-up(md) {
+      width: 60px;
+    }
+    @include media-breakpoint-down(sm) {
+      width: 35px;
+    }
+  }
+}
+
+.carousel--image-about {
+  position: relative;
+  width: 100%;
+  @include media-breakpoint-up(md) {
+    height: 450px;
+  }
+  @include media-breakpoint-down(sm) {
+    height: 300px;
+  }
+}
+
+.about--image-benefits {
+  border-radius: $border-radius;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: $spacer;
+  width: 100%;
+  @include media-breakpoint-up(xg) {
+    min-height: 465px;
+  }
+  @include media-breakpoint-only(gt) {
+    min-height: 487px;
+  }
+  @include media-breakpoint-only(xl) {
+    min-height: 438px;
+  }
+  @include media-breakpoint-only(lg) {
+    min-height: 480px;
+  }
+  @include media-breakpoint-down(md) {
+    height: 350px;
+  }
+}
+
+.landing__message-image {
+  background-image: url("/images/home_texture.png"),url("/images/home_texture.png");
+  background-position: 0,100%;
+  background-repeat: no-repeat;
+  margin-top: $spacer * 3;
+  @include media-breakpoint-up(md) {
+    background-size: calc(50% + 1px);
+    padding: $spacer * 3;
+  }
+  @include media-breakpoint-down(sm) {
+    background-size: cover;
+    padding: $spacer-md;
+  }
+}
+
+.alert--image {
+  margin-left: 50%;
+  transform: translateX(-50%);
+  width: 55px;
+}
+
+.alert--image-trivia {
+  width: 40px;
+}
+
+.image__movie--brand {
+  @include media-breakpoint-up(gt) {
+    margin-bottom: $spacer * 1.5;
+    width: 350px;
+  }
+  @include media-breakpoint-down(xl) {
+    margin-bottom: $spacer / 2;
+  }
+  @include media-breakpoint-between(md, xl) {
+    width: 220px;
+  }
+  @include media-breakpoint-only(sm) {
+    width: 190px;
+  }
+  @include media-breakpoint-down(xs) {
+    width: 160px;
+  }
+}
+
+.image__movie--soldout {
+  @include media-breakpoint-up(gt) {
+    width: 135px;
+  }
+  @include media-breakpoint-between(md, xl) {
+    width: 100px;
+  }
+  @include media-breakpoint-up(sm) {
+    margin-right: $spacer;
+  }
+  @include media-breakpoint-only(sm) {
+    width: 65px;
+  }
+  @include media-breakpoint-down(xs) {
+    margin-bottom: $spacer / 2;
+    width: 50px;
+  }
+}
+
+.logo--subscription {
+  margin-bottom: $spacer + 2;
+  @include media-breakpoint-up(md) {
+    width: 35%;
+  }
+  @include media-breakpoint-down(sm) {
+    width: 65%;
+  }
+}

@@ -1,17 +1,46 @@
-window._ = require('lodash');
 
-/**
- * We'll load jQuery and the Bootstrap jQuery plugin which provides support
- * for JavaScript based Bootstrap features such as modals and tabs. This
- * code may be modified to fit the specific needs of your application.
+/*
+ |--------------------------------------------------------------------------
+ | Lodash
+ |--------------------------------------------------------------------------
+ |
+ | Lodash is a general purpose library which provides utility functions to
+ | solve common programming tasks like manipulating strings, arrays and
+ | objects using an elegant syntax while still being very performant.
+ |
  */
 
-try {
-    window.Popper = require('popper.js').default;
-    window.$ = window.jQuery = require('jquery');
+window._ = require('lodash');
 
-    require('bootstrap');
-} catch (e) {}
+/*
+ |--------------------------------------------------------------------------
+ | Global jQuery Instance
+ |--------------------------------------------------------------------------
+ |
+ | We'll load jQuery and the Bootstrap jQuery plugin which provides support
+ | for JavaScript based Bootstrap features such as modals and tabs. This
+ | code may be modified to fit the specific needs of your application.
+ |
+ */
+window.Popper = require('popper.js').default;
+
+window.$ = window.jQuery = require('jquery');
+
+/*
+ |--------------------------------------------------------------------------
+ | Twitter Bootstrap
+ |--------------------------------------------------------------------------
+ |
+ | Here we can require only the specific twitter bootstrap components that
+ | our application is going to use, this way we don't include the whole
+ | library and we reduce the file size of our final javascript file.
+ |
+ | Available: "affix", "alert", "button", "carousel", "collapse", "dropdown"
+ |            "modal", "popover", "scrollspy", "tab", "tooltip"
+ |
+ */
+
+require('bootstrap/dist/js/bootstrap.bundle.js');
 
 /**
  * We'll load the axios HTTP library which allows us to easily issue requests
@@ -49,7 +78,5 @@ if (token) {
 
 // window.Echo = new Echo({
 //     broadcaster: 'pusher',
-//     key: process.env.MIX_PUSHER_APP_KEY,
-//     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
-//     encrypted: true
+//     key: 'your-pusher-key'
 // });

@@ -1,47 +1,25 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
-
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('password.email') }}">
-                        @csrf
-
-                        <div class="form-group row">
-                            <label for="email" class="col-md-4 col-form-label text-md-right">{{ __('E-Mail Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Send Password Reset Link') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+<div class="recover-form d-none">
+    <form action="/password/email" method="POST">
+        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+        <h5 class="text-primary-light mb-2">¿Olvidaste tu contaseña?</h5>
+        <p class="text-medium text-secondary">Escribe tu correo electrónico y te enviaremos un mensaje que te dirá cómo recuperarla</p>
+        <div class="form-group py-3">
+            <label for="email" class="custom-label">Escribe tu correo electrónico y te enviaremos las instrucciones</label>
+            <div class="login-form--icons position-relative">
+                <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                <input type="email" class="custom-input" name="email" value="{{ old('email') }}" placeholder="Escribe tu correo electrónico">
             </div>
         </div>
-    </div>
+        <button id="recover-message" type="submit" class="btn btn-primary" data-loading-text="Un momento por favor...">Restablecer contraseña</button>
+    </form><!--.recover-form-->
 </div>
-@endsection
+
+<!--Message to show after recover password email has been sent -->
+<div class="recover-message text-center d-none mt-4 mt-md-0">
+    <div class="icon__container">
+        <i class="fa fa-envelope gray-light" aria-hidden="true"></i>
+    </div>
+    <h5 class="text-primary-light mt-4 pt-3">Revisa tu correo electrónico para reactivar tu contraseña</h5>
+    <p class="text-medium text-secondary pb-md-4 pb-3">¡Sigue las instrucciones que te enviamos para restablecer la contraseña!</p>
+    <a href="/" class="btn btn-primary btn-lg">Regresar al inicio</a>
+</div> <!--.recover-message-->

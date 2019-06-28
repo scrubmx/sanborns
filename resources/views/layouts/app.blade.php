@@ -1,80 +1,79 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta http-equiv="content-language" content="es-MX">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
 
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+        <!-- CSRF Token -->
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+        <meta name="description" content="{{ $metadata->description ?? 'La más completa aplicación para disfrutar de grandes beneficios.' }}">
 
-    <!-- Scripts -->
-    <script src="{{ asset('js/app.js') }}" defer></script>
+        <title>Círculo Plus Sanborns» {{ $metadata->title ?? 'Círculo Plus Sanborns' }}</title>
 
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+        <!-- facebook -->
+        <meta property="og:title" content="Círculo Plus Sanborns» {{ $metadata->title ?? 'Círculo Plus Sanborns' }}">
+        <meta property="og:type" content="article">
+        <meta property="og:url" content="{{ request()->url() }}">
+        <meta property="og:image" content="{{ $metadata->image ?? 'https://circuloplussanborns.com/images/logo.svg' }}">
+        <meta property="og:description" content="{{ $metadata->description ?? 'La más completa aplicación para disfrutar de grandes beneficios.' }}">
 
-    <!-- Styles -->
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-</head>
-<body>
-    <div id="app">
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-            <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
-                    {{ config('app.name', 'Laravel') }}
-                </a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+        <!-- twitter -->
+        <meta name="twitter:card" content="{{ $metadata->title ?? 'Círculo Plus Sanborns» Círculo Plus Sanborns' }}">
+        <meta name="twitter:site" content="@sanborns">
+        <meta name="twitter:title" content="{{ $metadata->title ?? 'Círculo Plus Sanborns» Círculo Plus Sanborns' }}">
+        <meta name="twitter:description" content="{{ $metadata->description ?? 'La más completa aplicación para disfrutar de grandes beneficios.' }}">
+        <meta name="twitter:creator" content="@sanborns">
+        <meta name="twitter:image:src" content="{{ $metadata->image ?? 'https://circuloplussanborns.com/images/logo.svg' }}">
 
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav mr-auto">
+        <!-- google+ -->
+        <meta itemprop="name" content="{{ $metadata->title ?? 'Círculo Plus Sanborns» Círculo Plus Sanborns' }}">
+        <meta itemprop="description" content="{{ $metadata->description ?? 'La más completa aplicación para disfrutar de grandes beneficios.' }}">
+        <meta itemprop="image" content="{{ $metadata->image ?? 'https://circuloplussanborns.com/images/logo.svg' }}">
 
-                    </ul>
+        <!-- favicon -->
+        <link rel="icon" type="image/png" href="/images/favicon.png">
 
-                    <!-- Right Side Of Navbar -->
-                    <ul class="navbar-nav ml-auto">
-                        <!-- Authentication Links -->
-                        @guest
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                            </li>
-                            @if (Route::has('register'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                                </li>
-                            @endif
-                        @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }} <span class="caret"></span>
-                                </a>
+        <!-- styles -->
+        <link href="/css/app.css" rel="stylesheet">
 
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        {{ __('Logout') }}
-                                    </a>
+        <!-- scripts -->
+        @include('layouts.partials._analytics')
+    </head>
+    <body>
+        <div id="app">
 
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                                        @csrf
-                                    </form>
-                                </div>
-                            </li>
-                        @endguest
-                    </ul>
-                </div>
-            </div>
-        </nav>
+        @include('layouts.partials._navigation')
 
-        <main class="py-4">
+        <div class="main-container">
             @yield('content')
-        </main>
-    </div>
-</body>
+        </div>
+
+        @include('layouts.partials._footer')
+
+        </div><!-- #app -->
+
+        <!-- Scripts -->
+        @if(request()->is('registro') ? 'active' : '')
+            <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+            <script type="text/javascript" src="https://openpay.s3.amazonaws.com/openpay.v1.min.js"></script>
+            <script>
+                window.openpayKeys = <?php echo json_encode([
+                    'id' => config('services.openpay.id'),
+                    'publicKey' => config('services.openpay.public'),
+                    'sandbox' => config('services.openpay.sandbox')
+                ]); ?>
+            </script>
+        @endif
+
+        <script src="{{ asset('js/app.js') }}"></script>
+
+        @include('layouts.partials._modals')
+
+        @include('layouts.partials._messages')
+
+        @include('layouts.partials._alerts')
+    </body>
 </html>

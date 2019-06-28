@@ -1,0 +1,103 @@
+.carousel__container--text {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  text-align: center;
+  z-index: 1;
+  @include media-breakpoint-up(md) {
+    padding: $spacer;
+    width: 70%;
+  }
+  @include media-breakpoint-down(sm) {
+    padding: $spacer-xs;
+    width: 100%;
+  }
+}
+
+.carousel__container {
+  display: flex;
+  height: 100%;
+  justify-content: center;
+}
+
+.carousel-control {
+  align-items: center;
+  background-color: $success;
+  border-radius: 50%;
+  display: flex;
+  height: 60px;
+  justify-content: center;
+  width: 60px;
+}
+
+.carousel-control img {
+  width: 30px;
+  height: 30px;
+}
+
+.carousel-control-left {
+  transform: rotate(180deg);
+}
+
+.custom-carousel-indicators {
+  @include media-breakpoint-up(xg) {
+    left: -65px;
+  }
+  @include media-breakpoint-only(gt) {
+    left: -38px;
+  }
+  @include media-breakpoint-only(xl) {
+    left: -50px;
+  }
+  @include media-breakpoint-only(lg) {
+    left: -38px;
+  }
+  @include media-breakpoint-up(lg) {
+    flex-direction: column;
+    margin: 0;
+    right: unset;
+    top: 0;
+  }
+  @include media-breakpoint-down(md) {
+    bottom: -60px;
+  }
+
+  li {
+    border-bottom: 5px solid transparent;
+    cursor: pointer;
+    height: 4px;
+    @include media-breakpoint-down(md) {
+      width: 45px;
+    }
+
+    &.active {
+      @include media-breakpoint-up(lg) {
+        width: 20px;
+      }
+      background-color: red;
+    }
+
+    &:not(.active) {
+      @include media-breakpoint-up(lg) {
+        width: 10px;
+        opacity: 1;
+      }
+      background-color: black;
+    }
+  }
+}
+
+.carousel-indicators li {
+  @include media-breakpoint-down(sm) {
+    height: 15px;
+  }
+}
+
+.carousel__container--bg {
+  background-color: rgba($black, .3);
+  height: 100%;
+  position: absolute;
+  width: 100%;
+}

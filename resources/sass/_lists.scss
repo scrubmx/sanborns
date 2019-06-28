@@ -1,0 +1,365 @@
+.list-group {
+  color: $gray-600;
+
+  .list-group-item {
+    border-color: lighten($primary-light, 30%);
+    padding-left: 0;
+    padding-right: 0;
+    @include media-breakpoint-down(md) {
+      background-color: transparent;
+    }
+  }
+}
+
+.tablist-account {
+
+  li {
+    @include media-breakpoint-up(sm) {
+      padding: 5px 10px;
+    }
+    @include media-breakpoint-down(xs) {
+      padding: 5px;
+    }
+
+    &:after {
+      color: $gray-600;
+      content: '/';
+      margin-left: 10px;
+    }
+
+    &:last-child:after {
+      content: '';
+    }
+
+    a.active {
+      color: $primary-light;
+      text-decoration: underline;
+    }
+  }
+  @include media-breakpoint-down(xs) {
+    min-width: 375px;
+    padding-right: 15px;
+  }
+}
+
+.tablist-account-container {
+  @include media-breakpoint-down(xs) {
+    height: 30px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
+.account-record--container {
+  @include media-breakpoint-down(xs) {
+    overflow: auto;
+
+    > div {
+      min-width: 576px;
+    }
+  }
+}
+
+.tablist-account-record {
+  background-color: $body-bg;
+  padding: 0 10px;
+
+  a {
+    color: black;
+    @include media-breakpoint-down(xs) {
+      padding: .5rem;
+    }
+  }
+
+  a.active {
+    border-bottom: 3px solid $primary;
+  }
+}
+
+.list__benefit--container {
+  @include media-breakpoint-down(md) {
+    overflow: auto;
+  }
+}
+
+.list__benefit--categories,
+.list__articles--categories,
+.list__legals--categories {
+  display: flex;
+  font-size: 0;
+  @include media-breakpoint-up(lg) {
+    justify-content: flex-start;
+  }
+  @include media-breakpoint-down(md) {
+    justify-content: space-between;
+    padding-right: 15px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  a {
+    border-radius: 30px;
+    display: inline-block;
+    font-size: $font-size-base;
+    padding: $spacer-xs $spacer;
+    position: relative;
+    @include media-breakpoint-up(lg) {
+      margin: 0 10px;
+    }
+    @include media-breakpoint-only(md) {
+      margin: 0 5px;
+    }
+  }
+
+  li:first-of-type > a {
+    margin-left: 0;
+  }
+
+  a:not(.active) {
+    background-color: lighten($gray-200, 3%);
+    color: $warning;
+  }
+
+  a.active {
+    background-color: lighten($primary, 38%);
+  }
+}
+
+.list__articles--categories {
+  @include media-breakpoint-down(md) {
+    width: 650px;
+  }
+}
+
+.list__benefit--categories {
+  @include media-breakpoint-down(md) {
+    width: 350px;
+  }
+}
+
+.list__legals--categories {
+  @include media-breakpoint-down(md) {
+    width: 440px;
+  }
+}
+
+.list__home--links {
+  @include media-breakpoint-between(sm, lg) {
+    margin-left: 30px;
+    text-align: right;
+    width: 285px;
+  }
+  @include media-breakpoint-up(sm) {
+    padding-right: 15px;
+  }
+
+  a {
+    border-radius: 30px;
+    display: inline-block;
+    font-size: $font-size-base;
+    padding: $spacer-xs $spacer;
+    position: relative;
+  }
+
+  a:not(.active) {
+    background-color: lighten($gray-200, 3%);
+    color: $warning;
+  }
+
+  a.active {
+    background-color: lighten($primary, 38%);
+  }
+}
+
+.list-item--description {
+  padding: $spacer-xs $spacer $spacer-xs $spacer + 10;
+  position: relative;
+
+  &::before {
+    content: '';
+    height: 16px;
+    left: 0;
+    position: absolute;
+    width: 16px;
+    @include media-breakpoint-up(gt) {
+      top: 15px;
+    }
+    @include media-breakpoint-down(xl) {
+      top: 11px;
+    }
+  }
+
+  &-date::before {
+   background: url("/images/icons/calendar.svg") no-repeat;
+  }
+
+  &-address::before {
+    background: url("/images/icons/place.svg") no-repeat;
+  }
+}
+
+.nav-tablist {
+
+  nav {
+    display: flex;
+    margin-bottom: $spacer;
+    @include media-breakpoint-down(sm) {
+      justify-content: center;
+    }
+
+    > div {
+      @include media-breakpoint-down(sm) {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  }
+
+  nav a {
+    border-radius: 30px;
+    font-weight: 400;
+    padding: $spacer-xs $spacer;
+    position: relative;
+    @include media-breakpoint-up(md) {
+      margin-right: $spacer-sm;
+    }
+    @include media-breakpoint-down(sm) {
+      margin-bottom: $spacer-sm;
+    }
+
+    &:not(.active) {
+      background-color: lighten($gray-200, 3%);
+      color: $warning;
+    }
+
+    &.active {
+      background-color: lighten($primary, 38%);
+    }
+  }
+}
+
+.contest__list > div:not(:first-of-type) > div {
+  border-top: 1px solid $gray-300;
+  margin-top: $spacer;
+  padding-top: $spacer;
+}
+
+.account__benefits > div:nth-of-type(odd) .account__benefits-container {
+  background-color: lighten($gray-100, 2%);
+}
+
+.account__benefits-container {
+  border-radius: 5px;
+  color: $gray-600;
+  font-size: $font-size-sm;
+  padding: 15px;
+
+  > div {
+    display: inline-block;
+    padding: 0 10px;
+    vertical-align: middle;
+  }
+
+  div:first-of-type {
+    @include media-breakpoint-up(lg) {
+      width: 15%;
+    }
+    @include media-breakpoint-only(md) {
+      width: 30%;
+    }
+    @include media-breakpoint-only(sm) {
+      width: 25%;
+    }
+    @include media-breakpoint-down(xs) {
+      width: 100%;
+    }
+  }
+
+  div:nth-of-type(2) {
+    @include media-breakpoint-up(lg) {
+      width: 25%;
+    }
+    @include media-breakpoint-only(md) {
+      width: 33%;
+    }
+    @include media-breakpoint-only(sm) {
+      width: 29%;
+    }
+    @include media-breakpoint-down(xs) {
+      margin: $spacer / 2 0;
+      width: 100%;
+    }
+  }
+
+  div:nth-of-type(3) {
+    @include media-breakpoint-up(md) {
+      width: 15%;
+    }
+    @include media-breakpoint-only(sm) {
+      width: 18%;
+    }
+    @include media-breakpoint-down(xs) {
+      text-align: center;
+      width: 48%;
+    }
+  }
+
+  div:nth-of-type(4) {
+    @include media-breakpoint-up(lg) {
+      width: 15%;
+    }
+    @include media-breakpoint-only(md) {
+      width: 20%;
+    }
+    @include media-breakpoint-only(sm) {
+      width: 25%;
+    }
+    @include media-breakpoint-down(xs) {
+      text-align: center;
+      width: 50%;
+    }
+  }
+
+  div:nth-of-type(5) {
+    @include media-breakpoint-up(lg) {
+      width: 30%;
+    }
+    @include media-breakpoint-down(md) {
+      display: block;
+      margin-top: $spacer;
+    }
+  }
+}
+
+.account-subcription__list {
+  padding: 0 15px;
+
+  > div:nth-of-type(2) {
+    background-color: lighten($gray-100, 2%);
+    border-radius: 5px;
+  }
+
+  p {
+    @include media-breakpoint-up(md) {
+      margin: 25px 0;
+    }
+    @include media-breakpoint-down(sm) {
+      font-weight: bold;
+      margin-bottom: $spacer / 4;
+
+      span {
+        font-weight: 300;
+      }
+    }
+  }
+
+  > div {
+    @include media-breakpoint-down(sm) {
+      padding: 15px 0;
+
+      > div:last-of-type p {
+        margin: 0;
+      }
+    }
+  }
+}

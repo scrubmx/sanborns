@@ -1,19 +1,260 @@
-// Body
-$body-bg: #f8fafc;
+/*
+|--------------------------------------------------------------------------
+| Colors
+|--------------------------------------------------------------------------
+*/
 
-// Typography
-$font-family-sans-serif: 'Nunito', sans-serif;
-$font-size-base: 0.9rem;
-$line-height-base: 1.6;
+$primary:                              #EA212E;
+$primary-dark:                         #BA212C;
+$primary-light:                        #FE0330;
+$secondary:                            #3D5B6D;
+$secondary-light:                      #607A88;
+$success:                              #2F2F2F;
+$info:                                 #98A0A6;
+$info-light:                           #67AFFF;
+$warning:                              #646464;
+$danger:                               #979595;
+$status:                               #E6F7F6;
+$shadow-color:                         #798186;
 
-// Colors
-$blue: #3490dc;
-$indigo: #6574cd;
-$purple: #9561e2;
-$pink: #f66d9b;
-$red: #e3342f;
-$orange: #f6993f;
-$yellow: #ffed4a;
-$green: #38c172;
-$teal: #4dc0b5;
-$cyan: #6cb2eb;
+$white:                                #FFFFFF;
+$light:                                #F8F8F8;
+$green-light:                          #47DFBA;
+$gray-100:                             #F2F2F2;
+$gray-200:                             #EAE7E7;
+$gray-300:                             #DEE2E6;
+$gray-400:                             #CED4DA;
+$gray-500:                             #ADB5BD;
+$gray-600:                             #6C757D;
+$gray-700:                             #495057;
+$gray-800:                             #343A40;
+$gray-900:                             #212529;
+$black:                                #000000;
+
+$body-bg:                              $white;
+$body-color:                           $success;
+
+$link-color:                           $primary-light;
+$link-decoration:                      none;
+$link-hover-color:                     darken($link-color, 15%);
+$link-hover-decoration:                none;
+
+$brand-facebook:                       #3B5998;
+$brand-facebook-dark:                  darken($brand-facebook, 5%);
+
+$brand-twitter:                        #1DCAFF;
+$brand-twitter-dark:                   darken($brand-twitter, 5%);
+
+$brand-movie:                          #0E5AA5;
+
+$box-shadow:                           0 1px 4px 0 rgba($black, 0.14);
+$box-shadow-lg:                        0 1px 8px 1px rgba($black, 0.2);
+
+
+/*
+|--------------------------------------------------------------------------
+| Icons
+|--------------------------------------------------------------------------
+*/
+
+// override font path from node_modules/font-awesome/scss/_variables.scss
+$fa-font-path:                         "/fonts/vendor/font-awesome/";
+
+/*
+|--------------------------------------------------------------------------
+| Typography
+|--------------------------------------------------------------------------
+*/
+
+$fonts:
+  'Light' 200,
+  'Regular' 300,
+  'Medium' 400,
+  'DemiBold' 500,
+  'Bold' 600,
+  'ExtraBold' 700,
+  'Heavy' 800;
+
+@each $weight in $fonts {
+  @font-face {
+    font-display: block;
+    font-family: 'GreycliffCF';
+    font-weight: nth($weight, 2);
+    src: url('/fonts/GreycliffCF/GreycliffCF-#{nth($weight, 1)}.otf') format('opentype');
+  }
+}
+
+$font-family-sans-serif:               'GreycliffCF', sans-serif;
+
+$font-weight-light:                    200;
+$font-weight-normal:                   300;
+$font-weight-bold:                     500;
+$font-weight-bolder:                   700;
+
+$headings-font-weight:                 600;
+$headings-color:                       $secondary;
+$headings-margin-bottom:               20px;
+
+$line-height-base:                     1.2;
+
+$blockquote-border-color:              $primary-light;
+
+
+/*
+|--------------------------------------------------------------------------
+| Buttons
+|--------------------------------------------------------------------------
+*/
+
+$btn-border-radius:                    30px;
+$btn-border-radius-lg:                 30px;
+$btn-border-radius-sm:                 30px;
+
+$btn-font-size-sm:                     .9rem;
+$btn-padding-y-sm:                     5px;
+$btn-padding-x-sm:                     20px;
+
+$btn-font-size:                        .9rem;
+$btn-padding-y:                        7px;
+$btn-padding-x:                        30px;
+
+$btn-font-size-lg:                     .9rem;
+$btn-padding-y-lg:                     5px;
+$btn-padding-x-lg:                     35px;
+
+
+/*
+|--------------------------------------------------------------------------
+| Spacing
+|--------------------------------------------------------------------------
+*/
+
+$spacer:                               20px;
+$spacer-xs:                            10px;
+$spacer-sm:                            15px;
+$spacer-md:                            ($spacer + 10px);
+$spacer-lg:                            ($spacer * 2);
+
+
+/**
+* ------------------------------------------------------------------------
+* Navbar
+* ------------------------------------------------------------------------
+*/
+
+$navbar-light-color:                $secondary-light;
+$navbar-light-active-color:         $primary;
+
+$navbar-padding-y:                  0;
+
+
+/*
+|--------------------------------------------------------------------------
+| Forms
+|--------------------------------------------------------------------------
+*/
+
+$input-color:                          $gray-600;
+$input-height:                         45px;
+$input-border:                         $gray-300;
+$input-border-color:                   $gray-300;
+$input-border-width:                   1px;
+$input-bg:                             $white;
+
+$input-focus-border-color:             $primary;
+$input-focus-box-shadow:               0 0 0 0.2rem rgba($primary-light, .15);
+
+$input-placeholder-color:              $gray-400;
+
+$custom-select-color:                  $input-color;
+$custom-select-bg:                     $input-bg;
+
+$border-width:                         2px;
+
+
+/*
+|--------------------------------------------------------------------------
+| Modals
+|--------------------------------------------------------------------------
+*/
+
+$modal-backdrop-bg:                    $white;
+
+$modal-header-border-width:            0;
+$modal-footer-border-width:            0;
+
+$modal-content-border-radius:          0;
+$modal-content-border-color:           $gray-300;
+$modal-content-border-width:           1px;
+
+
+/*
+|--------------------------------------------------------------------------
+| Pagination
+|--------------------------------------------------------------------------
+*/
+
+$pagination-padding-y:                 .8rem;
+$pagination-padding-x:                 1.25rem;
+$pagination-color:                     $info;
+$pagination-border-color:              $gray-200;
+$pagination-hover-color:               $warning;
+$pagination-hover-bg:                  $gray-100;
+$pagination-active-bg:                 $secondary;
+$pagination-active-border-color:       $secondary-light;
+$pagination-focus-box-shadow:          none;
+
+
+/*
+|--------------------------------------------------------------------------
+| Carousel
+|--------------------------------------------------------------------------
+*/
+
+$carousel-indicator-spacer:            12px;
+$carousel-indicator-width:             65px;
+$carousel-control-width:               10%;
+
+
+/*
+|--------------------------------------------------------------------------
+| Alerts
+|--------------------------------------------------------------------------
+*/
+
+$alert-padding-y:                      1.25rem;
+$alert-margin-bottom:                  0;
+$alert-border-width:                   1px;
+
+
+/*
+|--------------------------------------------------------------------------
+| Grid breakpoints
+|--------------------------------------------------------------------------
+*/
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  gt: 1300px,
+  xg: 1700px
+) !default;
+
+
+/*
+|--------------------------------------------------------------------------
+| Grid containers
+|--------------------------------------------------------------------------
+*/
+
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  gt: 1270px,
+  xg: 1570px
+) !default;

@@ -1,0 +1,49 @@
+.loader {
+  box-shadow: inset 0 0 0 15px $primary;
+  display: none;
+  height: 100px;
+  margin: 35px auto;
+  position: relative;
+  transform: translateZ(0);
+  width: 100px;
+
+  &::before,
+  &::after,
+  & {
+    border-radius: 50%;
+  }
+
+  &::before,
+  &::after {
+    animation: load 1.5s infinite ease;
+    background: $gray-100;
+    content: '';
+    height: 104%;
+    position: absolute;
+    top: -2%;
+    width: 52%;
+  }
+
+  &::before {
+    animation-delay: 1125ms;
+    border-radius: 50px 0 0 50px;
+    left: 0;
+    transform-origin: 100%;
+  }
+
+  &::after {
+    border-radius: 0 50px 50px 0;
+    left: 50%;
+    transform-origin: 0 50%;
+  }
+}
+
+@keyframes load {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
