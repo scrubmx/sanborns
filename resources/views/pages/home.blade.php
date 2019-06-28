@@ -50,7 +50,7 @@
                                 <div class="home__item-user px-3 px-sm-4">
                                     <h2>¿Quieres ser parte de Círculo Plus Sanborns?</h2>
                                     <p class="mb-3">Escríbenos estos datos y nosotros te contactaremos para informarte los pasos a seguir.</p>
-                                    <form action="{{ route('newsletter.store') }}" method="POST">
+                                    <form action="#" method="POST">
                                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                         <div class="form-row home__newsletter-container">
                                             <div class="col">

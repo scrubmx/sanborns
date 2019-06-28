@@ -11,9 +11,8 @@
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/* @var \Illuminate\Routing\Router $router */
+$router->get('/', 'HomeController@index')->name('home');
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +20,15 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 
-$router->get('login', 'Auth\LoginController@showLoginForm')->name('login');
+Auth::routes();
 
-Route::get('/home', 'HomeController@index')->name('home');
+
+/*
+|--------------------------------------------------------------------------
+| Pages
+|--------------------------------------------------------------------------
+*/
+
+$router->get('aviso-de-privacidad', 'PageController@privacy')->name('privacy');
+$router->get('terminos-y-condiciones', 'PageController@term')->name('term');
+$router->get('preguntas-frecuentes', 'PageController@faq')->name('faq');

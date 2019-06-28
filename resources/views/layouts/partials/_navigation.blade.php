@@ -15,7 +15,7 @@
                         @if (! Auth::check())
                             <!--User not logged-->
                             <li class="nav-item bg-primary nav-item--rounded--right nav-item--padding-x">
-                                <a class="nav-link" href="{{ url('/ingresar') }}">Iniciar sesión</a>
+                                <a class="nav-link" href="{{ url('/login') }}">Iniciar sesión</a>
                             </li>
                         @else
                             <!--User logged-->
@@ -32,7 +32,7 @@
                                     </a>
                                     @if(auth()->user()->isAdmin())
                                         <div class="dropdown-divider header__dropdown-divider"></div>
-                                        <a href="{{ url('/dashboard') }}"
+                                        <a href="{{ url('/admin') }}"
                                             class="dropdown-item header__dropdown header__buttons header__dropdown-buttons">
                                             <i class="fa fa-cog"></i>
                                             Dashboard
@@ -59,7 +59,7 @@
                                     </a>
                                     @if(auth()->user()->isAdmin())
                                         <div class="dropdown-divider header__dropdown-divider"></div>
-                                        <a href="{{ url('/dashboard') }}"
+                                        <a href="{{ url('/admin') }}"
                                         class="dropdown-item header__dropdown header__buttons header__dropdown-buttons text-center">
                                             <i class="fa fa-cog"></i>
                                             Dashboard

@@ -13,8 +13,8 @@
                             </div>
                             <div class="col-md-6 auth__container-box d-flex align-items-center order-0 order-md-1">
                                 <!--Login form-->
-                                <form class="login-form" action="#" method="POST" >
-                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                <form class="login-form" action="{{ route('login') }}" method="POST" >
+                                    @csrf
                                     <h5 class="text-primary-light mb-2">¡Hola!</h5>
                                     <p class="text-medium text-secondary">Para disfrutar de nuestras recompensas ingresa los siguientes campos.</p>
                                     <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">

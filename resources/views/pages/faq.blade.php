@@ -12,12 +12,9 @@
         </div>
         <div class="row box-space">
             <div class="col-12 pl-md-4">
-                @forelse($categories as $category)
-                    @forelse($category->questions as $question)
-                        <p class="faq--question">{{ $question->title }}</p>
-                        <div class="faq--answer mb-3">{!! $question->content !!}</div>
-                    @empty
-                    @endforelse
+                @forelse($faqs as $faq)
+                    <p class="faq--question">{{ $faq->title }}</p>
+                    <div class="faq--answer mb-3">{!! $faq->content !!}</div>
                 @empty
                 @endforelse
             </div>
