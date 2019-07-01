@@ -40,7 +40,7 @@
             <div class="content">
                 <div class="flex items-center relative shadow h-header bg-white z-50 px-6">
                     <a href="/" class="no-underline dim font-bold text-90 mr-6">
-                        globaltoons.tv
+                        Circulo Plus Sanborns
                     </a>
 
                     @if (count(Nova::globallySearchableResources(request())) > 0)
