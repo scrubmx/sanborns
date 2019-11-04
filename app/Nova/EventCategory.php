@@ -16,6 +16,13 @@ class EventCategory extends Resource
     public static $model = \App\Models\EventCategory::class;
 
     /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
+
+    /**
      * Indicates if the resource should be displayed in the sidebar.
      *
      * @var bool
@@ -47,7 +54,7 @@ class EventCategory extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Nombre', 'name')
+            Text::make('Name')
                 ->sortable(),
         ];
     }

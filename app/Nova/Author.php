@@ -2,9 +2,9 @@
 
 namespace App\Nova;
 
+use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
-use App\Nova\Fields\{ Computed, Imgix };
-use Laravel\Nova\Fields\{ Text, Textarea };
+use Laravel\Nova\Fields\{HasMany, Text, Textarea};
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 class Author extends Resource
@@ -15,6 +15,13 @@ class Author extends Resource
      * @var string
      */
     public static $model = \App\Models\Author::class;
+
+    /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_MAGAZINE;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -41,7 +48,7 @@ class Author extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Nombre', 'name')
+            Text::make('Name')
                 ->sortable()
                 ->rules('required', 'max:255'),
 
@@ -49,11 +56,10 @@ class Author extends Resource
                 ->sortable()
                 ->hideFromIndex(),
 
-            Computed::make('Numero de artículos', function () {
-                return $this->exists ? $this->articles->count() : '0';
-            })->onlyOnIndex(),
+            Text::make('Articles Count')
+                ->onlyOnIndex(),
 
-            Textarea::make('Biografía', 'bio')
+            Textarea::make('Bio')
                 ->sortable()
                 ->rows(3)
                 ->hideFromIndex(),
@@ -61,6 +67,8 @@ class Author extends Resource
             Imgix::make('Imagen', 'index_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
+
+            HasMany::make('Articles'),
         ];
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
-use App\Nova\Fields\Computed;
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Fields\{ Text, DateTime, Select, Boolean };
 
@@ -15,6 +14,13 @@ class Ticket extends Resource
      * @var string
      */
     public static $model = \App\Models\Ticket::class;
+
+    /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
 
     /**
      * Indicates if the resource should be displayed in the sidebar.
@@ -48,17 +54,12 @@ class Ticket extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Folio', 'folio')
+            Text::make('Folio')
                 ->sortable()
                 ->rules('required', 'max:15'),
 
-            Computed::make('Valido', function () {
-                return $this->exists ? $this->valid_to->format('F d, Y') : '—';
-            }),
-
-            DateTime::make('Valido', 'valid_to')
-                ->rules('required')
-                ->onlyOnForms(),
+            DateTime::make('Valido To')
+                ->rules('required'),
 
             Text::make('Precio', 'price')
                 ->sortable()

@@ -17,6 +17,13 @@ class Alliance extends Resource
     public static $model = \App\Models\Alliance::class;
 
     /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
+
+    /**
      * The single value that should be used to represent the resource when being displayed.
      *
      * @var string
@@ -41,19 +48,19 @@ class Alliance extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Nombre', 'name')
+            Text::make('Name')
                 ->sortable()
                 ->rules('required', 'max:255'),
 
-            Text::make('Sitio web', 'web')
+            Text::make('Web', 'web')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'index_image')
+            Imgix::make('Imagen Index', 'index_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen interna', 'single_image')
+            Imgix::make('Imagen Single', 'single_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

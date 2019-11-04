@@ -17,6 +17,13 @@ class Benefit extends Resource
     public static $model = \App\Models\Benefit::class;
 
     /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
+
+    /**
      * The single value that should be used to represent the resource when being displayed.
      *
      * @var string
@@ -41,41 +48,37 @@ class Benefit extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Título', 'title')
+            Text::make('Title')
                 ->sortable()
                 ->rules('required', 'max:255'),
 
-            Computed::make('Publicado', function () {
-                return $this->exists ? $this->published_at->format('F d, Y') : '—';
-            }),
-
-            DateTime::make('Publicado', 'published_at')
+            DateTime::make('Published At')
                 ->rules('required')
                 ->onlyOnForms(),
 
-            DateTime::make('Valido desde:', 'valid_from')
+            DateTime::make('Valid From')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            DateTime::make('Valido hasta:', 'valid_to')
+            DateTime::make('Valid To')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Place::make('Ciudad', 'cities')
+            Place::make('Cities')
                 ->sortable()
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Text::make('Descuento', 'discount')
+            Text::make('Discount')
                 ->sortable()
                 ->rules('max:255')
                 ->hideFromIndex(),
 
-             Boolean::make('Destacado', 'featured')
+            Boolean::make('Featured')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Text::make('Sitio web', 'web')
+            Text::make('Web')
                 ->sortable()
                 ->hideFromIndex(),
 
@@ -83,31 +86,31 @@ class Benefit extends Resource
                 ->sortable()
                 ->hideFromIndex(),
 
-            BelongsTo::make('Categoría', 'category', BenefitCategory::class)
+            BelongsTo::make('Category', 'category', BenefitCategory::class)
                 ->sortable()
                 ->hideFromIndex(),
 
-            Trix::make('Contenido', 'content')
+            Trix::make('Content')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Trix::make('Legales', 'legal')
+            Trix::make('Legal', 'legal')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Textarea::make('Detalles', 'description')
+            Textarea::make('Description')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Textarea::make('Extracto', 'excerpt')
+            Textarea::make('Excerpt')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'index_image')
+            Imgix::make('Imagen Index', 'index_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen interna', 'single_image')
+            Imgix::make('Imagen Single', 'single_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

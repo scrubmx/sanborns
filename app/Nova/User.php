@@ -3,7 +3,7 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
-use Laravel\Nova\Fields\{ Date, Text, ID, Gravatar };
+use Laravel\Nova\Fields\{ Date, Text, ID };
 
 class User extends Resource
 {
@@ -29,6 +29,16 @@ class User extends Resource
     public static $search = [
         'sanborns_id', 'name', 'email', 'phone',
     ];
+
+    /**
+     * Get the search result subtitle for the resource.
+     *
+     * @return string
+     */
+    public function subtitle()
+    {
+        return $this->email;
+    }
 
     /**
      * Get the fields displayed by the resource.

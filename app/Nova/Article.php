@@ -2,8 +2,8 @@
 
 namespace App\Nova;
 
+use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
-use App\Nova\Fields\{ Computed, Imgix };
 use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Fields\{ Text, DateTime, BelongsTo, Trix, Textarea };
 
@@ -15,6 +15,13 @@ class Article extends Resource
      * @var string
      */
     public static $model = \App\Models\Article::class;
+
+    /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_MAGAZINE;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -49,7 +56,7 @@ class Article extends Resource
                 ->sortable()
                 ->hideFromIndex(),
 
-            Computed::make('Publicado', function () {
+            Text::make('Publicado', function () {
                 return $this->exists ? $this->published_at->format('F d, Y') : '—';
             }),
 
@@ -57,28 +64,26 @@ class Article extends Resource
                 ->rules('required')
                 ->onlyOnForms(),
 
-            BelongsTo::make('Autor', 'author', Author::class)
-                ->sortable()
-                ->searchable()
+            BelongsTo::make('Author')
                 ->hideFromIndex(),
 
-            BelongsTo::make('Categoría', 'category', ArticleCategory::class)
+            BelongsTo::make('Category', 'category', ArticleCategory::class)
                 ->sortable()
                 ->hideFromIndex(),
 
-            Trix::make('Contenido', 'body')
+            Trix::make('Body', 'body')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Textarea::make('Extracto', 'excerpt')
+            Textarea::make('Excerpt')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'index_image')
+            Imgix::make('Imagen Index', 'index_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen interna', 'single_image')
+            Imgix::make('Imagen Single', 'single_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

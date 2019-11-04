@@ -5,7 +5,7 @@ namespace App\Nova;
 use Illuminate\Http\Request;
 use App\Nova\Fields\{ Computed, Imgix };
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{ Text, Date, Trix, Textarea, Select, HasMany };
+use Laravel\Nova\Fields\{DateTime, Text, Date, Trix, Textarea, Select, HasMany};
 
 class Contest extends Resource
 {
@@ -15,6 +15,13 @@ class Contest extends Resource
      * @var string
      */
     public static $model = \App\Models\Contest::class;
+
+    /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -41,51 +48,50 @@ class Contest extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Título', 'title')
+            Text::make('Title')
                 ->sortable()
                 ->rules('required', 'max:255'),
 
-            Text::make('Subtítulo', 'subtitle')
+            Text::make('Subtitle')
                 ->sortable()
                 ->rules('max:255')
                 ->hideFromIndex(),
 
-            Computed::make('Publicado', function () {
-                return $this->exists ? $this->published_at->format('F d, Y') : '—';
-            })->onlyOnIndex(),
+            DateTime::make('Published At')
+                ->exceptOnForms(),
 
-            Date::make('Valido hasta:', 'valid_to')
+            Date::make('Valid To')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Text::make('Sitio web', 'web')
+            Text::make('Web')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Trix::make('Contenido', 'content')
+            Trix::make('Content', 'content')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Trix::make('Legales', 'legal')
+            Trix::make('Legal', 'legal')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Textarea::make('Extracto', 'excerpt')
+            Textarea::make('Excerpt', 'excerpt')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Select::make('Categoría', 'category')->options([
+            Select::make('Category')->options([
                 'plus' => 'Plus',
                 'tradicional' => 'Tradicional',
             ])
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'index_image')
+            Imgix::make('Imagen Index', 'index_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen interna', 'single_image')
+            Imgix::make('Imagen Single', 'single_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 

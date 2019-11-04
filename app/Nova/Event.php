@@ -5,7 +5,7 @@ namespace App\Nova;
 use Illuminate\Http\Request;
 use App\Nova\Fields\{ Computed, Imgix };
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{ Text, Date, Trix, BelongsTo, HasMany, Place };
+use Laravel\Nova\Fields\{DateTime, Text, Date, Trix, BelongsTo, HasMany, Place};
 
 class Event extends Resource
 {
@@ -15,6 +15,13 @@ class Event extends Resource
      * @var string
      */
     public static $model = \App\Models\Event::class;
+
+    /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -41,13 +48,12 @@ class Event extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Título', 'title')
+            Text::make('Title')
                 ->sortable()
                 ->rules('required', 'max:255'),
 
-            Computed::make('Publicado', function () {
-                return $this->exists ? $this->published_at->format('F d, Y') : '—';
-            })->onlyOnIndex(),
+            DateTime::make('Published At')
+                ->onlyOnIndex(),
 
             Date::make('Valido hasta:', 'valid_to')
                 ->rules('required')

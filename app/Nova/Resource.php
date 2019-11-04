@@ -7,6 +7,9 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 
 abstract class Resource extends NovaResource
 {
+    const GROUP_REWARDS = 'Rewards';
+    const GROUP_MAGAZINE = 'Magazine';
+
     /**
      * Indicates if the resource should be globally searchable.
      *

@@ -17,6 +17,13 @@ class Experience extends Resource
     public static $model = \App\Models\Experience::class;
 
     /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
+
+    /**
      * The single value that should be used to represent the resource when being displayed.
      *
      * @var string
@@ -45,47 +52,43 @@ class Experience extends Resource
                 ->sortable()
                 ->rules('required', 'max:255'),
 
-            Computed::make('Publicado', function () {
-                return $this->exists ? $this->published_at->format('F d Y') : '—';
-            }),
-
-            DateTime::make('Publicado', 'published_at')
+            DateTime::make('Published At')
                 ->rules('required')
                 ->onlyOnForms(),
 
-            DateTime::make('Valido desde:', 'valid_to')
+            DateTime::make('Valid To')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Number::make('Disponibles','stock')
+            Number::make('Stock')
                 ->min(0)
                 ->max(100),
 
-            Select::make('Categoria', 'category')->options([
+            Select::make('Category')->options([
                 'plus' => 'Plus',
                 'tradicional' => 'Tradicional',
             ])
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Place::make('Ubicación', 'location')
+            Place::make('Location', 'location')
                 ->sortable()
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Trix::make('Contenido', 'content')
+            Trix::make('Content', 'content')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Trix::make('Legales', 'legal')
+            Trix::make('Legal')
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'index_image')
+            Imgix::make('Imagen Index', 'index_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen interna', 'single_image')
+            Imgix::make('Imagen Single', 'single_image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

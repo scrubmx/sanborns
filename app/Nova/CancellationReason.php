@@ -3,7 +3,7 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
-use App\Nova\Fields\Computed;
+use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -41,13 +41,12 @@ class CancellationReason extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Título', 'title')
+            Text::make('Title')
                 ->sortable()
                 ->rules('required', 'max:255'),
 
-            Computed::make('Creado', function () {
-                return $this->exists ? $this->created_at->format('F d, Y') : '—';
-            })->onlyOnIndex(),
+            DateTime::make('Created At')
+                ->onlyOnIndex(),
         ];
     }
 }

@@ -35,6 +35,13 @@ class Author extends Model
     ];
 
     /**
+     * The relationship counts that should be eager loaded on every query.
+     *
+     * @var array
+     */
+    protected $withCount = ['articles'];
+
+    /**
      * The model presenter full class path.
      *
      * @var string

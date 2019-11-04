@@ -16,11 +16,25 @@ class Answer extends Resource
     public static $model = \App\Models\Answer::class;
 
     /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
+
+    /**
      * Indicates if the resource should be displayed in the sidebar.
      *
      * @var bool
      */
     public static $displayInNavigation = false;
+
+    /**
+     * Indicates if the resource should be globally searchable.
+     *
+     * @var bool
+     */
+    public static $globallySearchable = false;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -47,11 +61,11 @@ class Answer extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Respuesta', 'text')
+            Text::make('Text')
                 ->sortable()
                 ->rules('required'),
 
-            Boolean::make('Respuesta correcta', 'correct'),
+            Boolean::make('Correct'),
         ];
     }
 }

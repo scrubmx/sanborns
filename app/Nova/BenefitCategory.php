@@ -16,11 +16,11 @@ class BenefitCategory extends Resource
     public static $model = \App\Models\BenefitCategory::class;
 
     /**
-     * Indicates if the resource should be displayed in the sidebar.
+     * The logical group associated with the resource.
      *
-     * @var bool
+     * @var string
      */
-    public static $displayInNavigation = false;
+    public static $group = self::GROUP_REWARDS;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -39,6 +39,13 @@ class BenefitCategory extends Resource
     ];
 
     /**
+     * Indicates if the resource should be displayed in the sidebar.
+     *
+     * @var bool
+     */
+    public static $displayInNavigation = false;
+
+    /**
      * Get the fields displayed by the resource.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -47,7 +54,7 @@ class BenefitCategory extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Nombre', 'name')
+            Text::make('Name')
                 ->sortable(),
         ];
     }

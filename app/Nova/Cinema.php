@@ -3,9 +3,8 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
-use App\Nova\Fields\Computed;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{ Text, DateTime, Select, Boolean };
+use Laravel\Nova\Fields\{Date, Text, Select, Boolean};
 
 class Cinema extends Resource
 {
@@ -15,6 +14,13 @@ class Cinema extends Resource
      * @var string
      */
     public static $model = \App\Models\Cinema::class;
+
+    /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_REWARDS;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -45,13 +51,8 @@ class Cinema extends Resource
                 ->sortable()
                 ->rules('required', 'max:15'),
 
-            Computed::make('Valido', function () {
-                return $this->exists ? $this->valid_to->format('F d, Y') : '—';
-            }),
-
-            DateTime::make('Valido', 'valid_to')
-                ->rules('required')
-                ->onlyOnForms(),
+            Date::make('Valido', 'valid_to')
+                ->rules('required'),
 
             Select::make('Tipo de cine', 'type')->options([
                 'cinepolis' => 'Cinepolis',

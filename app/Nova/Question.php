@@ -16,11 +16,11 @@ class Question extends Resource
     public static $model = \App\Models\Question::class;
 
     /**
-     * Indicates if the resource should be displayed in the sidebar.
+     * The logical group associated with the resource.
      *
-     * @var bool
+     * @var string
      */
-    public static $displayInNavigation = false;
+    public static $group = self::GROUP_REWARDS;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -28,6 +28,20 @@ class Question extends Resource
      * @var string
      */
     public static $title = 'text';
+
+    /**
+     * Indicates if the resource should be displayed in the sidebar.
+     *
+     * @var bool
+     */
+    public static $displayInNavigation = false;
+
+    /**
+     * Indicates if the resource should be globally searchable.
+     *
+     * @var bool
+     */
+    public static $globallySearchable = false;
 
     /**
      * The columns that should be searched.
@@ -47,7 +61,7 @@ class Question extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Pregunta', 'text')
+            Text::make('Question', 'text')
                 ->sortable()
                 ->rules('required'),
 
