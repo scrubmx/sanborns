@@ -9,6 +9,13 @@ use Laravel\Nova\Fields\{Date, Text, Select, Boolean};
 class Cinema extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Cinema
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

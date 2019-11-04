@@ -5,7 +5,9 @@
     <div class="home">
         <div class="container home-shadow">
             <div class="row">
-                <h1>...</h1>
+                <div class="col-12">
+                    <h1>...</h1>
+                </div>
             </div><!-- .row -->
             <div class="row home__item-container--animation-2 mt-0 mt-sm-4">
                 <div class="col-12 mb-4">

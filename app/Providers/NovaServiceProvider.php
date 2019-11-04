@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Nova\Dashboards\Analytics;
+use App\Nova\Dashboards\Reports;
 use Laravel\Nova\Nova;
 use App\Nova\Metrics\NewUsers;
 use App\Nova\Metrics\UsersPerDay;
@@ -46,16 +48,26 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     }
 
     /**
+     * Get the extra dashboards that should be displayed on the Nova dashboard.
+     *
+     * @return array
+     */
+    protected function dashboards()
+    {
+        return [
+            new Analytics,
+            new Reports,
+        ];
+    }
+
+    /**
      * Get the cards that should be displayed on the Nova dashboard.
      *
      * @return array
      */
     protected function cards()
     {
-        return [
-            (new NewUsers)->width('1/3'),
-            (new UsersPerDay)->width('2/3'),
-        ];
+        return (new Analytics)->cards();
     }
 
     /**
@@ -65,7 +77,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     public function tools()
     {
-        return [];
+        return [
+            //
+        ];
     }
 
     /**

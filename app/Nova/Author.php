@@ -10,6 +10,13 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class Author extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Author
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

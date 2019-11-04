@@ -4,10 +4,17 @@ namespace App\Nova;
 
 use Illuminate\Http\Request;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{ Text, DateTime, Select, Boolean };
+use Laravel\Nova\Fields\{ Text, DateTime };
 
 class Ticket extends Resource
 {
+    /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Ticket
+     */
+    public $resource;
+
     /**
      * The model the resource corresponds to.
      *

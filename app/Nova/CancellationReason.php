@@ -10,6 +10,13 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class CancellationReason extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\CancellationReason
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string
@@ -31,6 +38,13 @@ class CancellationReason extends Resource
     public static $search = [
         'title',
     ];
+
+    /**
+     * Indicates if the resource should be displayed in the sidebar.
+     *
+     * @var bool
+     */
+    public static $displayInNavigation = false;
 
     /**
      * Get the fields displayed by the resource.

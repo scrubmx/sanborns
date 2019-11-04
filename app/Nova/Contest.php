@@ -10,6 +10,13 @@ use Laravel\Nova\Fields\{DateTime, Text, Date, Trix, Textarea, Select, HasMany};
 class Contest extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Contest
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

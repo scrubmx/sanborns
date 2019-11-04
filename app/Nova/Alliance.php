@@ -10,6 +10,13 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class Alliance extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Alliance
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

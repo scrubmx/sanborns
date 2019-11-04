@@ -9,6 +9,13 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class Question extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Question
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

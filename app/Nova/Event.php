@@ -10,6 +10,13 @@ use Laravel\Nova\Fields\{DateTime, Text, Date, Trix, BelongsTo, HasMany, Place};
 class Event extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Event
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

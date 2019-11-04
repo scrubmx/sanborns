@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Laravel\Scout\Searchable;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\Relations\{ HasOne, BelongsToMany };
 class User extends Authenticatable
 {
     use Notifiable,
+        Searchable,
         SoftDeletes,
         Traits\Presentable,
         Traits\Broadcasts;

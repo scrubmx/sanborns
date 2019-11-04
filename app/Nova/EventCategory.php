@@ -9,6 +9,13 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class EventCategory extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\EventCategory
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

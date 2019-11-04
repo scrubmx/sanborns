@@ -8,11 +8,25 @@ use Laravel\Nova\Fields\{ Date, Text, ID };
 class User extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\User
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string
      */
     public static $model = \App\Models\User::class;
+
+    /**
+     * The logical group associated with the resource.
+     *
+     * @var string
+     */
+    public static $group = self::GROUP_CUSTOMERS;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -31,13 +45,20 @@ class User extends Resource
     ];
 
     /**
+     * Indicates if the resource should be globally searchable.
+     *
+     * @var bool
+     */
+    public static $globallySearchable = true;
+
+    /**
      * Get the search result subtitle for the resource.
      *
      * @return string
      */
     public function subtitle()
     {
-        return $this->email;
+        return $this->resource->email;
     }
 
     /**

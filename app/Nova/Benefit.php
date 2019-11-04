@@ -10,6 +10,13 @@ use Laravel\Nova\Fields\{ Text, DateTime, BelongsTo, Trix, Textarea, Place, Bool
 class Benefit extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Benefit
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

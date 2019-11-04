@@ -10,6 +10,13 @@ use Laravel\Nova\Fields\{ Text, DateTime, BelongsTo, Trix, Textarea };
 class Article extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Article
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

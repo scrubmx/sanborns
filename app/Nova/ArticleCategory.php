@@ -9,6 +9,13 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 class ArticleCategory extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\ArticleCategory
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string

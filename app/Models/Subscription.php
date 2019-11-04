@@ -290,7 +290,6 @@ class Subscription extends Model
         return $this->isTrialing() ? $this->trial_end : $this->billing_cycle_end;
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Eloquent Model Relationships

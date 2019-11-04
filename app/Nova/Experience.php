@@ -10,6 +10,13 @@ use Laravel\Nova\Fields\{ Text, DateTime, Trix, Textarea, Place, Number, Select 
 class Experience extends Resource
 {
     /**
+     * The underlying model resource instance.
+     *
+     * @var \App\Models\Experience
+     */
+    public $resource;
+
+    /**
      * The model the resource corresponds to.
      *
      * @var string
