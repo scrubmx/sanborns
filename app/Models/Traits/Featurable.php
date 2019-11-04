@@ -17,6 +17,16 @@ trait Featurable
     }
 
     /**
+     * Check if model is not marked as featured.
+     *
+     * @return bool
+     */
+    public function isNotFeatured() : bool
+    {
+        return ! $this->isFeatured();
+    }
+
+    /**
      * Scope a query to only include models marked as featured.
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query

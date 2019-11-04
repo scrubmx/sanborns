@@ -2,21 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cover;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
-    public function __construct()
-    {
-        $this->middleware('auth')->except('index');
-    }
-
     /**
      * Show the application dashboard.
      *
@@ -24,8 +13,6 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $covers = Cover::get();
-
-        return view('pages.home')->with(compact('covers'));
+        return view('home');
     }
 }

@@ -29,14 +29,12 @@ trait Sluggable
      * @param  string  $slug
      * @param  array  $columns
      * @return static|null
-     *
-     * @throws \Illuminate\Database\Eloquent\ModelNotFoundException
      */
     public static function findBySlug(string $slug, $columns = ['*'])
     {
         $column = (new static)->saveSlugTo();
 
-        return static::where($column, $slug)->firstOrFail($columns);
+        return static::where($column, $slug)->first($columns);
     }
 
     /**
@@ -60,25 +58,18 @@ trait Sluggable
     }
 
     /**
-     * Get the route key for the model.
-     *
-     * @return string
-     */
-    public function getRouteKeyName() : string
-    {
-        return $this->saveSlugTo();
-    }
-
-    /**
      * Add the slug to the model.
      *
      * @return void
      */
     public function addSlug() : void
     {
-        $slug = $this->makeSlugUnique($this->generateNonUniqueSlug());
+        $key = $this->saveSlugTo();
 
-        $this->setAttribute($this->saveSlugTo(), $slug);
+        if ($this->isClean($key)) {
+            $slug = $this->makeSlugUnique($this->generateNonUniqueSlug());
+            $this->setAttribute($key, $slug);
+        }
     }
 
     /**
@@ -118,6 +109,7 @@ trait Sluggable
     protected function otherRecordExistsWithSlug(string $slug) : bool
     {
         return static::where($this->saveSlugTo(), $slug)
+            ->where($this->getKeyName(), '!=', $this->getKey() ?? '0')
             ->withoutGlobalScopes()
             ->exists();
     }

@@ -3,8 +3,8 @@
 namespace Tests\Unit\Models;
 
 use Tests\TestCase;
-use App\Models\{ User, Subscription, Cinema, UserEmail };
-use Illuminate\Database\Eloquent\Relations\{ BelongsToMany, HasOne, HasMany };
+use App\Models\{ User, Subscription };
+use Illuminate\Database\Eloquent\Relations\{ BelongsToMany, HasOne };
 
 class UserTest extends TestCase
 {
@@ -41,25 +41,6 @@ class UserTest extends TestCase
     }
 
     /** @test */
-    public function it_has_a_method_to_check_if_the_user_is_an_administrator()
-    {
-        $adminRole = (new \App\Models\Role)->forceFill(['slug' => 'administrator']);
-        $admin = (new User)->setRelation('roles', collect([$adminRole]));
-
-        $this->assertTrue($admin->isAdmin());
-        $this->assertFalse($admin->isNotAdmin());
-    }
-
-    /** @test */
-    public function it_has_a_method_to_check_if_the_user_is_analyst()
-    {
-        $adminRole = (new \App\Models\Role)->forceFill(['slug' => 'analyst']);
-        $admin = (new User)->setRelation('roles', collect([$adminRole]));
-
-        $this->assertTrue($admin->isAnalyst());
-    }
-
-    /** @test */
     public function it_has_one_to_subscription()
     {
         $user = new User;
@@ -90,50 +71,12 @@ class UserTest extends TestCase
     {
         $user = new User;
 
-        $relation = $user->eventsTickets();
+        $relation = $user->tickets();
 
         $this->assertInstanceOf(BelongsToMany::class, $relation);
         $this->assertSame('user_ticket', $relation->getTable());
         $this->assertSame('user_ticket.user_id', $relation->getQualifiedForeignPivotKeyName());
         $this->assertSame('user_ticket.ticket_id', $relation->getQualifiedRelatedPivotKeyName());
-        $this->assertSame('eventsTickets', $relation->getRelationName());
-    }
-
-    /** @test */
-    public function it_belongs_to_many_contest_score()
-    {
-        $user = new User;
-
-        $relation = $user->contestScore();
-
-        $this->assertInstanceOf(BelongsToMany::class, $relation);
-        $this->assertSame('user_contest_score', $relation->getTable());
-        $this->assertSame('user_contest_score.user_id', $relation->getQualifiedForeignPivotKeyName());
-        $this->assertSame('user_contest_score.contest_id', $relation->getQualifiedRelatedPivotKeyName());
-        $this->assertSame('contestScore', $relation->getRelationName());
-    }
-
-    /** @test */
-    public function it_has_many_to_tickets_cinema()
-    {
-        $user = new User;
-
-        $relation = $user->cinema();
-
-        $this->assertInstanceOf(HasMany::class, $relation);
-        $this->assertInstanceOf(Cinema::class, $relation->getRelated());
-        $this->assertEquals('user_id', $relation->getForeignKeyName());
-    }
-
-    /** @test */
-    public function it_has_many_to_received_emails()
-    {
-        $user = new User;
-
-        $relation = $user->emails();
-
-        $this->assertInstanceOf(HasMany::class, $relation);
-        $this->assertInstanceOf(UserEmail::class, $relation->getRelated());
-        $this->assertEquals('user_id', $relation->getForeignKeyName());
+        $this->assertSame('tickets', $relation->getRelationName());
     }
 }

@@ -15,6 +15,14 @@ class PublishableTest extends TestCase
     use RefreshDatabase;
 
     /** @test */
+    public function it_adds_published_at_to_the_dates_array()
+    {
+        $model = new PublishableStub;
+
+        $this->assertContains('published_at', $model->getDates());
+    }
+
+    /** @test */
     public function it_has_a_publish_method()
     {
         Event::fake();

@@ -7,18 +7,24 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Database\Eloquent\Relations\{ HasOne, HasMany, BelongsToMany };
+use Illuminate\Database\Eloquent\Relations\{ HasOne, BelongsToMany };
 
 /**
+ * @property int $id
+ * @property int $sanborns_id
  * @property string $name
- * @property string $location
  * @property string $email
  * @property string $phone
+ * @property string $location
  * @property string $password
- * @property \Illuminate\Support\Carbon|null $birthday
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property string $provisional_password
+ * @property string $remember_token
+ * @property \Illuminate\Support\Carbon $birthday
+ * @property \Illuminate\Support\Carbon $first_login
+ * @property \Illuminate\Support\Carbon $last_login
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
  * @property \Illuminate\Support\Collection $roles
  */
 class User extends Authenticatable
@@ -35,7 +41,6 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'location',
         'email',
         'phone',
         'location',
@@ -51,13 +56,6 @@ class User extends Authenticatable
     protected $hidden = [
         'password', 'remember_token',
     ];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['deleted_at'];
 
     /**
      * The attributes that should be cast to native types.
@@ -85,74 +83,6 @@ class User extends Authenticatable
         return (int) $this->getKey() === (int) $related->$column;
     }
 
-    /**
-     * Check if the user is a site administrator.
-     *
-     * @return bool
-     */
-    public function isAdmin() : bool
-    {
-        return $this->roles->contains('slug', 'administrator');
-    }
-
-    /**
-     * Check if the user is a site administrator.
-     *
-     * @return bool
-     */
-    public function isNotAdmin() : bool
-    {
-        return ! $this->isAdmin();
-    }
-
-    /**
-     * Check if the user has an active account.
-     *
-     * @return bool
-     */
-    public function isAnalyst() : bool
-    {
-        return $this->roles->contains('slug', 'analyst');
-    }
-
-    /**
-     * Check if the user has an active account.
-     *
-     * @return bool
-     */
-    public function isActive()
-    {
-        return is_null($this->deleted_at);
-    }
-
-    /**
-     * @deprecated
-     * @return bool
-     */
-    public function isAuthorized() : bool
-    {
-        return $this->isAdmin() || $this->hasActivePlan();
-    }
-
-    /**
-     * Check if the user has an active account.
-     *
-     * @return bool
-     */
-    public function hasBeenCancelled()
-    {
-        return optional($this->cancelled_at);
-    }
-
-    /**
-     * @return bool
-     * @todo write a test for this function
-     */
-    public function hasActivePlan() : bool
-    {
-        return $this->subscription && $this->subscription->isActive();
-    }
-
     /*
     |--------------------------------------------------------------------------
     | Model Accessors / Mutators
@@ -177,18 +107,6 @@ class User extends Authenticatable
     */
 
     /**
-     * Define a many-to-many relationship.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function roles() : BelongsToMany
-    {
-        return $this->belongsToMany(Role::class, 'user_role')
-                    ->using(Relations\UserRole::class)
-                    ->withTimestamps();
-    }
-
-    /**
      * Define a one-to-one relationship.
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
@@ -199,59 +117,6 @@ class User extends Authenticatable
     }
 
     /**
-     * Define a many-to-many relationship.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function benefits() : BelongsToMany
-    {
-        return $this->belongsToMany(Benefit::class, 'user_benefit')
-                    ->using(Relations\UserBenefit::class)
-                    ->withPivot('redeemed_at');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\belongsToMany
-     */
-    public function eventsTickets() : BelongsToMany
-    {
-        return $this->belongsToMany(Ticket::class, 'user_ticket')
-                    ->using(Relations\UserTicket::class)
-                    ->withPivot('redeemed', 'redeem_token', 'folio', 'created_at')
-                    ->orderBy('user_ticket.updated_at', 'desc');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\belongsToMany
-     */
-    public function contestScore() : BelongsToMany
-    {
-        return $this->belongsToMany(Contest::class, 'user_contest_score')
-                    ->using(Relations\UserContestScore::class)
-                    ->withPivot('redeem_token');
-    }
-
-    /**
-     * Define a one-to-many relationship.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function cinema() : HasMany
-    {
-        return $this->hasMany(Cinema::class);
-    }
-
-    /**
-     * Define a one-to-many relationship.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function emails() : HasMany
-    {
-        return $this->hasMany(UserEmail::class)->oldest('sent_at');
-    }
-
-    /**
      * Define a one-to-many relationship.
      *
      * @return \Illuminate\Database\Eloquent\Relations\belongsToMany
@@ -259,7 +124,39 @@ class User extends Authenticatable
     public function experiences() : BelongsToMany
     {
         return $this->belongsToMany(Experience::class, 'user_experiences')
-                    ->using(Relations\UserExperiences::class)
-                    ->withPivot('redeemed_at', 'redeem_token');
+            ->withPivot('redeemed_at', 'redeem_token');
+    }
+
+    /**
+     * Define a many-to-many relationship.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function benefits() : BelongsToMany
+    {
+        return $this->belongsToMany(Benefit::class, 'user_benefit')
+            ->using(Relations\UserBenefit::class)
+            ->withPivot('redeemed_at');
+    }
+
+    /**
+     * Define a many-to-many relationship.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function roles() : BelongsToMany
+    {
+        return $this->belongsToMany(Role::class, 'user_role');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\belongsToMany
+     */
+    public function tickets() : BelongsToMany
+    {
+        return $this->belongsToMany(Ticket::class, 'user_ticket')
+                    ->using(Relations\UserTicket::class)
+                    ->withPivot('redeemed', 'redeem_token', 'folio', 'created_at')
+                    ->orderBy('user_ticket.updated_at', 'desc');
     }
 }

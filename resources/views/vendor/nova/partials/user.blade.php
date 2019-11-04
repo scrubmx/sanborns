@@ -3,15 +3,21 @@
         <img
             src="https://secure.gravatar.com/avatar/{{ md5($user->email) }}?size=512"
             class="rounded-full w-8 h-8 mr-3"
+            alt="{{ $user->name ?? $user->email ?? __('Admin User') }}"
         />
     @endisset
 
     <span class="text-90">
-        {{ $user->name ?? $user->email ?? __('Nova User') }}
+        {{ $user->name ?? $user->email ?? __('Admin User') }}
     </span>
 </dropdown-trigger>
 
 <dropdown-menu slot="menu" width="200" direction="rtl">
     <ul class="list-reset">
-        <a href="/logout" class="block no-underline text-90 hover:bg-30 p-3">Cerrar Sesión</a>
+        <li>
+            <a href="{{ route('logout') }}" class="block no-underline text-90 hover:bg-30 p-3">
+                {{ __('Logout') }}
+            </a>
+        </li>
     </ul>
+</dropdown-menu>

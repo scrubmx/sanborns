@@ -5,6 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\{ Model, Softdeletes };
 
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $slug
+ * @property string $web
+ * @property string $index_image
+ * @property string $single_image
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \Illuminate\Support\Collection $benefits
+ */
 class Alliance extends Model
 {
     use SoftDeletes,
@@ -20,13 +32,6 @@ class Alliance extends Model
         'name',
         'web',
     ];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['deleted_at'];
 
     /**
      * Return the column name to generate the slug from.

@@ -14,7 +14,7 @@ class Experience extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\Experience';
+    public static $model = \App\Models\Experience::class;
 
     /**
      * The single value that should be used to represent the resource when being displayed.

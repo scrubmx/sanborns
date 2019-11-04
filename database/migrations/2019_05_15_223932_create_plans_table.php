@@ -16,9 +16,7 @@ class CreatePlansTable extends Migration
         Schema::create('plans', function (Blueprint $table) {
             $table->string('id')->unique();
             $table->string('name');
-            $table->char('sanborns_id', 21)->nullable();
-            $table->char('conekta_id', 21)->nullable();
-            $table->char('openpay_id', 20)->nullable();
+            $table->char('sanborns_id', 2)->nullable();
             $table->text('description')->nullable();
             $table->mediumInteger('amount')->unsigned();
             $table->tinyInteger('frequency')->unsigned();

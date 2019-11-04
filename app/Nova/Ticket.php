@@ -14,7 +14,7 @@ class Ticket extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\Ticket';
+    public static $model = \App\Models\Ticket::class;
 
     /**
      * Indicates if the resource should be displayed in the sidebar.

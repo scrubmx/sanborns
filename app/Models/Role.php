@@ -49,14 +49,4 @@ class Role extends Model
     {
         return static::findBySlug(static::ADMIN);
     }
-
-    /**
-     * Get an instance of the "Developer" role.
-     *
-     * @return \App\Models\Role
-     */
-    public static function dev() : self
-    {
-        return static::findBySlug(static::DEVELOPER);
-    }
 }

@@ -4,7 +4,6 @@ namespace Test\Unit\Models;
 
 use Tests\TestCase;
 use App\Models\{ Benefit, BenefitCategory };
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class BenefitCategoryTest extends TestCase
 {
@@ -41,14 +40,8 @@ class BenefitCategoryTest extends TestCase
     {
         $relation = (new BenefitCategory)->benefits();
 
-        $this->assertInstanceOf(HasMany::class, $relation);
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
         $this->assertInstanceOf(Benefit::class, $relation->getRelated());
         $this->assertEquals('category_id', $relation->getForeignKeyName());
-    }
-
-    /** @test */
-    public function it_only_show_not_empty_category()
-    {
-        $this->markTestIncomplete('TODO: Implement this test');
     }
 }

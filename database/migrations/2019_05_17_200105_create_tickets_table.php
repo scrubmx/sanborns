@@ -24,6 +24,7 @@ class CreateTicketsTable extends Migration
             $table->string('seat')->nullable();
             $table->date('valid_to')->nullable();
             $table->date('redeemed_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['event_id', 'folio']);
             $table->foreign('event_id')->references('id')->on('events')->onDelete('cascade');

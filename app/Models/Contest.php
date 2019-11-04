@@ -5,6 +5,26 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\{ Model, SoftDeletes, Builder };
 
+/**
+ * @property string $id
+ * @property string $title
+ * @property string $slug
+ * @property string $subtitle
+ * @property string $content
+ * @property string $excerpt
+ * @property string $web
+ * @property string $legal
+ * @property string $index_image
+ * @property string $single_image
+ * @property string $status
+ * @property string $category
+ * @property \Illuminate\Support\Carbon $valid_to
+ * @property \Illuminate\Support\Carbon $published_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \Illuminate\Support\Collection $questions
+ */
 class Contest extends Model
 {
     use Traits\Sluggable,
@@ -36,7 +56,7 @@ class Contest extends Model
      *
      * @var array
      */
-    protected $dates = ['deleted_at', 'published_at', 'valid_to'];
+    protected $dates = ['valid_to'];
 
     /**
      * Return the column name to generate the slug from.

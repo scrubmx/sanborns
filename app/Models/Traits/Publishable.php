@@ -14,6 +14,8 @@ trait Publishable
     public function initializePublishable() : void
     {
         $this->addObservableEvents('publishing', 'published');
+
+        $this->dates[] = 'published_at';
     }
 
     /**

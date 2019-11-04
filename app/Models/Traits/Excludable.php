@@ -2,6 +2,7 @@
 
 namespace App\Models\Traits;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
@@ -16,7 +17,7 @@ trait Excludable
      * @param  string  $column
      * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function scopeExclude(Builder $query, $excluded, string $column = 'id') : Builder
+    public function scopeExclude(Builder $query, $excluded, $column = 'id') : Builder
     {
         if ($excluded instanceof Collection) {
             $excluded = $excluded->pluck($column)->toArray();
@@ -26,7 +27,7 @@ trait Excludable
             $excluded = $excluded->getAttribute($column);
         }
 
-        $excluded = array_wrap($excluded);
+        $excluded = Arr::wrap($excluded);
 
         return empty($excluded) ? $query : $query->whereNotIn($column, $excluded);
     }

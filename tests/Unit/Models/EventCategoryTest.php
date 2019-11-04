@@ -4,7 +4,6 @@ namespace Test\Unit\Models;
 
 use Tests\TestCase;
 use App\Models\{ Event, EventCategory };
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EventCategoryTest extends TestCase
 {
@@ -32,14 +31,8 @@ class EventCategoryTest extends TestCase
     {
         $relation = (new EventCategory)->events();
 
-        $this->assertInstanceOf(HasMany::class, $relation);
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
         $this->assertInstanceOf(Event::class, $relation->getRelated());
         $this->assertEquals('category_id', $relation->getForeignKeyName());
-    }
-
-        /** @test */
-    public function it_only_show_not_empty_category()
-    {
-        $this->markTestIncomplete('TODO: Implement this test');
     }
 }

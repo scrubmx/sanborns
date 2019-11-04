@@ -5,6 +5,22 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
 
+/**
+ * @property int $id
+ * @property int $author_id
+ * @property int $category_id
+ * @property string $title
+ * @property string $slug
+ * @property string $subtitle
+ * @property string $excerpt
+ * @property string $body
+ * @property string $index_image
+ * @property string $single_image
+ * @property \Illuminate\Support\Carbon $published_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+ */
 class Article extends Model
 {
     use Traits\Sluggable,
@@ -23,16 +39,7 @@ class Article extends Model
         'subtitle',
         'excerpt',
         'body',
-        'published_at',
-        'deleted_at',
     ];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['deleted_at'];
 
     /**
      * The attributes that should be cast to native types.
@@ -40,8 +47,8 @@ class Article extends Model
      * @var array
      */
     protected $casts = [
+        'author_id' => 'int',
         'category_id' => 'int',
-        'published_at' => 'datetime:Y-m-d H:i:00',
     ];
 
     /**

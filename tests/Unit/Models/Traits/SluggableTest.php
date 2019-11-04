@@ -15,15 +15,26 @@ class SluggableTest extends TestCase
     use RefreshDatabase;
 
     /** @test */
-    public function it_has_a_method_to_add_the_slug_to_the_model()
+    public function add_slug_generates_a_new_slug()
     {
-        $model = new SluggableStub([
-            'title' => 'Some Random String',
-            'slug' => null,
-        ]);
+        $model = new SluggableStub(['title' => 'Test Add Slug']);
+
         $model->addSlug();
 
-        $this->assertEquals('some-random-string', $model->getAttribute('slug'));
+        $this->assertEquals('test-add-slug', $model->getAttribute('slug'));
+    }
+
+    /** @test */
+    public function add_slug_doesnt_do_anything_if_slug_field_is_dirty()
+    {
+        $model = new SluggableStub([
+            'title' => 'Random String',
+            'slug' => null,
+        ]);
+
+        $model->setAttribute('slug', 'test-slug-dirty')->addSlug();
+
+        $this->assertEquals('test-slug-dirty', $model->getAttribute('slug'));
     }
 
     /** @test */
@@ -68,11 +79,38 @@ class SluggableTest extends TestCase
     }
 
     /** @test */
-    public function it_throws_an_exception_when_find_by_slug_does_not_exist()
+    public function it_generates_a_unique_slug_before_creating()
     {
-        $this->expectException(\Illuminate\Database\Eloquent\ModelNotFoundException::class);
+        $model = new SluggableStub(['title' => 'Test Creating Title']);
 
-        SluggableStub::findBySlug('test-exception');
+        $model->save();
+
+        $this->assertDatabaseHas($model->getTable(), [
+            'title' => 'Test Creating Title',
+            'slug' => 'test-creating-title'
+        ]);
+    }
+
+    /** @test */
+    public function it_updates_the_slug_before_updating()
+    {
+        $model = new SluggableStub(['title' => 'Test Title']);
+        $model->save();
+
+        $model->update(['title' => 'Test Updated Title']);
+
+        $this->assertDatabaseHas($model->getTable(), [
+            'title' => 'Test Updated Title',
+            'slug' => 'test-updated-title'
+        ]);
+    }
+
+    /** @test */
+    public function it_returns_null_when_find_by_slug_does_not_exist()
+    {
+        $result = SluggableStub::findBySlug('test-non-existent');
+
+        $this->assertNull($result);
     }
 
     /** @test */
@@ -132,15 +170,6 @@ class SluggableTest extends TestCase
         $this->assertEquals('custom_save_to_column', $model->saveSlugTo());
     }
 
-    /** @test */
-    public function it_defines_a_get_route_key_name_method()
-    {
-        $model = new SluggableStub;
-
-        $this->assertTrue(method_exists($model, 'getRouteKeyName'));
-        $this->assertEquals('slug', $model->getRouteKeyName());
-    }
-
     /**
      * Refresh the in-memory database.
      *
@@ -150,7 +179,7 @@ class SluggableTest extends TestCase
      */
     protected function refreshDatabase()
     {
-        Schema::create('sluggable_stubs', function (Blueprint $table) {
+        Schema::create('stubs', function (Blueprint $table) {
             $table->increments('id');
             $table->string('title');
             $table->string('slug');
@@ -165,10 +194,6 @@ class SluggableStub extends Model
 {
     use Sluggable;
 
-    /**
-     * Indicates if all mass assignment is enabled.
-     *
-     * @var bool
-     */
+    protected $table = 'stubs';
     protected static $unguarded = true;
 }

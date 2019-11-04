@@ -3,8 +3,34 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\{ Model, Builder, SoftDeletes };
+use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
 
+/**
+ * @property int $id
+ * @property string $title
+ * @property string $slug
+ * @property string $content
+ * @property string $description
+ * @property string $cities
+ * @property string $discount
+ * @property string $featured
+ * @property string $web
+ * @property string $legal
+ * @property string $status
+ * @property string $excerpt
+ * @property int $category_id
+ * @property int $alliance_id
+ * @property string $index_image
+ * @property string $single_image
+ * @property \Illuminate\Support\Carbon $valid_from
+ * @property \Illuminate\Support\Carbon $valid_to
+ * @property \Illuminate\Support\Carbon $published_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \App\Models\Alliance $alliance
+ * @property \App\Models\BenefitCategory $category
+ */
 class Benefit extends Model
 {
     use Traits\Publishable,
@@ -18,7 +44,9 @@ class Benefit extends Model
      *
      * @var array
      */
-   protected $dates = ['valid_from', 'valid_to', 'published_at', 'deleted_at'];
+    protected $dates = [
+       'valid_from', 'valid_to',
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -36,8 +64,6 @@ class Benefit extends Model
         'valid_from',
         'valid_to',
         'excerpt',
-        'deleted_at',
-        'published_at'
     ];
 
     /**
@@ -57,15 +83,6 @@ class Benefit extends Model
      */
     protected $presenter = Presenters\BenefitPresenter::class;
 
-    /**
-     * Generate a new redeem token for the given user.
-     *
-     * @return string
-     */
-    public function newRedeemToken() : string
-    {
-        return strtoupper(uniqid(date('Ymd')));
-    }
 
     /*
     |--------------------------------------------------------------------------
@@ -91,31 +108,5 @@ class Benefit extends Model
     public function alliance() : BelongsTo
     {
         return $this->belongsTo(Alliance::class, 'ally_id');
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Eloquent Query Scopes
-    |--------------------------------------------------------------------------
-    */
-
-    /**
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeValid($query) : Builder
-    {
-        return $query->latest()->where('valid_to', '>', $this->freshTimestamp());
-    }
-
-    /**
-     * Scope past benefits.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeInvalid(Builder $query) : Builder
-    {
-        return $query->where('valid_to', '<', $this->freshTimestamp());
     }
 }

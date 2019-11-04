@@ -4,7 +4,6 @@ namespace Tests\Units\Models;
 
 use Tests\TestCase;
 use App\Models\{ Contest, Question, Answer };
-use Illuminate\Database\Eloquent\Relations\{ HasMany, BelongsTo };
 
 class QuestionTest extends TestCase
 {
@@ -13,7 +12,7 @@ class QuestionTest extends TestCase
     {
         $relation = (new Question)->contest();
 
-        $this->assertInstanceOf(BelongsTo::class, $relation);
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
         $this->assertInstanceOf(Contest::class, $relation->getRelated());
         $this->assertEquals('contest_id', $relation->getForeignKeyName());
     }
@@ -23,7 +22,7 @@ class QuestionTest extends TestCase
     {
         $relation = (new Question)->answers();
 
-        $this->assertInstanceOf(HasMany::class, $relation);
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
         $this->assertInstanceOf(Answer::class, $relation->getRelated());
         $this->assertEquals('question_id', $relation->getForeignKeyName());
     }

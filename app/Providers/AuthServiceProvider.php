@@ -13,7 +13,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array
      */
     protected $policies = [
-        \App\Models\UserEmail::class => \App\Policies\UserEmailPolicy::class,
+        // \App\Models\Model::class => \App\Policies\ModelPolicy::class,
     ];
 
     /**
@@ -26,5 +26,6 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         Gate::define('viewNova', \App\Policies\ViewNovaPolicy::class);
+        Gate::define('viewDashboard', \App\Policies\ViewNovaPolicy::class);
     }
 }

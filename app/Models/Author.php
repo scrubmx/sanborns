@@ -5,6 +5,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
 
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $slug
+ * @property string $caption
+ * @property string $image
+ * @property string $bio
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \Illuminate\Support\Collection $articles
+ */
 class Author extends Model
 {
     use Traits\Presentable,
@@ -21,13 +33,6 @@ class Author extends Model
         'caption',
         'bio'
     ];
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['deleted_at'];
 
     /**
      * The model presenter full class path.

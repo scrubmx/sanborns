@@ -13,7 +13,7 @@ class BenefitCategory extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\BenefitCategory';
+    public static $model = \App\Models\BenefitCategory::class;
 
     /**
      * Indicates if the resource should be displayed in the sidebar.

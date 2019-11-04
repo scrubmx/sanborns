@@ -13,7 +13,7 @@ class Answer extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\Answer';
+    public static $model = \App\Models\Answer::class;
 
     /**
      * Indicates if the resource should be displayed in the sidebar.

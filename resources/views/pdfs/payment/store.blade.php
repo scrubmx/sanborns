@@ -1,1 +1,0 @@
-pdf order {{ $order->id }}

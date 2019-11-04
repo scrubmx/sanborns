@@ -5,10 +5,7 @@ namespace App\Models\Presenters;
 class BenefitCategoryPresenter extends Presenter
 {
     /**
-     * @return string
+     * @var \App\Models\BenefitCategory
      */
-    public function name() : string
-    {
-        return ucwords($this->entity->name);
-    }
+    protected $model;
 }

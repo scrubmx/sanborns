@@ -17,8 +17,6 @@ class DatabaseSeeder extends Seeder
             CancellationReasonsTableSeeder::class,
             ContestsTableSeeder::class,
             EventsTableSeeder::class,
-            FaqsTableSeeder::class,
-            PagesTableSeeder::class,
             RolesTableSeeder::class,
             UsersTableSeeder::class,
         ]);

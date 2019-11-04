@@ -2,17 +2,14 @@
 
 namespace Tests\Unit\Models;
 
-use Mockery;
 use Tests\TestCase;
+use Mockery\MockInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
 use App\Models\{ Plan, Subscription };
-use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class SubscriptionTest extends TestCase
 {
-    use RefreshDatabase;
-
     /** @test */
     public function it_uses_presenters()
     {
@@ -33,27 +30,102 @@ class SubscriptionTest extends TestCase
     /** @test */
     public function it_mutates_date_columns_to_carbon()
     {
-        $this->assertArraySubset([
-            'started_at',
-            'billing_cycle_start',
-            'billing_cycle_end',
-            'trial_start',
-            'trial_end',
-            'canceled_at',
-            'grace_period_until',
-        ], (new Subscription)->getDates());
+        $dates = (new Subscription)->getDates();
+
+        $this->assertContains('started_at', $dates);
+        $this->assertContains('trial_end', $dates);
+        $this->assertContains('billing_cycle_start', $dates);
+        $this->assertContains('billing_cycle_end', $dates);
+        $this->assertContains('canceled_at', $dates);
+        $this->assertContains('grace_period_until', $dates);
     }
 
     /** @test */
-    public function it_reports_active_status()
+    public function it_appends_next_payment_date_field_when_serializing_the_model()
     {
-        $onTrial = factory(Subscription::class)->states('trial')->make();
-        $ongoing = factory(Subscription::class)->states('active')->make();
-        $expired = factory(Subscription::class)->states('expired')->make();
+        $this->assertArrayHasKey('next_payment_date', (new Subscription)->toArray());
+    }
 
-        $this->assertTrue($onTrial->isActive());
+    /** @test */
+    public function it_belongs_to_a_plan()
+    {
+        $relation = (new Subscription)->plan();
+
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\Plan::class, $relation->getRelated());
+    }
+
+    /** @test */
+    public function it_belongs_to_a_user()
+    {
+        $relation = (new Subscription)->user();
+
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\User::class, $relation->getRelated());
+    }
+
+    /** @test */
+    public function it_knows_how_to_mark_itself_as_started()
+    {
+        Carbon::setTestNow('now');
+
+        /** @var \App\Models\Subscription|\Mockery\MockInterface $subscription */
+        $subscription = $this->mock(Subscription::class, function (MockInterface $mock) {
+            $mock->makePartial()->shouldReceive('save')->once()->andReturnTrue();
+        })->setRelation('plan', (new Plan)->setAttribute('trial_days', 0));
+
+        $subscription->start();
+
+        $this->assertNotNull($subscription->started_at);
+        $this->assertEquals(Carbon::getTestNow()->timestamp, $subscription->started_at->timestamp);
+    }
+
+    /** @test */
+    public function it_has_a_method_to_check_if_the_subscription_has_been_started()
+    {
+        $subscription = (new Subscription)->setAttribute('started_at', null);
+        $this->assertFalse($subscription->isStarted());
+
+        $subscription = (new Subscription)->setAttribute('started_at', now()->addMonth());
+        $this->assertFalse($subscription->isStarted());
+
+        $subscription = (new Subscription)->setAttribute('started_at', now());
+        $this->assertTrue($subscription->isStarted());
+    }
+
+    /** @test */
+    public function it_has_a_method_to_check_if_the_subscription_is_active()
+    {
+        $ongoing = (new Subscription)->forceFill([
+            'started_at' => Carbon::yesterday(),
+            'billing_cycle_end' => Carbon::tomorrow(),
+        ]);
+
+        $onTrial = (new Subscription)->forceFill([
+            'started_at' => Carbon::yesterday(),
+            'trial_end' => Carbon::tomorrow(),
+        ]);
+
+        $noTrial = (new Subscription)->forceFill([
+            'started_at' => null,
+            'trial_end' => null,
+        ]);
+
+        $expired = (new Subscription)->forceFill([
+            'started_at' => Carbon::yesterday(),
+            'billing_cycle_end' => Carbon::yesterday(),
+        ]);
+
+        $unknown = (new Subscription)->forceFill([
+            'started_at' => Carbon::yesterday(),
+            'billing_cycle_end' => null,
+        ]);
+
         $this->assertTrue($ongoing->isActive());
+        $this->assertTrue($onTrial->isActive());
+        $this->assertFalse($noTrial->isActive());
         $this->assertFalse($expired->isActive());
+        $this->assertFalse($unknown->isActive());
     }
 
     /** @test */
@@ -62,13 +134,10 @@ class SubscriptionTest extends TestCase
         $subscription = new Subscription;
         $this->assertFalse($subscription->isTrialing());
 
-        $subscription->forceFill(['trial_start' => now()->subMonth(), 'trial_end' => now()->subDay()]);
+        $subscription->setAttribute('trial_end', now()->subDay());
         $this->assertFalse($subscription->isTrialing());
 
-        $subscription->forceFill(['trial_start' => now()->addDay(), 'trial_end' => now()->addMonth()]);
-        $this->assertFalse($subscription->isTrialing());
-
-        $subscription->forceFill(['trial_start' => now()->subMonth(), 'trial_end' => now()->addDay()]);
+        $subscription->setAttribute('trial_end', now()->addDay());
         $this->assertTrue($subscription->isTrialing());
     }
 
@@ -86,37 +155,6 @@ class SubscriptionTest extends TestCase
     }
 
     /** @test */
-    public function it_belongs_to_a_plan()
-    {
-        $relation = (new Subscription)->plan();
-
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
-        $this->assertInstanceOf(Plan::class, $relation->getRelated());
-    }
-
-    /** @test */
-    public function it_belongs_to_a_user()
-    {
-        $relation = (new Subscription)->user();
-
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
-        $this->assertInstanceOf(\App\Models\User::class, $relation->getRelated());
-    }
-
-    /** @test */
-    public function it_has_a_cancel_method()
-    {
-        Carbon::setTestNow('now');
-        $subscription = factory(Subscription::class)->create(['canceled_at' => null]);
-        $this->assertNull($subscription->canceled_at);
-
-        $subscription->cancel();
-
-        $this->assertNotNull($subscription->canceled_at);
-        $this->assertEquals(Carbon::now()->format('d/m/Y'), Carbon::parse($subscription->canceled_at)->format('d/m/Y'));
-    }
-
-    /** @test */
     public function it_has_observable_cancel_events()
     {
         $observables = (new Subscription)->getObservableEvents();
@@ -126,17 +164,17 @@ class SubscriptionTest extends TestCase
     }
 
     /** @test */
-    public function it_fires_both_cancel_events_when_save_is_successful()
+        public function it_fires_both_cancel_events_when_save_is_successful()
     {
         Event::fake();
 
-        /** @var \App\Models\Subscription $subscription */
-        $subscription = Mockery::mock(Subscription::class)
-            ->makePartial()
-            ->shouldReceive('save')->once()
-            ->andSet('id', 42)
-            ->andReturnTrue()
-            ->getMock();
+        /** @var \App\Models\Subscription|\Mockery\MockInterface $subscription */
+        $subscription = $this->mock(Subscription::class, function (MockInterface $mock) {
+            $mock->makePartial()
+                 ->shouldReceive('save')->once()
+                 ->andSet('id', 42)
+                 ->andReturnTrue();
+        });
 
         $subscription->cancel();
 
@@ -153,33 +191,17 @@ class SubscriptionTest extends TestCase
     {
         Event::fake();
 
-        /** @var \App\Models\Subscription $subscription */
-        $subscription = Mockery::mock(Subscription::class)
-            ->makePartial()
-            ->shouldReceive('save')->once()
-            ->andReturnFalse()
-            ->getMock();
+        /** @var \App\Models\Subscription|\Mockery\MockInterface $subscription */
+        $subscription = $this->mock(Subscription::class, function (MockInterface $mock) {
+            $mock->makePartial()
+                 ->shouldReceive('save')->once()
+                 ->andReturnFalse();
+        });
 
         $subscription->cancel();
 
         Event::assertNotDispatched('eloquent.canceled: '.get_class($subscription));
-        Event::assertDispatched('eloquent.canceling: '.get_class($subscription), function ($e, $actual) use ($subscription) {
-            return $actual->id === $subscription->id;
-        });
-    }
-
-    /** @test */
-    public function it_has_a_renew_method()
-    {
-        Carbon::setTestNow('now');
-        $subscription = factory(Subscription::class)->states('canceled')->create();
-        $this->assertFalse($subscription->isActive());
-
-        $subscription->renew();
-
-        $this->assertTrue($subscription->isActive());
-        $this->assertTrue($subscription->billing_cycle_end->greaterThan(Carbon::getTestNow()));
-        $this->assertEquals(Carbon::now()->format('d/m/Y'), Carbon::parse($subscription->billing_cycle_start)->format('d/m/Y'));
+        Event::assertDispatched('eloquent.canceling: '.get_class($subscription));
     }
 
     /** @test */
@@ -192,45 +214,103 @@ class SubscriptionTest extends TestCase
     }
 
     /** @test */
-    public function it_fires_both_renew_events_when_save_is_successful()
+    public function it_has_a_method_to_renew_the_subscription()
     {
         Event::fake();
+        Carbon::setTestNow('now');
 
-        /** @var \App\Models\Subscription $subscription */
-        $subscription = Mockery::spy(Subscription::class)
-            ->makePartial()
-            ->shouldReceive('save')->once()->andReturnTrue()
-            ->andSet('id', 42)
-            ->getMock();
+        /** @var \App\Models\Subscription|\Mockery\MockInterface $subscription */
+        $subscription = $this->mock(Subscription::class, function (MockInterface $mock) {
+            $mock->makePartial()->shouldReceive('save')->once()->andReturnTrue();
+        })
+        ->setRelation('plan', new Plan)
+        ->setAttribute('started_at', now()->subDay());
 
-        $subscription->setRelation('plan', factory(Plan::class)->create());
         $subscription->renew();
 
-        Event::assertDispatched('eloquent.renewed: '.get_class($subscription), function ($e, $actual) use ($subscription) {
-            return $actual->id === $subscription->id;
-        });
-        Event::assertDispatched('eloquent.renewing: '.get_class($subscription), function ($e, $actual) use ($subscription) {
-            return $actual->id === $subscription->id;
-        });
+        $this->assertTrue($subscription->isActive(), 'The subscription is not active as expected');
+        $this->assertEquals($subscription->billing_cycle_start->timestamp, Carbon::getTestNow()->timestamp);
+        $this->assertEquals($subscription->billing_cycle_end->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->duration)->timestamp);
+
+        $callback = function ($e, $model) use ($subscription) {
+            return $subscription->is($model);
+        };
+
+        Event::assertDispatched('eloquent.renewing: '.get_class($subscription), $callback);
+        Event::assertDispatched('eloquent.renewed: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.starting: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.started: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.reactivating: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.reactivated: '.get_class($subscription), $callback);
     }
 
     /** @test */
-    public function it_only_fires_renewing_event_when_save_fails()
+    public function renew_should_start_the_subscription_when_is_not_started()
     {
         Event::fake();
+        Carbon::setTestNow('now');
 
-        /** @var \App\Models\Subscription $subscription */
-        $subscription = Mockery::mock(Subscription::class)
-            ->makePartial()
-            ->shouldReceive('save')->once()->andReturnFalse()
-            ->getMock();
+        /** @var \App\Models\Subscription|\Mockery\MockInterface $subscription */
+        $subscription = $this->mock(Subscription::class, function (MockInterface $mock) {
+            $mock->makePartial()->shouldReceive('save')->once()->andReturnTrue();
+        })
+        ->setRelation('plan', new Plan)
+        ->setAttribute('subscription_start', null);
 
-        $subscription->setRelation('plan', factory(Plan::class)->create());
+        $this->assertTrue($subscription->isNotActive());
         $subscription->renew();
 
-        Event::assertNotDispatched('eloquent.renewed: '.get_class($subscription));
-        Event::assertDispatched('eloquent.renewing: '.get_class($subscription), function ($e, $actual) use ($subscription) {
-            return $actual->id === $subscription->id;
-        });
+        $this->assertTrue($subscription->isStarted());
+        $this->assertTrue($subscription->isActive(), 'The subscription is not active as expected');
+        $this->assertEquals($subscription->billing_cycle_start->timestamp, Carbon::getTestNow()->timestamp);
+        $this->assertEquals($subscription->billing_cycle_end->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->frequency)->timestamp);
+
+        $callback = function ($e, $model) use ($subscription) {
+            return $subscription->is($model);
+        };
+
+        Event::assertDispatched('eloquent.starting: '.get_class($subscription), $callback);
+        Event::assertDispatched('eloquent.started: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.renewing: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.renewed: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.reactivating: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.reactivated: '.get_class($subscription), $callback);
+    }
+
+    /** @test */
+    public function renew_should_dispatch_the_reactivation_events_if_the_subscription_was_canceled()
+    {
+        Event::fake();
+        Carbon::setTestNow('now');
+        /** @var \App\Models\Subscription|\Mockery\MockInterface $subscription */
+        $subscription = $this->mock(Subscription::class, function (MockInterface $mock) {
+            $mock->makePartial()->shouldReceive('save')->once()->andReturnTrue();
+        })
+        ->setRelation('plan', new Plan)
+        ->setAttribute('started_at', Carbon::getTestNow())
+        ->setAttribute('canceled_at', Carbon::getTestNow()->copy()->subDay());
+
+        $this->assertFalse($subscription->isActive());
+        $this->assertFalse($subscription->isNotStarted());
+
+        $subscription->renew();
+
+        $this->assertTrue($subscription->isNotCanceled());
+        $this->assertTrue($subscription->isActive(), 'The subscription is not active as expected');
+        $this->assertEquals($subscription->billing_cycle_start->timestamp, Carbon::getTestNow()->timestamp);
+        $this->assertEquals($subscription->billing_cycle_end->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->frequency)->timestamp);
+
+        $callback = function ($e, $model) use ($subscription) {
+            return $subscription->is($model);
+        };
+
+        Event::assertNotDispatched('eloquent.starting: '.get_class($subscription), $callback);
+        Event::assertNotDispatched('eloquent.started: '.get_class($subscription), $callback);
+        Event::assertDispatched('eloquent.renewing: '.get_class($subscription), $callback);
+        Event::assertDispatched('eloquent.renewed: '.get_class($subscription), $callback);
+        Event::assertDispatched('eloquent.reactivating: '.get_class($subscription), $callback);
+        Event::assertDispatched('eloquent.reactivated: '.get_class($subscription), $callback);
     }
 }
+
+

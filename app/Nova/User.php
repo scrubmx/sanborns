@@ -3,8 +3,7 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
-use App\Nova\Fields\Computed;
-use Laravel\Nova\Fields\{ Text, ID, Gravatar, HasMany };
+use Laravel\Nova\Fields\{ Date, Text, ID, Gravatar };
 
 class User extends Resource
 {
@@ -13,7 +12,7 @@ class User extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\User';
+    public static $model = \App\Models\User::class;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -28,7 +27,7 @@ class User extends Resource
      * @var array
      */
     public static $search = [
-        'name', 'email', 'phone',
+        'sanborns_id', 'name', 'email', 'phone',
     ];
 
     /**
@@ -40,14 +39,10 @@ class User extends Resource
     public function fields(Request $request)
     {
         return [
-            ID::make('Id Sanborns', 'sanborns_id')
-                ->sortable()
-                ->onlyOnDetail(),
+            ID::make('Sanborns ID')
+                ->sortable(),
 
-            Gravatar::make()
-                ->onlyOnIndex(),
-
-            Text::make('Nombre', 'name')
+            Text::make('Name')
                 ->sortable()
                 ->rules('required', 'max:255'),
 
@@ -55,19 +50,16 @@ class User extends Resource
                 ->sortable()
                 ->rules('required', 'email', 'max:254'),
 
-            Text::make('Ubicación', 'location')
+            Text::make('Location')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Text::make('Movil', 'phone')
+            Text::make('Phone')
                 ->sortable()
                 ->onlyOnDetail(),
 
-            Computed::make('Usuario creado', function () {
-                return $this->exists ? $this->created_at->format('F d, Y') : '—';
-            })->onlyOnDetail(),
-
-            HasMany::make('Emails'),
+            Date::make('Created At')
+                ->exceptOnForms(),
         ];
     }
 

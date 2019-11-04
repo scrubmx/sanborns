@@ -22,7 +22,7 @@
 
         <div id="app">
 
-            @include('layouts.partials._navigation')
+            @include('layouts._navigation')
 
             <div class="custom-box--size">
                 <div class="container">
@@ -36,14 +36,11 @@
                 </div><!-- .container -->
             </div><!-- .main-container -->
 
-            @include('layouts.partials._footer')
+            @include('layouts._footer')
 
         </div><!-- #app -->
 
         <!-- Scripts -->
         <script src="{{ asset('js/app.js') }}"></script>
-
-        @include('layouts.partials._modals')
-
     </body>
 </html>

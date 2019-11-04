@@ -7,47 +7,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property string $id
- * @property string $customer_id
  * @property int $user_id
  * @property string $plan_id
- * @property string $provider
  * @property \Illuminate\Support\Carbon $started_at
- * @property \Illuminate\Support\Carbon $trial_start
  * @property \Illuminate\Support\Carbon $trial_end
  * @property \Illuminate\Support\Carbon $billing_cycle_start
  * @property \Illuminate\Support\Carbon $billing_cycle_end
  * @property \Illuminate\Support\Carbon $canceled_at
  * @property \Illuminate\Support\Carbon $grace_period_until
+ * @property \Illuminate\Support\Carbon $next_billing_date
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \App\Models\Plan $plan
  * @property \App\Models\User $user
+ * @property-write \Illuminate\Support\Carbon $next_payment_date
  */
 class Subscription extends Model
 {
     use Traits\Immutables,
         Traits\Presentable;
-
-    /**
-     * These are extra user-defined events observers may subscribe to.
-     *
-     * @var array
-     */
-    protected $observables = [
-        'canceling',
-        'canceled',
-        'renewing',
-        'renewed',
-        'starting',
-        'started',
-    ];
-
-    /**
-     * The attributes that should not be mutated once they are set.
-     *
-     * @var array
-     */
-    protected $immutables = ['id', 'started_at'];
 
     /**
      * The "type" of the auto-incrementing ID.
@@ -64,16 +42,45 @@ class Subscription extends Model
     public $incrementing = false;
 
     /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array
+     */
+    protected $appends = ['next_payment_date'];
+
+    /**
+     * The attributes that should not be mutated once they are set.
+     *
+     * @var array
+     */
+    protected $immutables = ['id', 'started_at'];
+
+    /**
+     * These are extra user-defined events observers may subscribe to.
+     *
+     * @var array
+     */
+    protected $observables = [
+        'canceling',
+        'canceled',
+        'reactivating',
+        'reactivated',
+        'renewing',
+        'renewed',
+        'starting',
+        'started',
+    ];
+
+    /**
      * The attributes that should be mutated to dates.
      *
      * @var array
      */
     protected $dates = [
         'started_at',
+        'trial_end',
         'billing_cycle_start',
         'billing_cycle_end',
-        'trial_start',
-        'trial_end',
         'canceled_at',
         'grace_period_until',
     ];
@@ -86,15 +93,6 @@ class Subscription extends Model
     protected $casts = ['user_id' => 'int'];
 
     /**
-     * The event map for the model.
-     *
-     * @var array
-     */
-    protected $dispatchesEvents = [
-        'updated' => \App\Events\SubscriptionUpdated::class,
-    ];
-
-    /**
      * The model presenter full class path.
      *
      * @var string
@@ -104,21 +102,21 @@ class Subscription extends Model
     /**
      * Mark a subscription as cancelled.
      *
-     * @param  \DateTime|string|null  $canceled_at
+     * @param  array  $options
      * @return bool
      */
-    public function cancel($canceled_at = null) : bool
+    public function cancel(array $options = []) : bool
     {
         if ($this->isCanceled() || $this->fireModelEvent('canceling') === false) {
             return false;
         }
 
         $this->forceFill([
-            'canceled_at' => $canceled_at ?? now(),
+            'canceled_at' => now(),
             'grace_period_until' => $this->isTrialing() ? $this->trial_end : $this->billing_cycle_end,
         ]);
 
-        if ($saved = $this->save()) {
+        if ($saved = $this->save($options)) {
             $this->fireModelEvent('canceled');
         }
 
@@ -128,23 +126,37 @@ class Subscription extends Model
     /**
      * Update a subscription billing timestamps (according to the related plan).
      *
-     * @param  array  $attributes
+     * @param  array  $options
      * @return bool
      */
-    public function renew(array $attributes = [])
+    public function renew(array $options = []) : bool
     {
+        if ($this->isNotStarted()) {
+            return $this->start($options);
+        }
+
         if ($this->fireModelEvent('renewing') === false) {
             return false;
         }
 
-        $this->forceFill([
+        if ($wasCancelled = $this->isCanceled()) {
+            if ($this->fireModelEvent('reactivating') === false) {
+                return false;
+            }
+        }
+
+        $saved = $this->forceFill([
+            'billing_cycle_start' => now(),
+            'billing_cycle_end' => now()->addMonthsWithOverflow($this->plan->frequency),
             'canceled_at' => null,
             'grace_period_until' => null,
-            'billing_cycle_start' => $attributes['billing_cycle_start'] ?? now(),
-            'billing_cycle_end' => $attributes['billing_cycle_end'] ?? now()->addMonthsWithOverflow($this->plan->frequency),
-        ]);
+        ])->save($options);
 
-        if ($saved = $this->save()) {
+        if ($saved) {
+            if ($wasCancelled) {
+                $this->fireModelEvent('reactivated');
+            }
+
             $this->fireModelEvent('renewed');
         }
 
@@ -152,44 +164,35 @@ class Subscription extends Model
     }
 
     /**
-     * Update a subscription billing timestamps (according to the related plan).
+     * Mark a subscription as started.
      *
-     * @param  array  $attrs
+     * @param  array  $options
      * @return bool
      */
-    public function start(array $attrs = [])
+    public function start(array $options = []) : bool
     {
-        if ($this->isStarted() || $this->fireModelEvent('starting') === false) {
+        if ($this->isStarted()) {
             return false;
         }
 
+        if ($this->fireModelEvent('starting') === false) {
+            return false;
+        }
+
+        $trialDays = (int) $this->plan->trial_days;
+
         $this->forceFill([
-            'started_at' => $attrs['started_at'] ?? now(),
-            'billing_cycle_start' => $attrs['billing_cycle_start'] ?? now(),
-            'billing_cycle_end' => $attrs['billing_cycle_end'] ?? now()->addMonthsWithOverflow($this->plan->frequency),
+            'started_at' => now(),
+            'trial_end' => $trialDays ? now()->addDays($trialDays) : null,
+            'billing_cycle_start' => now()->addDays($trialDays),
+            'billing_cycle_end' => now()->addDays($trialDays)->addMonthsWithOverflow($this->plan->frequency),
         ]);
 
-        if ($saved = $this->save()) {
+        if ($saved = $this->save($options)) {
             $this->fireModelEvent('started');
         }
 
         return $saved;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isActive() : bool
-    {
-        return optional($this->billing_cycle_end)->isFuture() || $this->isTrialing() || $this->isOnGracePeriod();
-    }
-
-    /**
-     * @return bool
-     */
-    public function isNotActive() : bool
-    {
-        return ! $this->isActive();
     }
 
     /**
@@ -211,9 +214,25 @@ class Subscription extends Model
     /**
      * @return bool
      */
+    public function isActive() : bool
+    {
+        return optional($this->billing_cycle_end)->isFuture() || $this->isTrialing() || $this->isOnGracePeriod();
+    }
+
+    /**
+     * @return bool
+     */
+    public function isNotActive() : bool
+    {
+        return ! $this->isActive();
+    }
+
+    /**
+     * @return bool
+     */
     public function isTrialing() : bool
     {
-        return optional($this->trial_start)->isPast() && optional($this->trial_end)->isFuture();
+        return (bool) optional($this->trial_end)->isFuture();
     }
 
     /**
@@ -255,6 +274,22 @@ class Subscription extends Model
     {
         return ! $this->isOnGracePeriod();
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Eloquent Accessors and Mutators
+    |--------------------------------------------------------------------------
+    */
+
+    /**
+     * @used-by \App\Models\Subscription::$appends
+     * @return string|null
+     */
+    protected function getNextPaymentDateAttribute()
+    {
+        return $this->isTrialing() ? $this->trial_end : $this->billing_cycle_end;
+    }
+
 
     /*
     |--------------------------------------------------------------------------

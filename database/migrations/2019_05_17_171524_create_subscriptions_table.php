@@ -15,12 +15,9 @@ class CreateSubscriptionsTable extends Migration
     {
         Schema::create('subscriptions', function (Blueprint $table) {
             $table->string('id')->unique();
-            $table->string('customer_id')->nullable();
             $table->integer('user_id')->unsigned();
             $table->string('plan_id');
-            $table->enum('provider', ['conekta', 'openpay', 'prepaid', 'sanborns'])->nullable();
             $table->timestamp('started_at')->nullable();
-            $table->timestamp('trial_start')->nullable();
             $table->timestamp('trial_end')->nullable();
             $table->timestamp('billing_cycle_start')->nullable();
             $table->timestamp('billing_cycle_end')->nullable();

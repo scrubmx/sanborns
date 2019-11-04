@@ -14,7 +14,7 @@ class Benefit extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\Benefit';
+    public static $model = \App\Models\Benefit::class;
 
     /**
      * The single value that should be used to represent the resource when being displayed.

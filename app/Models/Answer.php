@@ -5,6 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property int $question_id
+ * @property string $text
+ * @property bool $correct
+ * @property string $order
+ * @property \App\Models\Question $question
+ */
 class Answer extends Model
 {
     /**
@@ -12,14 +20,22 @@ class Answer extends Model
      *
      * @var array
      */
-    protected $fillable = ['question_id', 'text', 'correct', 'order'];
+    protected $fillable = [
+        'question_id',
+        'text',
+        'correct',
+        'order',
+    ];
 
     /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
-    protected $casts = ['correct' => 'boolean', 'order' => 'integer'];
+    protected $casts = [
+        'correct' => 'bool',
+        'order' => 'int',
+    ];
 
     /**
      * Indicates if the model should be timestamped.

@@ -23,6 +23,7 @@ class CreateUsersTable extends Migration
             $table->date('birthday')->nullable();
             $table->string('password', 60)->nullable();
             $table->char('provisional_password', 8)->nullable();
+            $table->timestamp('first_login')->nullable();
             $table->timestamp('last_login')->nullable();
             $table->rememberToken();
             $table->timestamps();

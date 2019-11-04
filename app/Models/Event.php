@@ -5,6 +5,26 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
 use Illuminate\Database\Eloquent\Relations\{ HasMany, BelongsTo };
 
+/**
+ * @property int $id
+ * @property int $category_id
+ * @property string $title
+ * @property string $slug
+ * @property string $content
+ * @property string $city
+ * @property string $venue
+ * @property string $address
+ * @property string $legal
+ * @property string $index_image
+ * @property string $single_image
+ * @property \Illuminate\Support\Carbon $valid_from
+ * @property \Illuminate\Support\Carbon $valid_to
+ * @property \Illuminate\Support\Carbon $published_at
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
+
+ */
 class Event extends Model
 {
     use Traits\Sluggable,
@@ -25,8 +45,6 @@ class Event extends Model
         'legal',
         'venue',
         'address',
-        'deleted_at',
-        'published_at',
     ];
 
     /**
@@ -34,7 +52,9 @@ class Event extends Model
      *
      * @var array
      */
-    protected $dates = ['valid_from', 'valid_to', 'published_at', 'deleted_at'];
+    protected $dates = [
+        'valid_from', 'valid_to',
+    ];
 
     /**
      * Return the column name to generate the slug from.

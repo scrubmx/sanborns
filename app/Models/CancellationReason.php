@@ -19,14 +19,9 @@ class CancellationReason extends Model
     ];
 
     /**
-     * The attributes that should be mutated to dates.
+     * Define a one-to-many relationship.
      *
-     * @var array
-     */
-    protected $dates = ['created_at'];
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\belongsTo
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function subscriptions()
     {

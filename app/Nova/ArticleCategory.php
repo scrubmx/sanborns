@@ -13,7 +13,7 @@ class ArticleCategory extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\ArticleCategory';
+    public static $model = \App\Models\ArticleCategory::class;
 
     /**
      * Indicates if the resource should be displayed in the sidebar.

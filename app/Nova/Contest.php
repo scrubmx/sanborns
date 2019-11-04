@@ -14,7 +14,7 @@ class Contest extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\Contest';
+    public static $model = \App\Models\Contest::class;
 
     /**
      * The single value that should be used to represent the resource when being displayed.

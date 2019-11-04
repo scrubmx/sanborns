@@ -6,9 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property string $id
+ * @property string $sanborns_id
  * @property string $name
- * @property string $openpay_id
- * @property string $conekta_id
  * @property string $description
  * @property int $amount
  * @property string $interval

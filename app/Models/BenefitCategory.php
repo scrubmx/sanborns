@@ -5,6 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
 
+/**
+ * @property int $id
+ * @property string $name
+ * @property string $slug
+ * @property \Illuminate\Support\Carbon $deleted_at
+ */
 class BenefitCategory extends Model
 {
     use Traits\Sluggable,
@@ -24,13 +30,6 @@ class BenefitCategory extends Model
      * @var bool
      */
     public $timestamps = false;
-
-    /**
-     * The attributes that should be mutated to dates.
-     *
-     * @var array
-     */
-    protected $dates = ['deleted_at'];
 
     /**
      * Return the column name to generate the slug from.

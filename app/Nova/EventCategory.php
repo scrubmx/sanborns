@@ -13,7 +13,7 @@ class EventCategory extends Resource
      *
      * @var string
      */
-    public static $model = 'App\\Models\EventCategory';
+    public static $model = \App\Models\EventCategory::class;
 
     /**
      * Indicates if the resource should be displayed in the sidebar.

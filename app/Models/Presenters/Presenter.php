@@ -2,8 +2,6 @@
 
 namespace App\Models\Presenters;
 
-use Illuminate\Support\Carbon;
-
 abstract class Presenter
 {
     /**
@@ -62,45 +60,6 @@ abstract class Presenter
         }
 
         return "$domain/{$path}?w={$width}&h={$height}&fit=crop&crop=faces&auto=compress";
-    }
-
-    /**
-     * @param  \Illuminate\Support\Carbon|null  $date
-     * @return string
-     */
-    public function simpleDate(?Carbon $date) : string
-    {
-        return is_null($date) ? '-' : ucfirst($date->format('d/m/Y'));
-    }
-
-    /**
-     * @param  \Illuminate\Support\Carbon|null  $date
-     * @return string
-     */
-    public function simpleTime(?Carbon $date) : string
-    {
-        return is_null($date) ? '-' : ucfirst($date->format('h:i a'));
-    }
-
-    /**
-     * @param  \Illuminate\Support\Carbon|null  $date
-     * @return string
-     */
-    public function humanDate(?Carbon $date) : string
-    {
-        return is_null($date) ? '-' : ucfirst($this->translate($date->format('d \d\e F \d\e\l Y')));
-    }
-
-    /**
-     * @param  string  $date
-     * @return string
-     */
-    protected function translate(string $date) : string
-    {
-        $month_ES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-        $month_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-        return str_replace($month_EN, $month_ES, $date);
     }
 
     /**
