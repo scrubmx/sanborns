@@ -1,0 +1,66 @@
+language: php
+
+dist: xenial
+sudo: required
+
+addons:
+  mariadb: '10.2'
+  chrome: 'stable'
+
+node_js:
+  - '12.13.0'
+
+matrix:
+  fast_finish: true
+  include:
+    - php: '7.2'
+    - php: '7.3'
+  allow_failures:
+    - php: '7.3'
+
+cache:
+  directories:
+    - node_modules
+    - $HOME/.composer/cache
+
+before_install:
+  - mysql -u root -e 'CREATE DATABASE dusk;'
+  - phpenv config-rm xdebug.ini
+  - composer self-update
+  - cp .env.travis .env
+
+install:
+  - composer install --no-interaction --no-suggest --no-progress --optimize-autoloader
+  - npm install
+  - npm run production
+  - php artisan key:generate
+
+before_script:
+  - php artisan dusk:chrome-driver 72
+  - google-chrome-stable --headless --disable-gpu --remote-debugging-port=9222 http://localhost &
+  - php artisan serve --quiet &
+
+script:
+  - npm test
+  - php vendor/bin/phpunit
+  - travis_retry php artisan dusk
+
+notifications:
+  email:
+    recipients:
+      - jgonzalez@datacreativa.rocks
+      - rosenblum@datacreativa.rocks
+      - pgonzalez@datacreativa.rocks
+      - chernandez@datacreativa.rocks
+      - mruiz@datacreativa.rocks
+      - armandocalderon@thehiveteam.com
+      - alejandrosuarez@thehiveteam.com
+      - rodrigocampos@thehiveteam.com
+      - jzarate@mediakey.com.mx
+
+deploy:
+  provider: script
+  script: bash deploy.sh
+  on:
+    php: '7.2'
+    branch: master

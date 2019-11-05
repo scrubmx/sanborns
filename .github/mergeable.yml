@@ -1,0 +1,27 @@
+# Configuration for mergeable – https://github.com/mergeability/mergeable
+
+version: 2
+
+mergeable:
+  - when: pull_request.*
+    validate:
+      - do: label
+        must_exclude:
+          regex: "don't merge"
+
+      - do: description
+        must_exclude:
+          regex: '-\s\[\s\]'
+          message: 'Make sure mark checklist items as complete or remove them when non applicable'
+
+      - do: dependent
+        changed:
+          file: 'package.json'
+          files: ['package-lock.json']
+          message: 'Make sure to include corresponding lock file when updating package.json'
+
+      - do: dependent
+        changed:
+          file: 'composer.json'
+          files: ['composer.lock']
+          message: 'Make sure to include corresponding lock file when updating composer.json'

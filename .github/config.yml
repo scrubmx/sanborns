@@ -1,0 +1,14 @@
+# Configuration for welcome – https://github.com/behaviorbot/welcome
+
+newPRWelcomeComment: >
+  🎉 Thanks for opening your first pull request!
+
+  👍Please make sure to:
+  - [ ] Check out our code style guidelines in the readme
+  - [ ] Follow and update the pull request template
+  - [ ] Request a code review when you are done
+
+firstPRMergeComment: >
+  🎉 Congrats! Your first pull request was merged!
+
+  <p align="center"><img src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif"></p>

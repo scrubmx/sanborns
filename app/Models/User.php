@@ -82,7 +82,7 @@ class User extends Authenticatable
      */
     public function owns(Model $related, $column = 'user_id') : bool
     {
-        return (int) $this->getKey() === (int) $related->$column;
+        return ($key = $this->getKey()) && (int) $key === (int) $related->$column;
     }
 
     /*
@@ -126,7 +126,7 @@ class User extends Authenticatable
     public function experiences() : BelongsToMany
     {
         return $this->belongsToMany(Experience::class, 'user_experiences')
-            ->withPivot('redeemed_at', 'redeem_token');
+                    ->withPivot('redeemed_at', 'redeem_token');
     }
 
     /**
@@ -137,8 +137,8 @@ class User extends Authenticatable
     public function benefits() : BelongsToMany
     {
         return $this->belongsToMany(Benefit::class, 'user_benefit')
-            ->using(Relations\UserBenefit::class)
-            ->withPivot('redeemed_at');
+                    ->using(Relations\UserBenefit::class)
+                    ->withPivot('redeemed_at');
     }
 
     /**
