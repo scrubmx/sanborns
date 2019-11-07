@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
-use Illuminate\Database\Eloquent\Relations\{ HasMany, BelongsTo };
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
@@ -55,16 +57,6 @@ class Event extends Model
     protected $dates = [
         'valid_from', 'valid_to',
     ];
-
-    /**
-     * Return the column name to generate the slug from.
-     *
-     * @return string
-     */
-    public function buildSlugFrom() : string
-    {
-        return 'title';
-    }
 
     /**
      * The model presenter full class path.

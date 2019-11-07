@@ -4,11 +4,12 @@ namespace App\Models\Relations;
 
 use App\Models\Traits\Immutables;
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Support\Carbon;
 
 /**
+ * @property int $int
  * @property int $user_id
  * @property int $benefit_id
- * @property string $redeem_token
  * @property \Illuminate\Support\Carbon $redeemed_at
  */
 class UserBenefit extends Pivot
@@ -47,6 +48,13 @@ class UserBenefit extends Pivot
     protected $immutables = ['redeemed_at'];
 
     /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    /**
      * The "booting" method of the model.
      *
      * @overrides \Illuminate\Database\Eloquent\Relations\Pivot
@@ -59,7 +67,7 @@ class UserBenefit extends Pivot
 
         // Set a default value for the redeemed at column
         static::creating(function (self $model) {
-            $model->redeemed_at = $model->redeemed_at ?? now();
+            $model->redeemed_at = $model->redeemed_at ?? Carbon::now();
         });
     }
 }

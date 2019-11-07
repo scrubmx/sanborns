@@ -117,7 +117,7 @@
                         <p class="navbar-link" style="display: inline-block; font-size: 12px;"><a href="{{ route('benefits.index') }}" style="color: #9E9E9E; text-decoration:none;">Beneficios</a></p>
                         <p class="navbar-link" style="display: inline-block; font-size: 12px;"><a href="{{ route('tickets.index') }}" style="color: #9E9E9E; text-decoration:none;">Boletos</a></p>
                         <p class="navbar-link" style="display: inline-block; font-size: 12px;"><a href="{{ route('experience.index') }}" style="color: #9E9E9E; text-decoration:none;">Experiencias</a></p>
-                        <p class="navbar-link" style="display: inline-block; font-size: 12px; margin-right: 0; padding-right: 0;"><a href="{{ route('contests.index') }}" style="color: #9E9E9E; text-decoration:none;">Trivias</a></p>
+                        <p class="navbar-link" style="display: inline-block; font-size: 12px; margin-right: 0; padding-right: 0;"><a href="{{ route('trivia.index') }}" style="color: #9E9E9E; text-decoration:none;">Trivias</a></p>
                         <div style="border-bottom: 1px solid #E9E9E9; margin: 10px 5%;"></div>
                     </div>
                     </td>
@@ -154,7 +154,7 @@
                             <p style="color: #9E9E9E; font-size: 13px; line-height: 1.6;">Por favor envía un correo con tu reporte a <br><a href="mailto:contacto@circuloplussanborns.com"  style="color: #9E9E9E; text-decoration: none;">contacto@circuloplussanborns.com</a></p>
                         </div>
                         <div style="border-bottom: 1px solid #E9E9E9;"></div>
-                        <p class="footer--legals" style="color: #9E9E9E; font-size: 12px; text-align:center; margin: 30px 0;"><span class="footer--brand">© Círculo Plus Sanborns 2019</span><span class="footer--separator"> | </span><a href="{{ route('terms') }}" style="color: #9E9E9E; display: inline-block; text-decoration: none;">Términos y condiciones</a> | <a href="{{ route('privacy') }}" style="color: #9E9E9E; display: inline-block; text-decoration: none;">Avisos de privacidad</a></p>
+                        <p class="footer--legals" style="color: #9E9E9E; font-size: 12px; text-align:center; margin: 30px 0;"><span class="footer--brand">© Círculo Plus Sanborns 2019</span><span class="footer--separator"> | </span><a href="{{ route('pages.terms') }}" style="color: #9E9E9E; display: inline-block; text-decoration: none;">Términos y condiciones</a> | <a href="{{ route('pages.privacy') }}" style="color: #9E9E9E; display: inline-block; text-decoration: none;">Avisos de privacidad</a></p>
                     </td>
                 </tr>
             </table>

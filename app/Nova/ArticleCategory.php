@@ -3,6 +3,7 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
+use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -46,11 +47,14 @@ class ArticleCategory extends Resource
     ];
 
     /**
-     * Indicates if the resource should be displayed in the sidebar.
+     * Get the displayable label of the resource.
      *
-     * @var bool
+     * @return string
      */
-    public static $displayInNavigation = false;
+    public static function label()
+    {
+        return 'Categories';
+    }
 
     /**
      * Get the fields displayed by the resource.
@@ -61,8 +65,15 @@ class ArticleCategory extends Resource
     public function fields(Request $request)
     {
         return [
+            ID::make('Id')
+                ->sortable(),
+
             Text::make('Name')
                 ->sortable(),
+
+            Text::make('Articles Count')
+                ->sortable()
+                ->onlyOnIndex(),
         ];
     }
 }

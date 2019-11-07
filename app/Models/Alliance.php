@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\{ Model, Softdeletes };
+use Illuminate\Database\Eloquent\Softdeletes;
 
 /**
  * @property int $id
@@ -63,6 +64,6 @@ class Alliance extends Model
      */
     public function benefits() : HasMany
     {
-        return $this->hasMany(Benefit::class, 'ally_id');
+        return $this->hasMany(Benefit::class, 'alliance_id');
     }
 }

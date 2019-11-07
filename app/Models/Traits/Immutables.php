@@ -14,7 +14,6 @@ trait Immutables
      * @param  string  $key
      * @param  mixed  $value
      * @return mixed
-     *
      * @throws \LogicException
      */
     public function setAttribute($key, $value)
@@ -26,10 +25,20 @@ trait Immutables
         // First we will check for the presence of the attribute in the immutables
         // array property if found then we'll check if a value has already been
         // set in the model attributes. If both conditions are met just bail.
-        if (in_array($key, $this->immutables) && isset($this->attributes[$key])) {
+        if (in_array($key, $this->getImmutables()) && $this->getAttributeValue($key)) {
             return $this;
         }
 
         return parent::setAttribute($key, $value);
+    }
+
+    /**
+     * Get the attributes that should be immutable.
+     *
+     * @return array
+     */
+    public function getImmutables()
+    {
+        return $this->immutables;
     }
 }

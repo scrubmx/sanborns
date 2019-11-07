@@ -2,9 +2,10 @@
 
 namespace Test\Unit\Models;
 
-use Tests\TestCase;
-use App\Models\{ Cinema, User };
+use App\Models\Cinema;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Tests\TestCase;
 
 class CinemaTest extends TestCase
 {

@@ -2,13 +2,14 @@
 
 namespace Tests\Units\Models;
 
-use Tests\TestCase;
+use App\Models\Experience;
+use App\Models\ExperienceCategory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\{ Experience, ExperienceCategory };
+use Tests\TestCase;
 
 class ExperienceTest extends TestCase
 {
-     /** @test */
+    /** @test */
     public function it_can_be_soft_deleted()
     {
         $experience = new Experience;

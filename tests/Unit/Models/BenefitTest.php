@@ -2,13 +2,12 @@
 
 namespace Tests\Units\Models;
 
+use App\Models\Benefit;
 use Tests\TestCase;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\{ Benefit, BenefitCategory, Alliance };
 
 class BenefitTest extends TestCase
 {
-     /** @test */
+    /** @test */
     public function it_can_be_soft_deleted()
     {
         $benefit = new Benefit;
@@ -53,22 +52,12 @@ class BenefitTest extends TestCase
     }
 
     /** @test */
-    public function it_belongs_to_a_category()
-    {
-        $relation = (new Benefit)->category();
-
-        $this->assertInstanceOf(BelongsTo::class, $relation);
-        $this->assertInstanceOf(BenefitCategory::class, $relation->getRelated());
-        $this->assertEquals('category_id', $relation->getForeignKeyName());
-    }
-
-    /** @test */
     public function it_belongs_to_a_ally()
     {
         $relation = (new Benefit)->alliance();
 
-        $this->assertInstanceOf(BelongsTo::class, $relation);
-        $this->assertInstanceOf(Alliance::class, $relation->getRelated());
-        $this->assertEquals('ally_id', $relation->getForeignKeyName());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\Alliance::class, $relation->getRelated());
+        $this->assertEquals('alliance_id', $relation->getForeignKeyName());
     }
 }

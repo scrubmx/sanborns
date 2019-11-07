@@ -2,9 +2,9 @@
 
 namespace Tests\Unit\Models\Traits;
 
-use Tests\TestCase;
 use App\Models\Traits\Broadcasts;
 use Illuminate\Database\Eloquent\Model;
+use Tests\TestCase;
 
 class BroadcastsTest extends TestCase
 {

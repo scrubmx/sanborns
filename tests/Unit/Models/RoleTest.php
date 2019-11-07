@@ -2,19 +2,24 @@
 
 namespace Tests\Unit\Models;
 
-use Tests\TestCase;
 use App\Models\Role;
-use App\Models\Traits\Sluggable;
+use Tests\TestCase;
 
 class RoleTest extends TestCase
 {
     /** @test */
-    public function it_is_sluggable()
+    public function it_uses_the_sluggable_trait()
     {
         $role = new Role;
 
-        $this->assertArrayHasKey(Sluggable::class, class_uses($role));
+        $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($role));
         $this->assertEquals('slug', $role->saveSlugTo());
         $this->assertEquals('name', $role->buildSlugFrom());
+    }
+
+    /** @test */
+    public function it_has_constants_for_the_admin_role_name()
+    {
+        $this->assertEquals('administrator', Role::ADMIN);
     }
 }

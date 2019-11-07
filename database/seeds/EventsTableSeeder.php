@@ -1,7 +1,9 @@
 <?php
 
+use App\Models\Event;
+use App\Models\EventCategory;
+use App\Models\Ticket;
 use Illuminate\Database\Seeder;
-use App\Models\{ Event, EventCategory, Ticket };
 
 class EventsTableSeeder extends Seeder
 {

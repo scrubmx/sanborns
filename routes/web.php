@@ -14,10 +14,8 @@
 /* @var \Illuminate\Routing\Router $router */
 $router->get('/', 'HomeController@index')->name('home');
 
-$router->auth();
-$router->get('ingresar', 'Auth\LoginController@showLoginForm')->name('login');
-$router->post('ingresar', 'Auth\LoginController@login')->name('session.store');
-$router->get('ingresar/auto', 'Auth\AutoLoginController@login')->name('login.auto');
+$router->auth(['register' => false]);
+$router->permanentRedirect('ingresar', 'login');
 
 /*
 |--------------------------------------------------------------------------
@@ -25,6 +23,14 @@ $router->get('ingresar/auto', 'Auth\AutoLoginController@login')->name('login.aut
 |--------------------------------------------------------------------------
 */
 
-$router->get('page/privacy', 'PageController@privacy')->name('privacy');
-$router->get('page/terms', 'PageController@term')->name('terms');
-$router->get('page/faq', 'PageController@faq')->name('faq');
+$router->get('pages/faq', 'PageController@faq')->name('pages.faq');
+$router->get('pages/privacy', 'PageController@privacy')->name('pages.privacy');
+$router->get('pages/terms', 'PageController@terms')->name('pages.terms');
+
+$router->get('contact', 'ContactController@create')->name('contact.create');
+$router->post('contact', 'ContactController@store')->name('contact.store');
+
+$router->get('search', 'SearchController@index')->name('search.index');
+
+$router->get('beneficios', 'BenefitController@index')->name('benefits.index');
+$router->get('beneficios/{benefit}', 'BenefitController@show')->name('benefits.show');

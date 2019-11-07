@@ -3,8 +3,11 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
+use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\Select;
+use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{Date, Text, Select, Boolean};
 
 class Cinema extends Resource
 {
@@ -69,7 +72,7 @@ class Cinema extends Resource
                 ->hideFromIndex(),
 
             Boolean::make('Disponible', function () {
-                    return $this->user_id ? false : true;
+                return $this->user_id ? false : true;
             }),
         ];
     }

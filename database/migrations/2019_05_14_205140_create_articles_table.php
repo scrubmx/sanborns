@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateArticlesTable extends Migration
 {
@@ -28,8 +28,8 @@ class CreateArticlesTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('author_id')->references('id')->on('authors')->onDelete('cascade');
-            $table->foreign('category_id')->references('id')->on('article_categories')->onDelete('cascade');
+            $table->foreign('author_id')->references('id')->on('article_authors')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreign('category_id')->references('id')->on('article_categories')->onUpdate('cascade')->onDelete('cascade');
         });
     }
 

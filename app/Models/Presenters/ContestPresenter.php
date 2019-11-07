@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 class ContestPresenter extends Presenter
 {
     /**
-     * @var \App\Models\Contest
+     * @var \App\Models\Trivia
      */
     protected $model;
 }

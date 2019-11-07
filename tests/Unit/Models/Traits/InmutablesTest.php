@@ -2,11 +2,11 @@
 
 namespace Tests\Unit\Models\Traits;
 
-use LogicException;
-use Tests\TestCase;
-use Illuminate\Support\Carbon;
 use App\Models\Traits\Immutables;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
+use LogicException;
+use Tests\TestCase;
 
 class ImmutablesTest extends TestCase
 {

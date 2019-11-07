@@ -1,7 +1,8 @@
 <?php
 
+use App\Models\Article;
+use App\Models\ArticleCategory;
 use Illuminate\Database\Seeder;
-use App\Models\{ Article, ArticleCategory };
 
 class ArticlesTableSeeder extends Seeder
 {

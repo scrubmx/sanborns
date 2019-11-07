@@ -2,8 +2,9 @@
 
 namespace Test\Unit\Models;
 
+use App\Models\Event;
+use App\Models\EventCategory;
 use Tests\TestCase;
-use App\Models\{ Event, EventCategory };
 
 class EventCategoryTest extends TestCase
 {

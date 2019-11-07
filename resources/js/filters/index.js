@@ -7,7 +7,7 @@ import moment from 'moment'
  * @param  {String}  format
  * @return {String}
  */
-export function toDate(date, format='DD[/]MM[/]YYYY') {
+export function toDate(date, format = 'DD[/]MM[/]YYYY') {
     return moment(date, 'YYYY-MM-DD').format(format);
 }
 
@@ -18,7 +18,7 @@ export function toDate(date, format='DD[/]MM[/]YYYY') {
  * @param  {Boolean}  cents
  * @return {String}
  */
-export function toMoney (amount, cents=true) {
+export function toMoney (amount, cents = true) {
     let total = cents ? amount / 100 : amount;
 
     return '$ ' + Number(total).toFixed(2).replace(/(\d)(?=(\d{3})+\.)/g, '$1,') + ' MXN';

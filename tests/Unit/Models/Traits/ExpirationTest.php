@@ -2,14 +2,14 @@
 
 namespace Tests\Unit\Models\Traits;
 
-use Tests\TestCase;
-use Illuminate\Support\Carbon;
 use App\Models\Traits\Expiration;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
+use Tests\TestCase;
 
 class ExpirationTest extends TestCase
 {

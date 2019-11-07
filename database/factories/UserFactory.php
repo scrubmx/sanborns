@@ -1,14 +1,14 @@
 <?php
 
-/* @var $factory \Illuminate\Database\Eloquent\Factory */
-
+use App\Models\Role;
+use App\Models\User;
 use Faker\Generator as Faker;
-use App\Models\{ User, Role };
 
+/* @var $factory \Illuminate\Database\Eloquent\Factory */
 $factory->define(User::class, function (Faker $faker) {
     return [
         'name' => $faker->name,
-        'sanborns_id' => $faker->unique()->randomDigit,
+        'sanborns_id' => $faker->numerify('########'),
         'email' => $faker->unique()->safeEmail,
         'phone' => $faker->phoneNumber,
         'password' => 'password',

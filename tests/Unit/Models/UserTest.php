@@ -2,23 +2,47 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Tests\TestCase;
-use App\Models\{ User, Subscription };
-use Illuminate\Database\Eloquent\Relations\{ BelongsToMany, HasOne };
 
 class UserTest extends TestCase
 {
     /** @test */
-    public function it_uses_soft_deletes()
+    public function it_uses_notifiable_trait()
     {
-        $user = (new User)->setAttribute('deleted_at', '2018-01-01 00:00:00');
-
-        $this->assertArrayHasKey(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($user));
-        $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $user->deleted_at);
+        $this->assertArrayHasKey(\Illuminate\Notifications\Notifiable::class, class_uses(new User));
     }
 
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_uses_soft_deletes_trait()
+    {
+        $user = new User;
+
+        $this->assertArrayHasKey(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($user));
+        $this->assertContains('deleted_at', $user->getDates());
+    }
+
+    /** @test */
+    public function it_uses_broadcasts_trait()
+    {
+        $user = (new User)->setAttribute('id', 42);
+
+        $this->assertArrayHasKey(\App\Models\Traits\Broadcasts::class, class_uses($user));
+        $this->assertEquals('App.Models.User.42', $user->broadcastChannel());
+    }
+
+    /** @test */
+    public function it_uses_immutables_trait()
+    {
+        $user = new User;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Immutables::class, class_uses($user));
+        $this->assertContains('first_login', $user->getImmutables());
+    }
+
+    /** @test */
+    public function it_uses_presentable_trait()
     {
         $user = new User;
 
@@ -27,53 +51,86 @@ class UserTest extends TestCase
     }
 
     /** @test */
-    public function it_has_belongs_to_many_roles()
+    public function it_has_the_first_login_and_last_login_in_the_dates_array()
     {
-        $user = new User;
+        $dates = (new User)->getDates();
 
-        $relation = $user->roles();
+        $this->assertContains('first_login', $dates);
+        $this->assertContains('last_login', $dates);
+    }
 
-        $this->assertInstanceOf(BelongsToMany::class, $relation);
-        $this->assertSame('user_role', $relation->getTable());
-        $this->assertSame('user_role.user_id', $relation->getQualifiedForeignPivotKeyName());
-        $this->assertSame('user_role.role_id', $relation->getQualifiedRelatedPivotKeyName());
-        $this->assertSame('roles', $relation->getRelationName());
+    /** @test */
+    public function it_hides_password_and_remember_token_from_serialization()
+    {
+        $hidden = (new User)->getHidden();
+
+        $this->assertContains('password', $hidden);
+        $this->assertContains('remember_token', $hidden);
+    }
+
+    /** @test */
+    public function it_a_preferred_locale()
+    {
+        $this->assertEquals('es', (new User)->preferredLocale());
+    }
+
+    /** @test */
+    public function it_can_check_if_it_is_the_owner_of_another_model()
+    {
+        $user = (new User)->setAttribute('id', 1);
+
+        $model1 = new class extends Model {
+            protected $attributes = ['user_id' => 1];
+        };
+
+        $model2 = new class extends Model {
+            protected $attributes = ['user_id' => 2];
+        };
+
+        $this->assertTrue($user->owns($model1));
+        $this->assertFalse($user->owns($model2));
+    }
+
+    /** @test */
+    public function it_belongs_to_many_roles()
+    {
+        $relation = (new User)->roles();
+
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsToMany::class, $relation);
+        $this->assertEquals('user_role', $relation->getTable());
+        $this->assertEquals('user_role.user_id', $relation->getQualifiedForeignPivotKeyName());
+        $this->assertEquals('user_role.role_id', $relation->getQualifiedRelatedPivotKeyName());
+        $this->assertEquals('roles', $relation->getRelationName());
     }
 
     /** @test */
     public function it_has_one_to_subscription()
     {
-        $user = new User;
+        $relation = (new User)->subscription();
 
-        $relation = $user->subscription();
-
-        $this->assertInstanceOf(HasOne::class, $relation);
-        $this->assertInstanceOf(Subscription::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasOne::class, $relation);
+        $this->assertInstanceOf(\App\Models\Subscription::class, $relation->getRelated());
         $this->assertEquals('user_id', $relation->getForeignKeyName());
     }
 
     /** @test */
     public function it_belongs_to_many_benefits()
     {
-        $user = new User;
+        $relation = (new User)->benefits();
 
-        $relation = $user->benefits();
-
-        $this->assertInstanceOf(BelongsToMany::class, $relation);
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsToMany::class, $relation);
         $this->assertSame('user_benefit', $relation->getTable());
         $this->assertSame('user_benefit.user_id', $relation->getQualifiedForeignPivotKeyName());
         $this->assertSame('user_benefit.benefit_id', $relation->getQualifiedRelatedPivotKeyName());
         $this->assertSame('benefits', $relation->getRelationName());
     }
 
-        /** @test */
+    /** @test */
     public function it_belongs_to_many_events_tickets()
     {
-        $user = new User;
+        $relation = (new User)->tickets();
 
-        $relation = $user->tickets();
-
-        $this->assertInstanceOf(BelongsToMany::class, $relation);
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsToMany::class, $relation);
         $this->assertSame('user_ticket', $relation->getTable());
         $this->assertSame('user_ticket.user_id', $relation->getQualifiedForeignPivotKeyName());
         $this->assertSame('user_ticket.ticket_id', $relation->getQualifiedRelatedPivotKeyName());

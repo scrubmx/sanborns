@@ -2,10 +2,17 @@
 
 namespace App\Nova;
 
+use App\Nova\Fields\Computed;
+use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
-use App\Nova\Fields\{ Computed, Imgix };
+use Laravel\Nova\Fields\BelongsTo;
+use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\Place;
+use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\Textarea;
+use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{ Text, DateTime, BelongsTo, Trix, Textarea, Place, Boolean };
 
 class Benefit extends Resource
 {
@@ -63,11 +70,7 @@ class Benefit extends Resource
                 ->rules('required')
                 ->onlyOnForms(),
 
-            DateTime::make('Valid From')
-                ->rules('required')
-                ->hideFromIndex(),
-
-            DateTime::make('Valid To')
+            DateTime::make('Expires At')
                 ->rules('required')
                 ->hideFromIndex(),
 
@@ -93,24 +96,15 @@ class Benefit extends Resource
                 ->sortable()
                 ->hideFromIndex(),
 
-            BelongsTo::make('Category', 'category', BenefitCategory::class)
-                ->sortable()
-                ->hideFromIndex(),
-
             Trix::make('Content')
                 ->rules('required')
                 ->hideFromIndex(),
 
+            Textarea::make('Excerpt')
+                ->hideFromIndex(),
+
             Trix::make('Legal', 'legal')
                 ->rules('required')
-                ->hideFromIndex(),
-
-            Textarea::make('Description')
-                ->sortable()
-                ->hideFromIndex(),
-
-            Textarea::make('Excerpt')
-                ->sortable()
                 ->hideFromIndex(),
 
             Imgix::make('Imagen Index', 'index_image')

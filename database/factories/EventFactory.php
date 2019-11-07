@@ -2,8 +2,10 @@
 
 /* @var $factory \Illuminate\Database\Eloquent\Factory */
 
+use App\Models\Event;
+use App\Models\EventCategory;
+use App\Models\Ticket;
 use Faker\Generator as Faker;
-use App\Models\{ Event, EventCategory, Ticket };
 
 $factory->define(EventCategory::class, function (Faker $faker) {
     return [

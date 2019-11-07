@@ -2,13 +2,15 @@
 
 namespace App\Models;
 
-use Laravel\Scout\Searchable;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Database\Eloquent\Relations\{ HasOne, BelongsToMany };
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
+use Laravel\Scout\Searchable;
 
 /**
  * @property int $id
@@ -27,14 +29,16 @@ use Illuminate\Database\Eloquent\Relations\{ HasOne, BelongsToMany };
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at
  * @property \Illuminate\Support\Collection $roles
+ * @property \App\Models\Subscription $subscription
  */
-class User extends Authenticatable
+class User extends Authenticatable implements HasLocalePreference
 {
-    use Notifiable,
-        Searchable,
-        SoftDeletes,
+    use Traits\Broadcasts,
+        Traits\Immutables,
         Traits\Presentable,
-        Traits\Broadcasts;
+        Notifiable,
+        Searchable,
+        SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -57,6 +61,22 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password', 'remember_token',
+    ];
+
+    /**
+     * The attributes that should not be mutated once they are set.
+     *
+     * @var array
+     */
+    protected $immutables = ['first_login'];
+
+    /**
+     * The attributes that should be mutated to dates.
+     *
+     * @var array
+     */
+    protected $dates = [
+        'first_login', 'last_login',
     ];
 
     /**
@@ -83,6 +103,16 @@ class User extends Authenticatable
     public function owns(Model $related, $column = 'user_id') : bool
     {
         return ($key = $this->getKey()) && (int) $key === (int) $related->$column;
+    }
+
+    /**
+     * Get the preferred locale of the entity.
+     *
+     * @return string|null
+     */
+    public function preferredLocale()
+    {
+        return 'es';
     }
 
     /*
@@ -152,7 +182,9 @@ class User extends Authenticatable
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\belongsToMany
+     * Define a many-to-many relationship.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
     public function tickets() : BelongsToMany
     {

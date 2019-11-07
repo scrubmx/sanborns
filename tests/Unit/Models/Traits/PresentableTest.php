@@ -2,11 +2,11 @@
 
 namespace Tests\Unit\Models\Traits;
 
-use Exception;
-use Tests\TestCase;
-use App\Models\Traits\Presentable;
 use App\Models\Presenters\Presenter;
+use App\Models\Traits\Presentable;
+use Exception;
 use Illuminate\Database\Eloquent\Model;
+use Tests\TestCase;
 
 class PresentableTest extends TestCase
 {

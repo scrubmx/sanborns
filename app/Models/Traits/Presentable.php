@@ -2,9 +2,9 @@
 
 namespace App\Models\Traits;
 
+use App\Models\Presenters\Presenter;
 use Exception;
 use Illuminate\Container\Container;
-use App\Models\Presenters\Presenter;
 
 trait Presentable
 {

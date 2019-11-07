@@ -2,10 +2,17 @@
 
 namespace App\Nova;
 
+use App\Nova\Fields\Computed;
+use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
-use App\Nova\Fields\{ Computed, Imgix };
+use Laravel\Nova\Fields\BelongsTo;
+use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\HasMany;
+use Laravel\Nova\Fields\Place;
+use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{DateTime, Text, Date, Trix, BelongsTo, HasMany, Place};
 
 class Event extends Resource
 {

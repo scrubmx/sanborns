@@ -23,10 +23,11 @@ require('./bootstrap');
  |
  */
 
-require('./html/alerts')
+require('./html/alerts');
 require('./html/animations');
 require('./html/categories');
 require('./html/forms');
+require('./html/links');
 require('./html/messages');
 require('./html/openpay');
 require('./html/search');

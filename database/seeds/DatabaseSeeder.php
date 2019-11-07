@@ -14,8 +14,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ArticlesTableSeeder::class,
             BenefitsTableSeeder::class,
-            CancellationReasonsTableSeeder::class,
-            ContestsTableSeeder::class,
+            TriviaTableSeeder::class,
             EventsTableSeeder::class,
             RolesTableSeeder::class,
             UsersTableSeeder::class,

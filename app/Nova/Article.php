@@ -4,8 +4,12 @@ namespace App\Nova;
 
 use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
+use Laravel\Nova\Fields\BelongsTo;
+use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\Textarea;
+use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{ Text, DateTime, BelongsTo, Trix, Textarea };
 
 class Article extends Resource
 {
@@ -71,7 +75,8 @@ class Article extends Resource
                 ->rules('required')
                 ->onlyOnForms(),
 
-            BelongsTo::make('Author')
+            BelongsTo::make('Author', 'author', ArticleAuthor::class)
+                ->sortable()
                 ->hideFromIndex(),
 
             BelongsTo::make('Category', 'category', ArticleCategory::class)

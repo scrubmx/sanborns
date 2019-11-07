@@ -3,7 +3,6 @@
  | Document Ready Function
  |--------------------------------------------------------------------------
  */
-
 $(function () {
 
     'use strict';
@@ -48,17 +47,16 @@ $(function () {
     /**
      * Tabs subscription
      */
-
     $('#subscription-next-personal').on('click', function(event){
         event.preventDefault();
         $('.nav-tabs a[href="#personal"]').tab('show');
     });
 
-    if(window.location.hash) {
-        var hash = window.location.hash.substring(1); //Puts hash in variable, and removes the # character
-        var array = hash.split("-");
+    if (window.location.hash) {
+        let hash = window.location.hash.substring(1); //Puts hash in variable, and removes the # character
+        let array = hash.split("-");
 
-        if(array[0] == 'micuenta'){
+        if(array[0] === 'micuenta'){
             $('.nav-tabs a[href="#'+array[1]+'"]').tab('show');
 
             if(array.length > 2){
@@ -70,6 +68,5 @@ $(function () {
     /**
      * Add responsive styles to iframe
      */
-
     $('iframe').parent().addClass('embed-responsive embed-responsive-16by9');
 });

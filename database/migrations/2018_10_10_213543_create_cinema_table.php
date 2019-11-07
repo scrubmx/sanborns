@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateCinemaTable extends Migration
 {
@@ -17,11 +17,11 @@ class CreateCinemaTable extends Migration
             $table->increments('id');
             $table->integer('user_id')->unsigned()->nullable();
             $table->string('folio');
-            $table->enum('type', ['cinepolis', 'cinemex']);
-            $table->date('valid_to')->nullable();
-            $table->date('redeemed_at')->nullable();
+            $table->enum('brand', ['cinepolis', 'cinemex']);
+            $table->date('expires_at')->nullable();
+            $table->timestamp('redeemed_at')->nullable();
 
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade')->onDelete('cascade');
         });
     }
     /**

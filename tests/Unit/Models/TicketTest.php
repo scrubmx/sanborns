@@ -2,9 +2,10 @@
 
 namespace Tests\Unit\Models;
 
-use Tests\TestCase;
-use App\Models\{ Ticket, Event };
+use App\Models\Event;
+use App\Models\Ticket;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Tests\TestCase;
 
 class MovieTicketTest extends TestCase
 {

@@ -2,11 +2,12 @@
 
 namespace Tests\Unit\Models;
 
-use Tests\TestCase;
-use Mockery\MockInterface;
+use App\Models\Plan;
+use App\Models\Subscription;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
-use App\Models\{ Plan, Subscription };
+use Mockery\MockInterface;
+use Tests\TestCase;
 
 class SubscriptionTest extends TestCase
 {
@@ -164,7 +165,7 @@ class SubscriptionTest extends TestCase
     }
 
     /** @test */
-        public function it_fires_both_cancel_events_when_save_is_successful()
+    public function it_fires_both_cancel_events_when_save_is_successful()
     {
         Event::fake();
 
@@ -312,5 +313,3 @@ class SubscriptionTest extends TestCase
         Event::assertDispatched('eloquent.reactivated: '.get_class($subscription), $callback);
     }
 }
-
-

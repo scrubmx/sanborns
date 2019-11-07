@@ -2,14 +2,14 @@
 
 namespace Tests\Unit\Models\Traits;
 
-use Tests\TestCase;
 use App\Models\Traits\Excludable;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
+use Tests\TestCase;
 
 class ExcludableTest extends TestCase
 {

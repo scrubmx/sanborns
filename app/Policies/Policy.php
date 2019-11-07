@@ -2,7 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\{ Role, User };
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
 abstract class Policy

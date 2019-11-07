@@ -2,7 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
@@ -49,16 +50,6 @@ class Experience extends Model
      * @var array
      */
     protected $dates = ['valid_to'];
-
-    /**
-     * Return the column name to generate the slug from.
-     *
-     * @return string
-     */
-    public function buildSlugFrom() : string
-    {
-        return 'title';
-    }
 
     /**
      * The model presenter full class path.

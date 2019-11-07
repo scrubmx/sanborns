@@ -21,17 +21,17 @@
                             <li class="nav-item bg-primary nav-item--rounded--right nav-item--padding-x dropdown d-none d-md-block">
                                 <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi cuenta</a>
                                 <div class="dropdown-menu dropdown-menu-right header__dropdown">
-                                    <a href="{{ url('/mi-cuenta') }}" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons">
+                                    <a href="/account" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons">
                                         <i class="fa fa-user"></i> Mi cuenta
                                     </a>
                                     @can('viewDashboard')
                                         <div class="dropdown-divider header__dropdown-divider"></div>
-                                        <a href="{{ url('/admin') }}" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons">
+                                        <a href="/admin" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons">
                                             <i class="fa fa-cog"></i> Dashboard
                                         </a>
                                     @endcan
                                     <div class="dropdown-divider header__dropdown-divider"></div>
-                                    <a href="{{ url('/logout') }}" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons">
+                                    <a href="/logout" data-method="POST" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons">
                                         <i class="fa fa-sign-out"></i> Cerrar sesión
                                     </a>
                                 </div>
@@ -42,36 +42,36 @@
                         @auth
                             <li class="nav-item">
                                 <div class="collapse navbar__menu--responsive" id="navbar__menu--responsive">
-                                    <a href="{{ url('/mi-cuenta') }}" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons text-center">
+                                    <a href="/account" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons text-center">
                                         <i class="fa fa-user"></i> Mi cuenta
                                     </a>
                                     @can('viewDashboard')
                                         <div class="dropdown-divider header__dropdown-divider"></div>
-                                        <a href="{{ url('/admin') }}" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons text-center">
+                                        <a href="/admin" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons text-center">
                                             <i class="fa fa-cog"></i> Dashboard
                                         </a>
                                     @endcan
                                     <div class="dropdown-divider header__dropdown-divider"></div>
-                                    <a href="{{ url('/logout') }}" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons text-center">
+                                    <a href="/logout" data-method="POST" class="dropdown-item header__dropdown header__buttons header__dropdown-buttons text-center">
                                         <i class="fa fa-sign-out"></i> Cerrar sesión
                                     </a>
                                 </div>
                             </li>
                         @endauth
-                        <li class="nav-item border-top--secondary {{ request()->is('revista/*') ? 'active' : '' }} {{ request()->is('revista*') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ url('/revista') }}">Revista</a>
+                        <li class="nav-item border-top--secondary {{ request()->is('revista/*') ? 'active' : '' }}">
+                            <a class="nav-link" href="/revista">Revista</a>
                         </li>
-                        <li class="nav-item {{ request()->is('beneficios/*') ? 'active' : '' }} {{ request()->is('beneficios*') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ url('/beneficios') }}">Beneficios</a>
+                        <li class="nav-item {{ request()->is('beneficios/*') ? 'active' : '' }}">
+                            <a class="nav-link" href="/beneficios">Beneficios</a>
                         </li>
-                        <li class="nav-item {{ request()->is('boletos/*') ? 'active' : '' }} {{ request()->is('boletos*') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ url('/boletos') }}">Boletos</a>
+                        <li class="nav-item {{ request()->is('boletos/*') ? 'active' : '' }}">
+                            <a class="nav-link" href="/boletos">Boletos</a>
                         </li>
-                        <li class="nav-item {{ request()->is('experiencias/*') ? 'active' : '' }} {{ request()->is('experiencias*') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ url('/experiencias') }}">Experiencias</a>
+                        <li class="nav-item {{ request()->is('experiencias/*') ? 'active' : '' }}">
+                            <a class="nav-link" href="/experiencias">Experiencias</a>
                         </li>
-                        <li class="nav-item {{ request()->is('concursos/*') ? 'active' : '' }} {{ request()->is('concursos*') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ url('/concursos') }}">Trivias</a>
+                        <li class="nav-item {{ request()->is('trivias/*') ? 'active' : '' }}}">
+                            <a class="nav-link" href="/trivias">Trivias</a>
                         </li>
                     </ul>
                     <form action="#" class="form-navbar_search position-relative">

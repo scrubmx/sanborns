@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class CreateUserBenefitsTable extends Migration
 {
@@ -17,13 +17,12 @@ class CreateUserBenefitsTable extends Migration
             $table->increments('id');
             $table->integer('user_id')->unsigned();
             $table->integer('benefit_id')->unsigned();
-            $table->string('redeem_token', 64)->nullable();
-            $table->timestamps();
+            $table->timestamp('redeemed_at')->nullable();
             $table->softDeletes();
 
             $table->unique(['user_id', 'benefit_id']);
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('benefit_id')->references('id')->on('benefits')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreign('benefit_id')->references('id')->on('benefits')->onUpdate('cascade')->onDelete('cascade');
         });
     }
 

@@ -3,16 +3,15 @@
  * @return {Object}
  */
 module.exports = {
-
     categoriesToTop: function (selector) {
-        var navigation   = selector || '.navigation--categories',
-            $window  = jQuery(window),
-            $categories  = jQuery(navigation),
+        let navigation = selector || '.navigation--categories',
+            $window = $(window),
+            $categories = $(navigation),
             $navbar = $('.navbar');
 
         if ($categories.length) {
-            $window.bind('scroll', function () {
-                if ( $window.scrollTop() > 200 ) {
+            $window.bind('scroll', function() {
+                if ($window.scrollTop() > 200) {
                     $categories.addClass('fixed-top');
                 } else {
                     $categories.removeClass('fixed-top');
@@ -24,17 +23,16 @@ module.exports = {
     },
 
     navbarToTop: function (selector) {
-        var navbar   = selector || '.navbar',
-            $window  = jQuery(window),
-            $navbar  = jQuery(navbar);
+        let navbar = selector || '.navbar',
+            $window = $(window),
+            $navbar = $(navbar);
 
         $window.bind('scroll', function () {
-            if ( $window.scrollTop() > 200 ) {
+            if ($window.scrollTop() > 200) {
                 $navbar.addClass('fixed-top');
             } else {
                 $navbar.removeClass('fixed-top');
             }
         });
     }
-
 };

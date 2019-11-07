@@ -183,9 +183,9 @@ class Subscription extends Model
 
         $this->forceFill([
             'started_at' => now(),
-            'trial_end' => $trialDays ? now()->addDays($trialDays) : null,
-            'billing_cycle_start' => now()->addDays($trialDays),
-            'billing_cycle_end' => now()->addDays($trialDays)->addMonthsWithOverflow($this->plan->frequency),
+            'trial_end' => $trialDays ? now()->addDays($trialDays) : null   ,
+            'billing_cycle_start' => $trialDays ? now()->addDays($trialDays) : now(),
+            'billing_cycle_end' => $trialDays ? now()->addDays($trialDays)->addMonthsWithOverflow($this->plan->frequency) : now()->addMonthsWithOverflow($this->plan->frequency),
         ]);
 
         if ($saved = $this->save($options)) {
@@ -285,7 +285,7 @@ class Subscription extends Model
      * @used-by \App\Models\Subscription::$appends
      * @return string|null
      */
-    protected function getNextPaymentDateAttribute()
+    protected function getNextPaymentDateAttribute() : ?string
     {
         return $this->isTrialing() ? $this->trial_end : $this->billing_cycle_end;
     }

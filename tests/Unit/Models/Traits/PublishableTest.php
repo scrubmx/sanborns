@@ -2,13 +2,14 @@
 
 namespace Tests\Unit\Models\Traits;
 
-use Tests\TestCase;
 use App\Models\Traits\Publishable;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\{ Event, Schema };
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Schema;
+use Tests\TestCase;
 
 class PublishableTest extends TestCase
 {

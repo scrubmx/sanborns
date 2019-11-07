@@ -2,9 +2,12 @@
 
 namespace Tests\Units\Models;
 
+use App\Models\Event;
+use App\Models\EventCategory;
+use App\Models\Ticket;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Tests\TestCase;
-use App\Models\{ Event, Ticket, EventCategory };
-use Illuminate\Database\Eloquent\Relations\{ HasMany, BelongsTo };
 
 class EventTest extends TestCase
 {

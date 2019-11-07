@@ -3,7 +3,9 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
-use Laravel\Nova\Fields\{ Date, Text, ID };
+use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\Text;
 
 class User extends Resource
 {
@@ -70,7 +72,7 @@ class User extends Resource
     public function fields(Request $request)
     {
         return [
-            ID::make('Sanborns ID')
+            Text::make('Sanborns ID')
                 ->sortable(),
 
             Text::make('Name')

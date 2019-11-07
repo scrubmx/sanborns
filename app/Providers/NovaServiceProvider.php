@@ -4,10 +4,10 @@ namespace App\Providers;
 
 use App\Nova\Dashboards\Analytics;
 use App\Nova\Dashboards\Reports;
-use Laravel\Nova\Nova;
 use App\Nova\Metrics\NewUsers;
 use App\Nova\Metrics\UsersPerDay;
 use Illuminate\Support\Facades\Gate;
+use Laravel\Nova\Nova;
 use Laravel\Nova\NovaApplicationServiceProvider;
 
 class NovaServiceProvider extends NovaApplicationServiceProvider

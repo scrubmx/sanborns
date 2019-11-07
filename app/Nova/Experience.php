@@ -2,10 +2,17 @@
 
 namespace App\Nova;
 
+use App\Nova\Fields\Computed;
+use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
-use App\Nova\Fields\{ Computed, Imgix };
+use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\Number;
+use Laravel\Nova\Fields\Place;
+use Laravel\Nova\Fields\Select;
+use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\Textarea;
+use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
-use Laravel\Nova\Fields\{ Text, DateTime, Trix, Textarea, Place, Number, Select };
 
 class Experience extends Resource
 {

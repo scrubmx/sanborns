@@ -44,7 +44,16 @@ class Plan extends Model
      *
      * @var array
      */
-    protected $fillable = ['name', 'description', 'amount', 'interval', 'frequency'];
+    protected $fillable = [
+        'id',
+        'sanborns_id',
+        'name',
+        'description',
+        'amount',
+        'interval',
+        'frequency',
+        'trial_days',
+    ];
 
     /**
      * The attributes that should be cast to native types.

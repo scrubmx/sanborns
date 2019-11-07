@@ -2,9 +2,10 @@
 
 namespace Tests\Unit\Models;
 
-use Tests\TestCase;
-use App\Models\{ Alliance, Benefit };
+use App\Models\Alliance;
+use App\Models\Benefit;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Tests\TestCase;
 
 class AllianceTest extends TestCase
 {
@@ -34,6 +35,6 @@ class AllianceTest extends TestCase
 
         $this->assertInstanceOf(HasMany::class, $relation);
         $this->assertInstanceOf(Benefit::class, $relation->getRelated());
-        $this->assertEquals('ally_id', $relation->getForeignKeyName());
+        $this->assertEquals('alliance_id', $relation->getForeignKeyName());
     }
 }

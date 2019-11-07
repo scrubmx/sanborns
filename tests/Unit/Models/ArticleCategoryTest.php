@@ -2,9 +2,8 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\ArticleCategory;
 use Tests\TestCase;
-use App\Models\{ Article, ArticleCategory };
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ArticleCategoryTest extends TestCase
 {
@@ -41,8 +40,8 @@ class ArticleCategoryTest extends TestCase
     {
         $relation = (new ArticleCategory)->articles();
 
-        $this->assertInstanceOf(HasMany::class, $relation);
-        $this->assertInstanceOf(Article::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
+        $this->assertInstanceOf(\App\Models\Article::class, $relation->getRelated());
         $this->assertEquals('category_id', $relation->getForeignKeyName());
     }
 }

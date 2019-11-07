@@ -76,8 +76,8 @@ class EventCategory extends Model
      */
     public function scopeOnlyWithTickets($query)
     {
-        return $query->whereHas('tickets',function($query) {
-           $query->latest()->future();
+        return $query->whereHas('tickets', function ($query) {
+            $query->latest()->future();
         });
     }
 }

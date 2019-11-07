@@ -3,7 +3,8 @@
 namespace Tests;
 
 use Illuminate\Contracts\Console\Kernel;
-use Illuminate\Database\Eloquent\{ FactoryBuilder, Model };
+use Illuminate\Database\Eloquent\FactoryBuilder;
+use Illuminate\Database\Eloquent\Model;
 
 trait CreatesApplication
 {

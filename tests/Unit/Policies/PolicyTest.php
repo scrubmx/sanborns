@@ -2,10 +2,10 @@
 
 namespace Tests\Unit\Policies;
 
-use Tests\TestCase;
 use App\Models\User;
 use App\Policies\Policy;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class PolicyTest extends TestCase
 {
@@ -34,7 +34,7 @@ class PolicyTest extends TestCase
     }
 
     /** @test */
-    public function before_method_returns_by_default()
+    public function before_method_returns_by_null_if_authorization_fails()
     {
         $user = factory(User::class)->create();
         $policy = new class extends Policy {

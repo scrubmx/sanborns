@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
  * @property string $name
  * @property string $slug
  * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \Illuminate\Support\Collection $articles
  */
 class ArticleCategory extends Model
 {
@@ -23,6 +25,15 @@ class ArticleCategory extends Model
      * @var array
      */
     protected $fillable = ['name'];
+
+    /**
+     * The relationship counts that should be eager loaded on every query.
+     *
+     * @var array
+     */
+    protected $withCount = [
+        'articles',
+    ];
 
     /**
      * Indicates if the model should be timestamped.

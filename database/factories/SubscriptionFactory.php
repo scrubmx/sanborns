@@ -1,15 +1,14 @@
 <?php
 
 use App\Models\Plan;
-use App\Models\User;
 use App\Models\Subscription;
+use App\Models\User;
 use Faker\Generator as Faker;
 
 /* @var \Illuminate\Database\Eloquent\Factory $factory */
 $factory->define(Subscription::class, function (Faker $faker) {
     return [
         'id' => $faker->regexify('sub_([A-Za-z0-9]){17}'),
-        'sanborns_id' => $faker->numerify('########'),
         'user_id' => factory(User::class),
         'plan_id' => factory(Plan::class),
     ];

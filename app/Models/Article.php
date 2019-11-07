@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\{ Model, SoftDeletes };
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Scout\Searchable;
 
 /**
  * @property int $id
@@ -27,6 +29,7 @@ class Article extends Model
         Traits\Excludable,
         Traits\Publishable,
         Traits\Presentable,
+        Searchable,
         SoftDeletes;
 
     /**
@@ -52,21 +55,21 @@ class Article extends Model
     ];
 
     /**
-     * Return the column name to generate the slug from.
-     *
-     * @return string
-     */
-    public function buildSlugFrom() : string
-    {
-        return 'title';
-    }
-
-    /**
      * The model presenter full class path.
      *
      * @var string
      */
     protected $presenter = Presenters\ArticlePresenter::class;
+
+    /**
+     * Determine if the model should be searchable.
+     *
+     * @return bool
+     */
+    public function shouldBeSearchable()
+    {
+        return $this->isPublished();
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -91,6 +94,6 @@ class Article extends Model
      */
     public function author() : BelongsTo
     {
-        return $this->belongsTo(Author::class, 'author_id');
+        return $this->belongsTo(ArticleAuthor::class, 'author_id');
     }
 }

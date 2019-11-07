@@ -2,33 +2,22 @@
 
 namespace Tests\Unit\Models;
 
+use App\Models\Article;
 use Tests\TestCase;
-use App\Models\{ Article, Author, ArticleCategory };
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ArticleTest extends TestCase
 {
-     /** @test */
-    public function it_can_be_soft_deleted()
-    {
-        $category = new Article;
-
-        $this->assertContains(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($category));
-        $this->assertContains('deleted_at', $category->getDates());
-    }
-
     /** @test */
-    public function it_is_sluggable()
+    public function it_uses_soft_deletes_trait()
     {
         $article = new Article;
 
-        $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($article));
-        $this->assertEquals('title', $article->buildSlugFrom());
-        $this->assertEquals('slug', $article->saveSlugTo());
+        $this->assertArrayHasKey(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($article));
+        $this->assertContains('deleted_at', $article->getDates());
     }
 
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_uses_presentable_trait()
     {
         $article = new Article;
 
@@ -37,11 +26,22 @@ class ArticleTest extends TestCase
     }
 
     /** @test */
-    public function it_is_publishable()
+    public function it_uses_publishable_trait()
     {
         $article = new Article;
 
         $this->assertArrayHasKey(\App\Models\Traits\Publishable::class, class_uses($article));
+        $this->assertContains('published_at', $article->getDates());
+    }
+
+    /** @test */
+    public function it_uses_sluggable_trait()
+    {
+        $article = new Article;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($article));
+        $this->assertContains('title', $article->buildSlugFrom());
+        $this->assertContains('slug', $article->saveSlugTo());
     }
 
     /** @test */
@@ -49,8 +49,8 @@ class ArticleTest extends TestCase
     {
         $relation = (new Article)->category();
 
-        $this->assertInstanceOf(BelongsTo::class, $relation);
-        $this->assertInstanceOf(ArticleCategory::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\ArticleCategory::class, $relation->getRelated());
         $this->assertEquals('category_id', $relation->getForeignKeyName());
     }
 
@@ -59,8 +59,8 @@ class ArticleTest extends TestCase
     {
         $relation = (new Article)->author();
 
-        $this->assertInstanceOf(BelongsTo::class, $relation);
-        $this->assertInstanceOf(Author::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\ArticleAuthor::class, $relation->getRelated());
         $this->assertEquals('author_id', $relation->getForeignKeyName());
     }
 }

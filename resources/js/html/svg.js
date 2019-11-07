@@ -14,15 +14,15 @@ $(function () {
             imgURL = $img.attr('src'),
             imgID = $img.attr('id'),
             imgClass = $img.attr('class');
-        $.get(imgURL, data => {
+        $.get(imgURL, (data) => {
             // Get the SVG tag, ignore the rest
             let $svg = $(data).find('svg');
             // Add replaced image's ID to the new SVG
-            if(typeof imgID !== 'undefined') {
+            if (typeof imgID !== 'undefined') {
                 $svg = $svg.attr('id', imgID);
             }
             // Add replaced image's classes to the new SVG
-            if(typeof imgClass !== 'undefined') {
+            if (typeof imgClass !== 'undefined') {
                 $svg = $svg.attr('class', imgClass+' replaced-svg');
             }
             // Remove any invalid XML tags as per http://validator.w3.org
