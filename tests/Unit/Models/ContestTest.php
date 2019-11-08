@@ -3,9 +3,6 @@
 namespace Tests\Units\Models;
 
 use App\Models\Trivia;
-use App\Models\TriviaQuestion;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Tests\TestCase;
 
 class ContestTest extends TestCase
@@ -59,8 +56,8 @@ class ContestTest extends TestCase
     {
         $relation = (new Trivia)->questions();
 
-        $this->assertInstanceOf(HasMany::class, $relation);
-        $this->assertInstanceOf(TriviaQuestion::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
+        $this->assertInstanceOf(\App\Models\TriviaQuestion::class, $relation->getRelated());
         $this->assertEquals('trivia_id', $relation->getForeignKeyName());
     }
 }

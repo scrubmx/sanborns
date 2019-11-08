@@ -32,7 +32,7 @@ class Ticket extends Model
         'zone',
         'row',
         'seat',
-        'valid_to',
+        'expires_at',
     ];
 
     /**
@@ -40,7 +40,7 @@ class Ticket extends Model
      *
      * @var array
      */
-    protected $dates = ['valid_to', 'redeemed_at'];
+    protected $dates = ['expires_at', 'redeemed_at'];
 
     /**
      * The model presenter full class path.

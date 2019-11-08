@@ -15,32 +15,28 @@ class BenefitControllerTest extends TestCase
     /** @test */
     public function index_displays_the_benefits_content()
     {
-        factory(Benefit::class)->times(9)->states('published', 'unexpired')->create();
+        $this->withoutExceptionHandling();
+
+        factory(Benefit::class)->times(5)->states('published', 'unexpired')->create();
 
         $this->get('/beneficios')
              ->assertSuccessful()
-             ->assertViewHas('featured', function (Collection $featured) {
-                 return $featured->count() === 4;
-             })
              ->assertViewHas('benefits', function (LengthAwarePaginator $benefits) {
-                 return $benefits->total() === 5;
+                 return $benefits->count() === 5;
              });
     }
 
     /** @test */
     public function index_excludes_expired_benefits()
     {
-        factory(Benefit::class)->times(6)->states('published', 'unexpired')->create();
-        factory(Benefit::class)->times(6)->states('published', 'expired')->create();
+        factory(Benefit::class)->times(4)->states('published', 'unexpired')->create();
+        factory(Benefit::class)->times(4)->states('published', 'expired')->create();
 
         $this->get('/beneficios')
              ->assertSuccessful()
-            ->assertViewHas('featured', function (Collection $featured) {
-                return $featured->count() === 4;
-            })
-            ->assertViewHas('benefits', function (LengthAwarePaginator $benefits) {
-                return $benefits->total() === 2;
-            });
+             ->assertViewHas('benefits', function (LengthAwarePaginator $benefits) {
+                 return $benefits->count() === 4;
+             });
     }
 
     /** @test */
@@ -52,7 +48,7 @@ class BenefitControllerTest extends TestCase
         $this->get('/beneficios')
              ->assertSuccessful()
              ->assertViewHas('benefits', function (LengthAwarePaginator $benefits) {
-                 return $benefits->total() === 0;
+                 return $benefits->count() === 2;
              });
     }
 }

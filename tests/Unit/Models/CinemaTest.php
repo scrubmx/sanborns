@@ -3,8 +3,6 @@
 namespace Test\Unit\Models;
 
 use App\Models\Cinema;
-use App\Models\User;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class CinemaTest extends TestCase
@@ -23,8 +21,8 @@ class CinemaTest extends TestCase
     {
         $relation = (new Cinema)->user();
 
-        $this->assertInstanceOf(BelongsTo::class, $relation);
-        $this->assertInstanceOf(User::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\User::class, $relation->getRelated());
         $this->assertEquals('user_id', $relation->getForeignKeyName());
     }
 }

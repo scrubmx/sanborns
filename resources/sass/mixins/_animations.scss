@@ -1,0 +1,15 @@
+@mixin scale-animation-variant($delay: 0s) {
+  transform: scale(0);
+  animation: scale-animation 1s ease forwards;
+  animation-delay: $delay;
+
+  @keyframes scale-animation {
+    from {
+      transform: scale(0.1);
+      transition: all 1s ease-in-out;
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}

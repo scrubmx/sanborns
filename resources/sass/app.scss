@@ -1,36 +1,15 @@
 @charset "utf-8";
 
+@import "~bootstrap/scss/functions";
 @import "variables";
+@import "~bootstrap/scss/bootstrap";
 
-@import "~bootstrap/scss/bootstrap.scss";
-@import "~font-awesome/scss/font-awesome";
-@import "~slick-carousel/slick/slick.scss";
-@import "~sweetalert/dev/sweetalert";
+@import "mixins/animations";
 
-@import "general";
-
-@import "animations";
-@import "box";
-@import "buttons";
-@import "carousel";
+@import "alert";
+@import "card";
 @import "forms";
-@import "icons";
 @import "images";
-@import "links";
-@import "lists";
-@import "loaders";
-@import "pagination";
-@import "type";
-
-@import "regions/alerts";
-@import "regions/featured";
-@import "regions/footer";
-@import "regions/header";
-@import "regions/modals";
-@import "regions/navbar";
-@import "regions/register";
-@import "regions/sidebar";
+@import "nav";
 
 @import "pages/home";
-@import "pages/legal";
-@import "pages/single";

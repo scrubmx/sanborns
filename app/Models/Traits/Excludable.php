@@ -10,15 +10,17 @@ use Illuminate\Support\Collection;
 trait Excludable
 {
     /**
-         * Exclude the provided elements from the query results.
-         *
-         * @param  \Illuminate\Database\Eloquent\Builder  $query
-         * @param  mixed  $excluded
-         * @param  string  $column
-         * @return \Illuminate\Database\Eloquent\Builder
-         */
-    public function scopeExclude(Builder $query, $excluded, $column = 'id') : Builder
+     * Exclude the provided elements from the query results.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  mixed  $excluded
+     * @param  string|null  $column
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeExclude(Builder $query, $excluded, ?string $column = null) : Builder
     {
+        $column = $column ?: $this->getKeyName();
+
         if ($excluded instanceof Collection) {
             $excluded = $excluded->pluck($column)->toArray();
         }

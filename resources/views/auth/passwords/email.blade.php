@@ -1,39 +1,42 @@
 @extends('layouts.app')
 
 @section('content')
-
-    <div class="custom-box--size">
-        <div class="container mt-4 mt-md-0">
-            <div class="row justify-content-center">
-                <div class="col-md-12 col-lg-10">
-                    <div class="custom-box">
-                        <div class="row">
-                            <div class="col-md-6 order-1 order-md-0">
-                                <img src="{{ asset('images/login.png') }}" class="login--image" alt="Sanborns login">
-                            </div>
-                            <div class="col-md-6 auth__container-box d-flex align-items-center order-0 order-md-1">
-                                <form action="{{ route('password.email') }}" method="POST">
-                                    <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                    <h5 class="text-primary-light mb-2">¿Olvidaste tu contraseña?</h5>
-                                    <p class="text-medium text-secondary">Escribe tu correo electrónico y te enviaremos un mensaje que te dirá cómo recuperarla</p>
-                                    <div class="form-group py-3">
-                                        <label for="email" class="custom-label">Correo electrónico</label>
-                                        <div class="login-form--icons position-relative">
-                                            <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                            <input type="email" class="custom-input" id="email" name="email" value="{{ old('email') }}" placeholder="Escribe tu correo electrónico" required autofocus>
-                                            @error('email')
-                                                <div class="help-block text-primary small">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                    </div>
-                                    <button type="submit" class="btn btn-primary" data-loading-text="Un momento por favor...">Restablecer contraseña</button>
-                                </form>
-                            </div>
-                        </div>
+<div class="container pt-5">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <div class="card bg-white shadow mb-3">
+                <div class="row no-gutters">
+                    <div class="col-sm-5 d-none d-sm-block">
+                        <img class="card-img-left" src="/images/password.jpg" alt="Sanborns Contraseña">
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+                    <div class="col-sm-7">
+                        <div class="card-body px-5 py-3">
+                            <h5 class="card-title text-primary font-weight-bold">Restablecer contraseña</h5>
+                            <p class="text-muted font-weight-lighter">
+                                Se enviará un enlace a tu dirección de correo electrónico para restablecer tu contraseña.
+                            </p>
+                            <form action="{{ route('password.email') }}" method="POST" role="form">
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                <div class="form-group">
+                                    <label for="login__email">Correo electrónico</label>
+                                    <input type="email" id="login__email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" maxlength="191" autocomplete="email" required autofocus>
+                                    @error('email')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <button type="submit" id="login__submit" class="btn btn-block btn-primary">Restablecer</button>
+                            </form>
+                            <div class="text-center my-4">
+                                <p class="small text-muted">
+                                    Si tienes problemas para acceder con tu cuenta ponerte en contacto con nosotros.
+                                    <a href="mailto:contacto@circuloplussanborns.com" tabindex="-1">contacto@circuloplussanborns.com</a>
+                                </p>
+                            </div>
+                        </div><!-- .card-body -->
+                    </div><!-- .col -->
+                </div><!-- .row -->
+            </div><!-- .card -->
+        </div><!-- .col -->
+    </div><!-- .row -->
+</div><!-- .container -->
 @endsection

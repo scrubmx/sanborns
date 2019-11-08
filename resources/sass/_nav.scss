@@ -1,0 +1,17 @@
+.nav-pills {
+  .nav-link {
+    font-size: $font-size-base * 0.9;
+    padding: ($spacer * 0.25) $spacer;
+
+    &.active {
+      cursor: default;
+    }
+
+    &:not(.active) {
+      color: $body-color;
+      @include hover-focus {
+        color: $primary;
+      }
+    }
+  }
+}

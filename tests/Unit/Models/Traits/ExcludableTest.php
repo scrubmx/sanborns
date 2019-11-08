@@ -41,6 +41,19 @@ class ExcludableTest extends TestCase
     }
 
     /** @test */
+    public function it_works_with_models_with_custom_key_names()
+    {
+        CustomExcludableStub::insert([
+            ['custom_key' => 'one', 'title' => 'Test title 1'],
+            ['custom_key' => 'two', 'title' => 'Test title 2'],
+            ['custom_key' => 'three', 'title' => 'Test title 3'],
+            ['custom_key' => 'four', 'title' => 'Test title 4'],
+        ]);
+
+        $this->assertEquals(2, CustomExcludableStub::exclude(['three', 'four'])->count());
+    }
+
+    /** @test */
     public function it_allows_to_exclude_results_passing_a_collection()
     {
         $excluded = new Collection([
@@ -98,6 +111,7 @@ class ExcludableTest extends TestCase
     {
         Schema::create('excludable_stubs', function (Blueprint $table) {
             $table->increments('id');
+            $table->string('custom_key')->unique()->nullable();
             $table->timestamp('title')->nullable();
             $table->timestamps();
         });
@@ -110,10 +124,12 @@ class ExcludableStub extends Model
 {
     use Excludable;
 
-    /**
-     * Indicates if all mass assignment is enabled.
-     *
-     * @var bool
-     */
     protected static $unguarded = true;
+}
+
+class CustomExcludableStub extends ExcludableStub
+{
+    protected $table = 'excludable_stubs';
+    protected $primaryKey = 'custom_key';
+    protected $keyType = 'string';
 }

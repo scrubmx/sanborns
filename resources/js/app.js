@@ -23,17 +23,8 @@ require('./bootstrap');
  |
  */
 
-require('./html/alerts');
-require('./html/animations');
-require('./html/categories');
-require('./html/forms');
+require('./html/embeds');
 require('./html/links');
-require('./html/messages');
-require('./html/openpay');
-require('./html/search');
-require('./html/sliders');
-require('./html/strongpassword');
-require('./html/svg');
 
 
 /*

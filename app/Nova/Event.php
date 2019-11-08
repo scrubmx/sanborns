@@ -2,7 +2,6 @@
 
 namespace App\Nova;
 
-use App\Nova\Fields\Computed;
 use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
@@ -69,7 +68,7 @@ class Event extends Resource
             DateTime::make('Published At')
                 ->onlyOnIndex(),
 
-            Date::make('Valido hasta:', 'valid_to')
+            Date::make('Valido hasta:', 'expires_at')
                 ->rules('required')
                 ->hideFromIndex(),
 
@@ -99,11 +98,11 @@ class Event extends Resource
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'index_image')
+            Imgix::make('Imagen', 'image_index')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen interna', 'single_image')
+            Imgix::make('Imagen interna', 'image_show')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 

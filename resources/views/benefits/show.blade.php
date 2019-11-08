@@ -1,120 +1,69 @@
 @extends('layouts.app')
 
 @section('content')
-
-    <div class="container">
-        @can('download', $benefit)
-            <div class="alert box-space fade show p-0" role="alert">
-                <div class="row align-items-center">
-                    <div class="col-lg-4 d-none d-flex justify-content-md-center align-items-md-start">
-                        <div class="d-flex justify-content-center flex-column bg-info-light text-center w-100 py-3 py-md-4">
-                            <img src="/images/icons/gift.svg" class="alert--image mb-2" alt="Beneficio">
-                            <p class="text-sm-small text-white m-0">Ya has ocupado este beneficio</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-5 col-md-8 col-sm-6">
-                        <div class="p-3 p-sm-0 pl-sm-3 pl-lg-0 py-sm-3 py-lg-0">
-                            <p class="small mb-3">Solo puedes descargar este beneficio una vez al mes. Y recuerda que tenemos otros que pueden interesarte.</p>
-                            <p class="small mb-0">Si tienes dudas puedes contactarte a nuestro teléfono <a href="tel:5555406843" class="text-success">(55) 5540-6843</a> de lunes a jueves de 11:00 a 17:00 horas y viernes de 11:00 a 15:00 horas.</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-4 col-sm-6 text-center">
-                        <a href="/beneficios" class="btn btn-info-light mb-3 mb-sm-0">Ver más beneficios</a>
-                    </div>
-                </div>
+<div class="container pt-5">
+    <div class="card mb-3">
+        <div class="row">
+            <div class="col-md-5 position-relative">
+                <img src="{{ $benefit->present()->image_show }}" class="img-fluid rounded h-100" alt="{{ $benefit->present()->title }}">
             </div>
-        @endcan
-
-        <div class="row box-space">
-            <div class="col-lg-6">
-                <img src="{{ $benefit->present()->featured_image(540, 370) }}" class="image-benefit img-fluid" alt="{{ $benefit->present()->title }}">
-            </div>
-            <div class="col-lg-6 mt-3 mt-lg-0">
-                <span class="{{ $category->id == 1 ? 'tag-primary' : 'tag-secondary' }}">{{ $category->name }}</span>
-                <h2 class="mt-3">{{ $benefit->present()->title }}</h2>
-                <div class="list-item--description list-item--description-date">
-                    <p class="featured-content--date mb-2">Vigencia: {{ $benefit->present()->valid_to }}</p>
-                </div>
-                <div class="d-flex align-items-baseline">
-                    <i class="fa fa-external-link text-primary mr-2" aria-hidden="true"></i>
-                    <p class="featured-content--date ml-1">Sitio web: {!! $benefit->present()->web !!}</p>
-                </div>
-                <p class="text-excerpt">{!! $benefit->present()->excerpt !!}</p>
-                <div class="d-none d-lg-block mt-3">
-                @guest
-                    <p><a href="{{ route('session.show') }}" class="btn btn-primary">
-                        Obtener ahora
-                    </a></p>
-                @elsecan('redeem', $benefit)
-                    <form action="{{ route('benefit.store', $benefit) }}" method="POST">
-                        {{ csrf_field() }}
-                        <button class="btn btn-primary">Obtener ahora</button>
+            <div class="col-md-7">
+                <div class="card-body">
+                    <a href="#" class="badge badge-primary font-weight-normal">{{ $benefit->present()->tag }}</a>
+                    <h5 class="card-title mt-3">{{ $benefit->present()->title }}</h5>
+                    <div class="d-flex align-items-center mb-2">
+                        <svg class="svg-icon text-primary mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M1 3.995C1 2.893 1.893 2 2.995 2h14.01C18.107 2 19 2.893 19 3.995v14.01A1.995 1.995 0 0117.005 20H2.995A1.995 1.995 0 011 18.005V3.995zM3 6h14v12H3V6zm2-6h2v2H5V0zm8 0h2v2h-2V0zM5 9h2v2H5V9zm0 4h2v2H5v-2zm4-4h2v2H9V9zm0 4h2v2H9v-2zm4-4h2v2h-2V9zm0 4h2v2h-2v-2z"></path>
+                        </svg>
+                        Vigencia: {{ $benefit->present()->expires_at }}
+                    </div>
+                    <div class="d-flex align-items-center mb-2">
+                        <svg class="svg-icon text-primary mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path d="M9.26 13a2 2 0 01.01-2.01A3 3 0 009 5H5a3 3 0 000 6h.08a6.06 6.06 0 000 2H5A5 5 0 015 3h4a5 5 0 01.26 10zm1.48-6a2 2 0 01-.01 2.01A3 3 0 0011 15h4a3 3 0 000-6h-.08a6.06 6.06 0 000-2H15a5 5 0 010 10h-4a5 5 0 01-.26-10z"></path>
+                        </svg>
+                        Sitio web: <a href="{{ $benefit->present()->web }}">{{ $benefit->present()->web }}</a>
+                    </div>
+                    <p class="card-text">{!! $benefit->present()->content !!}</p>
+                    <form>
+                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-primary">Obtener beneficio</button>
                     </form>
-                @endif
                 </div>
             </div>
         </div>
-        <div class="row box-space">
+
+        <div class="row mt-5">
             <div class="col-12">
-                <div class="nav-tablist">
-                    <nav>
-                        <div class="nav" id="nav-tab" role="tablist">
-                            <a class="nav-item nav-link active" data-toggle="tab" href="#benefits-description" role="tab" aria-selected="true">Descripción de beneficio</a>
-                            <a class="nav-item nav-link" data-toggle="tab" href="#benefits-profile" role="tab" aria-selected="false">Especificaciones</a>
-                            <a class="nav-item nav-link" data-toggle="tab" href="#benefits-terms" role="tab" aria-selected="false">Términos y condiciones</a>
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="content-tab" data-toggle="tab" href="#content" role="tab" aria-controls="content" aria-selected="true">Descripción</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="legal-tab" data-toggle="tab" href="#legal" role="tab" aria-controls="legal" aria-selected="false">Términos y condiciones</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="content" role="tabpanel" aria-labelledby="content-tab">
+                        <div class="p-4">
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
                         </div>
-                    </nav>
-                    <div class="tab-content single">
-                        <div class="tab-pane fade show active" id="benefits-description" role="tabpanel">
-                            {!! $benefit->present()->content !!}
-                        </div>
-                        <div class="tab-pane fade" id="benefits-profile" role="tabpanel">
-                            {!! $benefit->present()->description !!}
-                        </div>
-                        <div class="tab-pane fade" id="benefits-terms" role="tabpanel">
+                    </div>
+                    <div class="tab-pane fade" id="legal" role="tabpanel" aria-labelledby="legal-tab">
+                        <div class="p-4">
                             {!! $benefit->present()->legal !!}
                         </div>
                     </div>
                 </div>
-                <div class="mt-3">
-                @guest
-                    <p><a href="{{ route('session.show') }}" class="btn btn-primary">
-                        Obtener ahora
-                    </a></p>
-                @elsecan('redeem', $benefit)
-                    <form action="{{ route('benefit.store', $benefit) }}" method="POST">
-                        {{ csrf_field() }}
-                        <button class="btn btn-primary">Obtener ahora</button>
-                    </form>
-                @endif
-                </div>
             </div>
         </div>
-        @if ($related->count())
-            <div class="row">
-                <div class="col-12">
-                    <hr>
-                    <h2>También podría interesarte</h2>
-                    <div class="slider">
-                        @foreach ($related as $benefit)
-                            <a href="{{ $benefit->present()->url }}" class="card--link">
-                                <div class="image-bg image-featured" style="background-image: url('{{ $benefit->present()->single_image }}');">
-                                    <p class="tag {{ $benefit->category_id == 1 ? 'tag-primary' : 'tag-secondary' }}">{{ $benefit->present()->category }}</p>
-                                </div>
-                                <div class="featured-content">
-                                    <h5 class="featured-content--title mt-2">{{ $benefit->present()->title }}</h4>
-                                    <p class="featured-content--date d-flex align-items-center text-small">
-                                        <img src="{{ asset('images/icons/calendar.svg') }}" class="svg svg--sm text-secondary mr-1" alt="Calendario">
-                                        Vigencia: {{ $benefit->present()->valid_to }}
-                                    </p>
-                                    <span class="btn btn-primary">Obtener</span>
-                                </div>
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        @endif
-    </div>
 
+        <div class="row">
+            <div class="col-12 border-top mt-3 pt-3">
+                <h2>Relacionados</h2>
+            </div>
+            @each('benefits._benefit', $related, 'benefit')
+        </div><!-- .row -->
+    </div>
+</div>
 @endsection

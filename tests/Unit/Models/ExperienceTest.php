@@ -3,8 +3,6 @@
 namespace Tests\Units\Models;
 
 use App\Models\Experience;
-use App\Models\ExperienceCategory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class ExperienceTest extends TestCase

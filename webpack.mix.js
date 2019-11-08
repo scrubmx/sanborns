@@ -12,32 +12,15 @@ const mix = require('laravel-mix');
  */
 
 mix.js('resources/js/app.js', 'public/js')
-    .sass('resources/sass/app.scss', 'public/css')
-    .sourceMaps()
-    .options({
-        autoprefixer: {
-            options: { grid: true }
-        }
-    })
-    .webpackConfig({
-        module: {
-            rules: [{
-                test: /\.svg$/,
-                use: [{
-                    loader: 'html-loader',
-                    options: { minimize: true }
-                }]
-            }]
-        }
-    });
-
-Mix.listen('configReady', (config) => {
-    const rules = config.module.rules;
-    const targetRegex = /(\.(png|jpe?g|gif)$|^((?!font).)*\.svg$)/;
-    for (let rule of rules) {
-        if (rule.test.toString() === targetRegex.toString()) {
-            rule.exclude = /\.svg$/;
-            break;
-        }
-    }
-});
+   .sass('resources/sass/app.scss', 'public/css')
+   .webpackConfig({ devtool: 'source-map' })
+   .sourceMaps()
+   .options({
+       uglify: {
+           parallel: 8,
+           uglifyOptions: {
+               compress: false,
+               mangle: true,
+           },
+       },
+   });

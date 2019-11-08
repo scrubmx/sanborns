@@ -15,9 +15,12 @@
 <dropdown-menu slot="menu" width="200" direction="rtl">
     <ul class="list-reset">
         <li>
-            <a href="{{ route('logout') }}" class="block no-underline text-90 hover:bg-30 p-3">
-                {{ __('Logout') }}
-            </a>
+            <form action="{{ route('logout') }}" method="POST">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                <button type="submit" class="block no-underline text-90 hover:bg-30 p-3">
+                    {{ __('Logout') }}
+                </button>
+            </form>
         </li>
     </ul>
 </dropdown-menu>

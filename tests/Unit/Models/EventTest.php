@@ -3,10 +3,6 @@
 namespace Tests\Units\Models;
 
 use App\Models\Event;
-use App\Models\EventCategory;
-use App\Models\Ticket;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Tests\TestCase;
 
 class EventTest extends TestCase
@@ -60,8 +56,8 @@ class EventTest extends TestCase
     {
         $relation = (new Event)->tickets();
 
-        $this->assertInstanceOf(HasMany::class, $relation);
-        $this->assertInstanceOf(Ticket::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
+        $this->assertInstanceOf(\App\Models\Ticket::class, $relation->getRelated());
         $this->assertEquals('event_id', $relation->getForeignKeyName());
     }
 
@@ -70,8 +66,8 @@ class EventTest extends TestCase
     {
         $relation = (new Event)->category();
 
-        $this->assertInstanceOf(BelongsTo::class, $relation);
-        $this->assertInstanceOf(EventCategory::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\EventCategory::class, $relation->getRelated());
         $this->assertEquals('category_id', $relation->getForeignKeyName());
     }
 }

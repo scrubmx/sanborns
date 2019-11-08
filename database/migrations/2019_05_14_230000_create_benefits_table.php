@@ -26,8 +26,8 @@ class CreateBenefitsTable extends Migration
             $table->boolean('featured')->default(0);
             $table->string('web')->nullable();
             $table->text('legal');
-            $table->string('index_image')->nullable();
-            $table->string('single_image')->nullable();
+            $table->string('image_index')->nullable();
+            $table->string('image_show')->nullable();
             $table->date('expires_at')->nullable();
             $table->timestamp('published_at')->nullable();
             $table->timestamps();

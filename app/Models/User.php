@@ -46,12 +46,13 @@ class User extends Authenticatable implements HasLocalePreference
      * @var array
      */
     protected $fillable = [
+        'sanborns_id',
         'name',
         'email',
         'phone',
-        'location',
-        'password',
         'birthday',
+        'password',
+        'provisional_password',
     ];
 
     /**
@@ -60,7 +61,7 @@ class User extends Authenticatable implements HasLocalePreference
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token',
+        'password', 'provisional_password', 'remember_token',
     ];
 
     /**

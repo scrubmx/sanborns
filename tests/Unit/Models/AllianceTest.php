@@ -3,8 +3,6 @@
 namespace Tests\Unit\Models;
 
 use App\Models\Alliance;
-use App\Models\Benefit;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Tests\TestCase;
 
 class AllianceTest extends TestCase
@@ -33,8 +31,8 @@ class AllianceTest extends TestCase
     {
         $relation = (new Alliance)->benefits();
 
-        $this->assertInstanceOf(HasMany::class, $relation);
-        $this->assertInstanceOf(Benefit::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
+        $this->assertInstanceOf(\App\Models\Benefit::class, $relation->getRelated());
         $this->assertEquals('alliance_id', $relation->getForeignKeyName());
     }
 }

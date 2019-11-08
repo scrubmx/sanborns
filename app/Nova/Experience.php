@@ -98,11 +98,11 @@ class Experience extends Resource
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Index', 'index_image')
+            Imgix::make('Imagen Large', 'image_index')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Single', 'single_image')
+            Imgix::make('Imagen Small', 'image_show')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

@@ -61,7 +61,7 @@ class Cinema extends Resource
                 ->sortable()
                 ->rules('required', 'max:15'),
 
-            Date::make('Valido', 'valid_to')
+            Date::make('Valido', 'expires_at')
                 ->rules('required'),
 
             Select::make('Tipo de cine', 'type')->options([

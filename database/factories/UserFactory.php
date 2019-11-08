@@ -3,16 +3,17 @@
 use App\Models\Role;
 use App\Models\User;
 use Faker\Generator as Faker;
+use Illuminate\Support\Str;
 
 /* @var $factory \Illuminate\Database\Eloquent\Factory */
 $factory->define(User::class, function (Faker $faker) {
     return [
-        'name' => $faker->name,
         'sanborns_id' => $faker->numerify('########'),
+        'name' => $faker->name,
         'email' => $faker->unique()->safeEmail,
         'phone' => $faker->phoneNumber,
-        'password' => 'password',
-        'provisional_password' => 'password'
+        'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
+        'remember_token' => Str::random(10),
     ];
 });
 

@@ -1,0 +1,23 @@
+.card {
+  overflow: hidden;
+}
+
+.card-text {
+  margin-bottom: $paragraph-margin-bottom / 2;
+}
+
+.card-img-left {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  @include size(100%, 100%);
+  @include border-radius($card-inner-border-radius);
+}
+
+.card-img-overlay {
+  text-shadow: 1px 1px 2px $gray-700;
+
+  .btn {
+    text-shadow: none;
+  }
+}

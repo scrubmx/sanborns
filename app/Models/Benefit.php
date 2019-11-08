@@ -19,8 +19,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $tag
  * @property bool $featured
  * @property int $alliance_id
- * @property string $index_image
- * @property string $single_image
+ * @property string $image_index
+ * @property string $image_show
  * @property \Illuminate\Support\Carbon $expires_at
  * @property \Illuminate\Support\Carbon $published_at
  * @property \Illuminate\Support\Carbon $created_at

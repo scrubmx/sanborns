@@ -39,15 +39,33 @@ class LoginController extends Controller
     }
 
     /**
-     * Attempt to log the user into the application.
-     *
-     * @override \Illuminate\Foundation\Auth\AuthenticatesUsers
+     * The user has been authenticated.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return bool
+     * @param  mixed  $user
+     * @return mixed
      */
-    protected function attemptLogin(Request $request)
+    protected function authenticated(Request $request, $user)
     {
-        return $this->guard()->attempt($this->credentials($request), $remember = true);
+        $request->session()->flash('success', '¡Bienvenido! Se inició tu sesión correctamente.');
+
+        if ($user->can('viewDashboard')) {
+            return redirect()->intended('/admin');
+        }
+
+        return redirect()->intended($this->redirectPath());
+    }
+
+    /**
+     * The user has logged out of the application.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    protected function loggedOut(Request $request)
+    {
+        $request->session()->flash('success', 'Tu sesión se cerró correctamente.');
+
+        return redirect('/');
     }
 }

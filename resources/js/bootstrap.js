@@ -53,13 +53,29 @@ window.$ = window.jQuery = require('jquery');
 
 require('bootstrap');
 
-/**
- * We'll load the axios HTTP library which allows us to easily issue requests
- * to our Laravel back-end. This library automatically handles sending the
- * CSRF token as a header based on the value of the "XSRF" token cookie.
+/*
+ |--------------------------------------------------------------------------
+ | Axios
+ |--------------------------------------------------------------------------
+ |
+ | We'll load the axios HTTP library which allows us to easily issue requests
+ | to our Laravel back-end. This library automatically handles sending the
+ | CSRF token as a header based on the value of the "XSRF" token cookie.
+ |
  */
 
 window.axios = require('axios');
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
-window.axios.defaults.headers.common['X-CSRF-Token'] = $('meta[name="csrf-token"]').attr('content');
 
+/*
+ |--------------------------------------------------------------------------
+ | SweetAlert
+ |--------------------------------------------------------------------------
+ |
+ | SweetAlert is a beautiful replacement for JavaScript's alerts that makes
+ | popup messages easy and pretty and looks great no matter if you're on
+ | a desktop computer, mobile or tablet. It's even highly customizable
+ |
+ */
+
+window.swal = require('sweetalert');

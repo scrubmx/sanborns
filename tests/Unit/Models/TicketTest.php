@@ -2,9 +2,7 @@
 
 namespace Tests\Unit\Models;
 
-use App\Models\Event;
 use App\Models\Ticket;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Tests\TestCase;
 
 class MovieTicketTest extends TestCase
@@ -23,8 +21,8 @@ class MovieTicketTest extends TestCase
     {
         $relation = (new Ticket)->event();
 
-        $this->assertInstanceOf(BelongsTo::class, $relation);
-        $this->assertInstanceOf(Event::class, $relation->getRelated());
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
+        $this->assertInstanceOf(\App\Models\Event::class, $relation->getRelated());
         $this->assertEquals('event_id', $relation->getForeignKeyName());
     }
 }

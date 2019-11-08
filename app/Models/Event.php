@@ -17,15 +17,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $venue
  * @property string $address
  * @property string $legal
- * @property string $index_image
- * @property string $single_image
- * @property \Illuminate\Support\Carbon $valid_from
- * @property \Illuminate\Support\Carbon $valid_to
+ * @property string $image_index
+ * @property string $image_show
+ * @property \Illuminate\Support\Carbon $expires_at
  * @property \Illuminate\Support\Carbon $published_at
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at
-
+ * @property \App\Models\EventCategory $category
+ * @property \Illuminate\Support\Collection $tickets
  */
 class Event extends Model
 {
@@ -55,7 +55,7 @@ class Event extends Model
      * @var array
      */
     protected $dates = [
-        'valid_from', 'valid_to',
+        'expires_at',
     ];
 
     /**

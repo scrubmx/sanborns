@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -14,14 +15,17 @@ use Laravel\Scout\Searchable;
  * @property string $title
  * @property string $slug
  * @property string $subtitle
+ * @property string $content
  * @property string $excerpt
- * @property string $body
- * @property string $index_image
- * @property string $single_image
+ * @property int $views
+ * @property string $image_index
+ * @property string $image_show
  * @property \Illuminate\Support\Carbon $published_at
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at
+ * @property \App\Models\ArticleAuthor $author
+ * @property \App\Models\ArticleCategory $category
  */
 class Article extends Model
 {
@@ -41,7 +45,7 @@ class Article extends Model
         'title',
         'subtitle',
         'excerpt',
-        'body',
+        'content',
     ];
 
     /**
@@ -52,6 +56,7 @@ class Article extends Model
     protected $casts = [
         'author_id' => 'int',
         'category_id' => 'int',
+        'views' => 'int',
     ];
 
     /**
@@ -60,6 +65,26 @@ class Article extends Model
      * @var string
      */
     protected $presenter = Presenters\ArticlePresenter::class;
+
+    /**
+     * {@inheritdoc}
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new Scopes\PublishedScope);
+    }
+
+    /**
+     * Get the route key for the model.
+     *
+     * @return string
+     */
+    public function getRouteKeyName()
+    {
+        return $this->saveSlugTo();
+    }
 
     /**
      * Determine if the model should be searchable.

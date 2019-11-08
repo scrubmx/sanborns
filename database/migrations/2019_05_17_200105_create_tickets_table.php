@@ -17,12 +17,12 @@ class CreateTicketsTable extends Migration
             $table->increments('id');
             $table->integer('event_id')->unsigned();
             $table->string('folio');
-            $table->string('price')->default('Cortesia')->nullable();
-            $table->string('access')->default('General')->nullable();
+            $table->integer('price')->unsigned()->default(0)->nullable();
+            $table->string('access')->nullable();
             $table->string('zone')->nullable();
             $table->string('row')->nullable();
             $table->string('seat')->nullable();
-            $table->date('valid_to')->nullable();
+            $table->date('expires_at')->nullable();
             $table->date('redeemed_at')->nullable();
             $table->timestamps();
 

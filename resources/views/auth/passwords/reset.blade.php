@@ -1,70 +1,52 @@
 @extends('layouts.app')
 
 @section('content')
-
-    <div class="custom-box--size">
-        <div class="container mt-4 mt-md-0">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="custom-box">
-                        <div class="row align-items-xl-center">
-                            <div class="col-md-6 order-1 order-md-0">
-                                <img src="{{ asset('images/login.png') }}" class="login--image" alt="Imagen de ingreso">
-                            </div>
-                            <div class="col-md-6 auth__container-box order-0 order-md-1">
-                                <!--Hide this form and show message below when user saves changes-->
-                                <div>
-                                    <form role="form" method="POST" action="{{ route('password.update') }}">
-
-                                        <!-- csrf token -->
-                                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
-
-                                        <!-- password reset token -->
-                                        <input type="hidden" name="token" value="{{ $token }}">
-
-                                        <h5 class="text-primary-light mb-1">Nueva contraseña</h5>
-                                        <p class="text-medium text-secondary">Ingresa tu nueva contraseña</p>
-                                        <div class="form-group mt-3">
-                                            <label for="password" class="custom-label">Tu correo</label>
-                                            <div class="login-form--icons position-relative">
-                                                <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                                                <input type="text" class="custom-input" name="email" placeholder="Correo electrónico"required autocomplete="email" value="{{ old('email') }}">
-                                            </div>
-                                        </div>
-                                        <div class="form-group mt-3">
-                                            <label for="password" class="custom-label">Escribe tu nueva contraseña</label>
-                                            <div class="login-form--icons position-relative">
-                                                <i class="fa fa-key" aria-hidden="true"></i>
-                                                <i class="fa fa-eye password-visible" aria-hidden="true"></i>
-                                                <input type="password" class="custom-input" name="password" placeholder="Nueva contraseña">
-                                            </div>
-                                        </div>
-                                        <div class="form-group pb-2">
-                                            <label for="password_confirmation" class="custom-label">Confirma la contraseña</label>
-                                            <div class="login-form--icons position-relative">
-                                                <i class="fa fa-key" aria-hidden="true"></i>
-                                                <i class="fa fa-eye password-visible" aria-hidden="true"></i>
-                                                <input type="password" class="custom-input" name="password_confirmation" placeholder="Confirmar contraseña">
-                                            </div>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary" data-loading-text="Un momento por favor...">Guardar contraseña</button>
-                                    </form>
-                                </div>
-                                <!--Hidden with d-none. Show this message when user saves changes-->
-                                <div class="success-message text-center d-none mt-4 mt-md-0">
-                                    <div class="icon__container">
-                                        <i class="fa fa-check gray-light" aria-hidden="true"></i>
-                                    </div>
-                                    <h5 class="text-primary-light mt-4 pt-3">Ha cambiado tu contraseña</h5>
-                                    <p class="text-medium text-secondary pb-md-4 pb-3">Ahora puede seguir disfrutando de la plataforma y sus beneficios</p>
-                                    <a href="{{ url('/beneficios') }}" class="btn btn-primary btn-lg">Ver beneficios</a>
-                                </div>
-                            </div>
-                        </div>
+<div class="container pt-5">
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <div class="card bg-white shadow mb-3">
+                <div class="row no-gutters">
+                    <div class="col-sm-5 d-none d-sm-block">
+                        <img class="card-img-left" src="/images/password.jpg" alt="Sanborns Contraseña">
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
+                    <div class="col-sm-7">
+                        <div class="card-body px-5 py-3">
+                            <h5 class="card-title text-primary font-weight-bold">Restablecer contraseña</h5>
+                            <form action="{{ route('password.update') }}" method="POST" role="form">
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="token" value="{{ $token }}">
+                                <div class="form-group">
+                                    <label for="email">Correo electrónico</label>
+                                    <input type="email" id="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ $email ?? old('email') }}" maxlength="191" autocomplete="email" required autofocus>
+                                    @error('email')
+                                        <div class="invalid-feedback" role="alert">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="form-group">
+                                    <label for="password">Contraseña</label>
+                                    <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" maxlength="191" autocomplete="new-password" required>
+                                    @error('password')
+                                        <div class="invalid-feedback" role="alert">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="form-group">
+                                    <label for="password_confirmation">Confirmar contraseña</label>
+                                    <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" maxlength="191" autocomplete="new-password" required>
+                                </div>
+                                <button type="submit" id="login__submit" class="btn btn-block btn-primary">Restablecer contraseña</button>
+                            </form>
 
+                            <div class="text-center my-3">
+                                <p class="small text-muted">
+                                    Si tienes problemas para acceder con tu cuenta ponerte en contacto con nosotros.
+                                    <a href="mailto:contacto@circuloplussanborns.com" tabindex="-1">contacto@circuloplussanborns.com</a>
+                                </p>
+                            </div>
+                        </div><!-- .card-body -->
+                    </div><!-- .col -->
+                </div><!-- .row -->
+            </div><!-- .card -->
+        </div><!-- .col -->
+    </div><!-- .row -->
+</div><!-- .container -->
 @endsection

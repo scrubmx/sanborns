@@ -2,7 +2,6 @@
 
 namespace Test\Unit\Models;
 
-use App\Models\Event;
 use App\Models\EventCategory;
 use Tests\TestCase;
 
@@ -33,7 +32,7 @@ class EventCategoryTest extends TestCase
         $relation = (new EventCategory)->events();
 
         $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
-        $this->assertInstanceOf(Event::class, $relation->getRelated());
+        $this->assertInstanceOf(\App\Models\Event::class, $relation->getRelated());
         $this->assertEquals('category_id', $relation->getForeignKeyName());
     }
 }

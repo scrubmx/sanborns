@@ -19,17 +19,27 @@ class CreateArticlesTable extends Migration
             $table->string('slug')->unique();
             $table->string('subtitle')->nullable();
             $table->string('excerpt')->nullable();
+            $table->text('content');
             $table->integer('author_id')->unsigned();
             $table->integer('category_id')->unsigned();
-            $table->text('body');
-            $table->string('index_image')->nullable();
-            $table->string('single_image')->nullable();
+            $table->string('image_index')->nullable();
+            $table->string('image_show')->nullable();
             $table->timestamp('published_at')->nullable();
+            $table->integer('views')->unsigned()->default(0);
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('author_id')->references('id')->on('article_authors')->onUpdate('cascade')->onDelete('cascade');
-            $table->foreign('category_id')->references('id')->on('article_categories')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreign('author_id')
+                  ->references('id')
+                  ->on('article_authors')
+                  ->onUpdate('cascade')
+                  ->onDelete('cascade');
+
+            $table->foreign('category_id')
+                  ->references('id')
+                  ->on('article_categories')
+                  ->onUpdate('cascade')
+                  ->onDelete('cascade');
         });
     }
 

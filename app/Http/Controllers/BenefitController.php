@@ -24,10 +24,10 @@ class BenefitController extends Controller
      */
     public function index()
     {
-        $featured = Benefit::latest()->take(4)->get();
-        $benefits = Benefit::latest()->exclude($featured)->paginate();
+        // $featured = Benefit::latest()->featured()->take(4)->get();
+        $benefits = Benefit::with('alliance')->published()->latest()->paginate();
 
-        return view('benefits.index', compact('featured', 'benefits'));
+        return view('benefits.index', compact('benefits'));
     }
 
     /**
@@ -39,7 +39,9 @@ class BenefitController extends Controller
      */
     public function show(Benefit $benefit)
     {
-        return view('benefits.show')->with(compact('benefit'));
+        $related = Benefit::with('alliance')->published()->exclude($benefit)->latest()->limit(6)->get();
+
+        return view('benefits.show')->with(compact('benefit', 'related'));
     }
 
     /**

@@ -4,24 +4,24 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta http-equiv="content-language" content="es-MX">
-        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="description" content="La más completa aplicación para disfrutar de grandes beneficios.">
-        <title>Círculo Plus Sanborns</title>
+        <title>Círculo Plus Sanborns &raquo; </title>
         <link rel="icon" type="image/png" href="/images/favicon.png">
         <link href="/css/app.css" rel="stylesheet">
     </head>
     <body>
         <div id="app">
-            @include('layouts._navigation')
+            @include('layouts._navbar')
 
-            <main>
-                @yield('content')
-            </main>
+            @yield('content')
 
             @include('layouts._footer')
         </div><!-- #app -->
 
-        <script src="{{ asset('js/app.js') }}"></script>
+        <script src="/js/app.js"></script>
+
+        @include('layouts._alert')
     </body>
 </html>

@@ -23,10 +23,9 @@ class CreateEventsTable extends Migration
             $table->string('address')->nullable();
             $table->text('legal');
             $table->integer('category_id')->unsigned();
-            $table->timestamp('valid_from')->nullable();
-            $table->timestamp('valid_to')->nullable();
-            $table->string('index_image')->nullable();
-            $table->string('single_image')->nullable();
+            $table->string('image_index')->nullable();
+            $table->string('image_show')->nullable();
+            $table->timestamp('expires_at')->nullable();
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
             $table->softDeletes();

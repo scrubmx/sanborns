@@ -43,7 +43,7 @@
                         </p>
                         <p style="font-size: 13px; font-weight: normal; margin: 0;">
                             <span style="font-weight: bold; margin-right: 43px">Válido:</span>
-                            <span>{{ $benefit->present()->valid_to }}</span>
+                            <span>{{ $benefit->present()->expires_at }}</span>
                         </p>
                         <p style="font-size: 13px; font-weight: normal; margin: 0;">
                             <span style="font-weight: bold; margin-right: 20px;">Cobertura:</span>

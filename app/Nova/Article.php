@@ -71,7 +71,7 @@ class Article extends Resource
                 return $this->exists ? $this->published_at->format('F d, Y') : '—';
             }),
 
-            DateTime::make('Publicado', 'published_at')
+            DateTime::make('Published At')
                 ->rules('required')
                 ->onlyOnForms(),
 
@@ -83,7 +83,7 @@ class Article extends Resource
                 ->sortable()
                 ->hideFromIndex(),
 
-            Trix::make('Body', 'body')
+            Trix::make('Content')
                 ->rules('required')
                 ->hideFromIndex(),
 
@@ -91,11 +91,11 @@ class Article extends Resource
                 ->sortable()
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Index', 'index_image')
+            Imgix::make('Image Small', 'image_show')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Single', 'single_image')
+            Imgix::make('Image Large', 'image_index')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

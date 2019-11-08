@@ -1,154 +1,63 @@
 .home {
-  margin-top: $spacer-md;
+  display: grid;
+  grid-gap: 25px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "featured featured-aside" "banner info";
 
-  .home__item-container:hover:not(.bg-texture):not(.image--form-bg) {
-    background-blend-mode: luminosity;
-    background-color: rgba($primary, .5);
-    transition: all .7s;
-  }
-
-  .home__item-container--lg,
-  .home__item-container--md,
-  .home__item-container--md input {
-    height: 100%;
-  }
-
-  .home__item-container--lg {
-    @include media-breakpoint-only(md) {
-      height: 410px;
-    }
-    @include media-breakpoint-down(md) {
-      margin-bottom: $spacer + 10;
-    }
-    @include media-breakpoint-only(sm) {
-      height: 350px;
-    }
-    @include media-breakpoint-down(xs) {
-      height: 300px;
-    }
-
-    > div {
-      position: absolute;
-      @include media-breakpoint-up(xg) {
-        top: 535px;
-      }
-      @include media-breakpoint-only(gt) {
-        top: 395px;
-      }
-      @include media-breakpoint-only(xl) {
-        top: 320px;
-      }
-      @include media-breakpoint-between(md, lg) {
-        top: 300px;
-      }
-      @include media-breakpoint-only(sm) {
-        top: 240px;
-      }
-      @include media-breakpoint-down(xs) {
-        bottom: 15px;
-      }
-    }
-  }
-
-  .home__item-container--sm {
-    @include media-breakpoint-up(xg) {
-      height: 330px;
-    }
-    @include media-breakpoint-only(gt) {
-      height: 270px;
-    }
-    @include media-breakpoint-between(sm, xl) {
-      height: 210px;
-    }
-    @include media-breakpoint-down(xs) {
-      height: 300px;
-      margin-bottom: $spacer + 10;
-    }
-
-    > div {
-      position: absolute;
-      @include media-breakpoint-up(xg) {
-        top: 175px;
-      }
-      @include media-breakpoint-only(gt) {
-        top: 95px;
-      }
-      @include media-breakpoint-only(xl) {
-        top: 80px;
-      }
-      @include media-breakpoint-only(lg) {
-        top: 60px;
-      }
-      @include media-breakpoint-only(md) {
-        top: 80px;
-      }
-      @include media-breakpoint-only(sm) {
-        top: 55px;
-      }
-      @include media-breakpoint-down(xs) {
-        bottom: 15px;
-      }
-    }
-  }
-
-  .home__item-container--xs {
-    @include media-breakpoint-up(gt) {
-      height: 220px;
-    }
-    @include media-breakpoint-only(xl) {
-      height: 180px;
-    }
-    @include media-breakpoint-only(lg) {
-      height: 160px;
-    }
-    @include media-breakpoint-down(md) {
-      height: 250px;
-    }
-
-    > div {
-      bottom: 0;
-      position: absolute;
-    }
-  }
-
-  .home__item-container,
-  .home__item-container--lg {
-    color: $white;
-    display: block;
-  }
-
-  .home__newsletter-container {
-    @include media-breakpoint-down(xs) {
-      flex-direction: column;
-    }
-  }
-
-
-  .home-shadow {
-    text-shadow: 1px 1px 2px $gray-600;
-
-    &, h2, h3, h5 {
-      color: $white;
-    }
-
-    p {
-      font-size: $font-size-base + .1;
-      margin: 0;
-    }
+  @include media-breakpoint-down(md) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr 1fr;
+    grid-template-areas: "featured" "featured-aside" "banner" "info";
   }
 }
 
-.home__item-user {
-  @include media-breakpoint-up(gt) {
-    padding-bottom: 100px;
-    padding-top: 100px;
+.home-featured {
+  grid-area: featured;
+  @include scale-animation-variant;
+}
+
+.home-featured-aside {
+  display: grid;
+  grid-gap: 25px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-area: featured-aside;
+
+  > div {
+    @include scale-animation-variant;
+
+    &:first-child,
+    &:last-child {
+      @include scale-animation-variant(0.3s);
+    }
   }
-  @include media-breakpoint-between(lg, xl) {
-    padding-bottom: 70px;
-    padding-top: 70px;
+
+  @include media-breakpoint-only(lg) {
+    .card-text {
+      display: none;
+    }
   }
-  @include media-breakpoint-down(md) {
-    padding-bottom: 40px;
-    padding-top: 40px;
+
+  /*
+  @include media-breakpoint-down(sm) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr 1fr 1fr;
   }
+  */
+}
+
+.home-banner {
+  grid-area: banner;
+  grid-column: auto;
+  @include scale-animation-variant(0.3s);
+
+  .card {
+    background-color: $primary;
+    background-image: url("/images/home/bg-banner.svg");
+  }
+}
+.home-info {
+  grid-area: info;
+  @include scale-animation-variant;
 }

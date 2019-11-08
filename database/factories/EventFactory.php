@@ -24,17 +24,15 @@ $factory->define(Event::class, function (Faker $faker) {
     ];
 });
 
-$factory->state(Event::class, 'valid', function (Faker $faker) {
+$factory->state(Event::class, 'unexpired', function (Faker $faker) {
     return [
-        'valid_from' => $faker->dateTimeBetween('-2 months', '+2 months'),
-        'valid_to' => $faker->dateTimeBetween('now', '+2 months'),
+        'expires_at' => $faker->dateTimeBetween('now', '+2 months'),
     ];
 });
 
 $factory->state(Event::class, 'expired', function (Faker $faker) {
     return [
-        'valid_from' => $faker->dateTimeBetween('-2 months', '-1 months'),
-        'valid_to' => $faker->dateTimeBetween('-2 months', '-2 weeks'),
+        'expires_at' => $faker->dateTimeBetween('-2 months', '-2 weeks'),
     ];
 });
 
@@ -42,6 +40,6 @@ $factory->define(Ticket::class, function (Faker $faker) {
     return [
         'event_id' => factory(Event::class),
         'folio' => $faker->randomNumber(8),
-        'valid_to' => $faker->dateTimeBetween('now', '+2 months'),
+        'expires_at' => $faker->dateTimeBetween('now', '+2 months'),
     ];
 });

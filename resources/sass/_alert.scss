@@ -1,0 +1,95 @@
+.swal-title {
+  color: $headings-color;
+  font-weight: $headings-font-weight;
+  font-family: $headings-font-family;
+}
+
+.swal-text {
+  font-size: $font-size-base;
+  font-family: $font-family-base;
+  color: $body-color;
+}
+
+
+//
+// SweetAlert Buttons
+//
+
+.swal-button-container .swal-button {
+  display: inline-block;
+  font-family: $btn-font-family;
+  font-weight: $btn-font-weight;
+  color: $body-color;
+  text-align: center;
+  vertical-align: middle;
+  user-select: none;
+  background-color: transparent;
+  border: $btn-border-width solid transparent;
+  @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $btn-line-height, $btn-border-radius);
+  @include transition($btn-transition);
+
+  @include hover {
+    color: $body-color;
+    text-decoration: none;
+  }
+
+  &:focus,
+  &.focus {
+    outline: 0;
+    box-shadow: $btn-focus-box-shadow;
+  }
+
+  &.disabled,
+  &:disabled {
+    opacity: $btn-disabled-opacity;
+    @include box-shadow(none);
+  }
+
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    @include box-shadow($btn-active-box-shadow);
+
+    &:focus {
+      @include box-shadow($btn-focus-box-shadow, $btn-active-box-shadow);
+    }
+  }
+}
+
+.swal-button.swal-button--confirm {
+  @include button-variant($secondary, $secondary);
+}
+
+.swal-button.swal-button--danger {
+  @include button-variant($primary, $primary);
+}
+
+.swal-button.swal-button--cancel {
+  @include button-variant($light, $light);
+}
+
+
+//
+// SweetAlert Icons
+//
+
+.swal-icon {
+  margin: 0 auto;
+}
+
+.swal-icon--success {
+  border-color: $secondary;
+
+  .swal-icon--success__ring {
+    border: 4px solid hsla(0,0%,50%,.2);
+  }
+  .swal-icon--success__line {
+    background-color: $secondary;
+  }
+  .swal-icon--success__line--tip {
+    background-color: $secondary;
+  }
+}
+
+.swal-icon--info {
+  margin: $spacer auto;
+}

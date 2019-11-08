@@ -16,7 +16,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $category
  * @property string $reservable
  * @property int $stock
- * @property \Illuminate\Support\Carbon $valid_to
+ * @property string $image_index
+ * @property string $image_show
+ * @property \Illuminate\Support\Carbon $expires_at
  * @property \Illuminate\Support\Carbon $published_at
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
@@ -41,7 +43,7 @@ class Experience extends Model
         'category',
         'legal',
         'stock',
-        'valid_to',
+        'expires_at',
     ];
 
     /**
@@ -49,7 +51,7 @@ class Experience extends Model
      *
      * @var array
      */
-    protected $dates = ['valid_to'];
+    protected $dates = ['expires_at'];
 
     /**
      * The model presenter full class path.
