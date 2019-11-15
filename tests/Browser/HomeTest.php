@@ -7,15 +7,10 @@ use Laravel\Dusk\Browser;
 use Tests\Browser\Pages\HomePage;
 use Tests\DuskTestCase;
 
-class ExampleTest extends DuskTestCase
+class HomeTest extends DuskTestCase
 {
-    /**
-     * A basic browser test example.
-     *
-     * @return void
-     * @throws \Throwable
-     */
-    public function testBasicExample()
+    /** @test */
+    public function guests_can_browse_to_the_home_page()
     {
         $this->browse(function (Browser $browser) {
             $browser->visit(new HomePage)

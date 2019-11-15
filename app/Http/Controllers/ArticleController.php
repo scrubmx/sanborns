@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\ArticleCategory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -20,13 +22,21 @@ class ArticleController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
-        $articles = Article::with('author', 'category')->published()->latest('published_at')->paginate();
+        $articles = Article::with('author', 'category')
+            ->whereHas('category', function (Builder $query) use ($request) {
+                $request->category and $query->where('slug', $request->category);
+            })
+            ->latest('published_at')
+            ->paginate();
 
-        return view('articles.index')->with(compact('articles'));
+        $categories = ArticleCategory::all();
+
+        return view('articles.index')->with(compact('articles', 'categories'));
     }
 
     /**
@@ -40,7 +50,6 @@ class ArticleController extends Controller
         $recommended = Article::with('author', 'category')
             ->orderByDesc('views')
             ->exclude($article)
-            ->published()
             ->limit(6)
             ->get();
 
@@ -49,7 +58,6 @@ class ArticleController extends Controller
             ->latest('published_at')
             ->exclude($recommended)
             ->exclude($article)
-            ->published()
             ->limit(6)
             ->get();
 

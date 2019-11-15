@@ -8,6 +8,27 @@ use Tests\TestCase;
 class TriviaQuestionTest extends TestCase
 {
     /** @test */
+    public function it_uses_presentable_trait()
+    {
+        $question = new TriviaQuestion;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($question));
+        $this->assertInstanceOf(\App\Models\Presenters\TriviaQuestionPresenter::class, $question->present());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $question = new TriviaQuestion;
+
+        $this->assertEquals($question->getFillable(), [
+            'trivia_id',
+            'text',
+            'order',
+        ]);
+    }
+
+    /** @test */
     public function it_belongs_to_a_contest()
     {
         $relation = (new TriviaQuestion)->trivia();

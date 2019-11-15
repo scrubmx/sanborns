@@ -24,6 +24,8 @@
         "cross-env": "^5.1",
         "fitvids": "^2.1.1",
         "flush-promises": "^1.0.2",
+        "imagesloaded": "^4.1.4",
+        "isotope-layout": "^3.0.6",
         "jest": "^22.4.4",
         "jest-vue-preprocessor": "^1.4.0",
         "jquery": "^3.2",
@@ -36,6 +38,7 @@
         "sass": "^1.15.2",
         "sass-loader": "^7.1.0",
         "sweetalert": "^2.1.2",
+        "v-mask": "^2.0.2",
         "vue": "^2.5.17",
         "vue-template-compiler": "^2.6.10"
     },
@@ -47,7 +50,7 @@
     },
     "jest": {
         "testRegex": "spec.js$",
-        "testURL": "http://localhost/",
+        "testURL": "http://localhost",
         "setupFiles": [
             "./resources/js/__tests__/setup.js"
         ],

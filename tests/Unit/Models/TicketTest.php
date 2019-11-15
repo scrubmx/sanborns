@@ -8,12 +8,29 @@ use Tests\TestCase;
 class MovieTicketTest extends TestCase
 {
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_uses_presentable_trait()
     {
         $ticket = new Ticket;
 
         $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($ticket));
         $this->assertInstanceOf(\App\Models\Presenters\TicketPresenter::class, $ticket->present());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $ticket = new Ticket;
+
+        $this->assertEquals($ticket->getFillable(), [
+            'event_id',
+            'user_id',
+            'folio',
+            'price',
+            'access',
+            'zone',
+            'row',
+            'seat',
+        ]);
     }
 
     /** @test */

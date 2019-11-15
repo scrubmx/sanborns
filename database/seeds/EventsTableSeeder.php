@@ -27,12 +27,12 @@ class EventsTableSeeder extends Seeder
             factory(EventCategory::class)->create($name);
         }
 
-        $categories = EventCategory::get();
+        $categories = EventCategory::all();
 
         foreach ($categories as $category) {
             factory(Event::class)
                 ->times(4)
-                ->states('valid')
+                ->states('published', 'unexpired')
                 ->create(['category_id' => $category->id]);
         }
 

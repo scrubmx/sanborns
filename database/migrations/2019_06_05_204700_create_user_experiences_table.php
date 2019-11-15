@@ -13,11 +13,9 @@ class CreateUserExperiencesTable extends Migration
      */
     public function up()
     {
-        Schema::create('user_experiences', function (Blueprint $table) {
-            $table->increments('id');
+        Schema::create('user_experience', function (Blueprint $table) {
             $table->integer('user_id')->unsigned();
             $table->integer('experience_id')->unsigned();
-            $table->string('redeem_token', 64)->nullable();
             $table->timestamp('redeemed_at')->nullable();
 
             $table->unique(['user_id', 'experience_id']);
@@ -33,6 +31,6 @@ class CreateUserExperiencesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('user_experiences');
+        Schema::dropIfExists('user_experience');
     }
 }

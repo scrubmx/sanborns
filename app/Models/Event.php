@@ -29,10 +29,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Event extends Model
 {
-    use Traits\Sluggable,
+    use Traits\Expiration,
         Traits\Publishable,
         Traits\Presentable,
-        Traits\Expiration,
+        Traits\Sluggable,
         SoftDeletes;
 
     /**

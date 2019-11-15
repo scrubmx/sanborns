@@ -13,7 +13,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array
      */
     protected $policies = [
-        \App\Models\User::class => \App\Policies\UserPolicy::class,
+        // \App\Models\User::class => \App\Policies\UserPolicy::class,
     ];
 
     /**
@@ -27,5 +27,18 @@ class AuthServiceProvider extends ServiceProvider
 
         Gate::define('viewNova', \App\Policies\ViewNovaPolicy::class);
         Gate::define('viewDashboard', \App\Policies\ViewNovaPolicy::class);
+
+        Gate::guessPolicyNamesUsing([$this, 'guessPolicyNames']);
+    }
+
+    /**
+     * Custom policy discovery logic.
+     *
+     * @param  string  $modelClass
+     * @return string
+     */
+    public function guessPolicyNames(string $modelClass) : string
+    {
+        return 'App\\Policies\\'.class_basename($modelClass).'Policy';
     }
 }

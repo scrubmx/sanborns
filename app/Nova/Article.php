@@ -59,17 +59,13 @@ class Article extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Título', 'title')
+            Text::make('Title')
                 ->sortable()
-                ->rules('required', 'max:255'),
+                ->rules('required', 'max:191'),
 
-            Text::make('Subtítulo', 'subtitle')
+            Text::make('Subtitle')
                 ->sortable()
                 ->hideFromIndex(),
-
-            Text::make('Publicado', function () {
-                return $this->exists ? $this->published_at->format('F d, Y') : '—';
-            }),
 
             DateTime::make('Published At')
                 ->rules('required')

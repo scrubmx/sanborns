@@ -48,7 +48,7 @@
     </section><!-- .home-featured-aside -->
 
     <section class="home-banner">
-        <div class="card h-100 text-white">
+        <div class="card shadow h-100 text-white">
             <div class="card-img-overlay d-flex align-items-center">
                 <div class="row no-gutters">
                     <div class="col-4 d-flex align-items-center">

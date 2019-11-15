@@ -11,6 +11,7 @@
         "php-64bit": "^7.2",
         "ext-json": "*",
         "algolia/algoliasearch-client-php": "2.5.*",
+        "barryvdh/laravel-dompdf": "^0.8.5",
         "fideloper/proxy": "4.2.*",
         "laravel/framework": "5.8.*",
         "laravel/nova": "2.1.*",
@@ -56,7 +57,9 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "laravel/dusk"
+            ]
         }
     },
     "minimum-stability": "dev",

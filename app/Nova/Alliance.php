@@ -4,6 +4,7 @@ namespace App\Nova;
 
 use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -57,19 +58,21 @@ class Alliance extends Resource
         return [
             Text::make('Name')
                 ->sortable()
-                ->rules('required', 'max:255'),
+                ->rules('required', 'max:191'),
 
             Text::make('Web', 'web')
                 ->sortable()
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Index', 'index_image')
+            Imgix::make('Logo')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Single', 'single_image')
+            Imgix::make('Image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
+
+            HasMany::make('Benefits'),
         ];
     }
 }

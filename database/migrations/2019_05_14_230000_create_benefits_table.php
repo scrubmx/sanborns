@@ -19,7 +19,7 @@ class CreateBenefitsTable extends Migration
             $table->string('slug')->unique();
             $table->text('content')->nullable();
             $table->string('excerpt')->nullable();
-            $table->enum('tag', ['Plus', 'Tradicional']);
+            $table->enum('type', ['Plus', 'Tradicional'])->default('Tradicional');
             $table->integer('alliance_id')->unsigned();
             $table->string('cities');
             $table->string('discount', 90)->nullable();

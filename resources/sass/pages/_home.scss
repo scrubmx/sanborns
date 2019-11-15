@@ -2,7 +2,7 @@
   display: grid;
   grid-gap: 25px;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto auto;
   grid-template-areas: "featured featured-aside" "banner info";
 
   @include media-breakpoint-down(md) {

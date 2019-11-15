@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateUserBenefitsTable extends Migration
+class CreateUserBenefitTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,7 @@ class CreateUserBenefitsTable extends Migration
      */
     public function up()
     {
-        Schema::create('user_benefits', function (Blueprint $table) {
-            $table->increments('id');
+        Schema::create('user_benefit', function (Blueprint $table) {
             $table->integer('user_id')->unsigned();
             $table->integer('benefit_id')->unsigned();
             $table->timestamp('redeemed_at')->nullable();
@@ -33,6 +32,6 @@ class CreateUserBenefitsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('user_benefits');
+        Schema::dropIfExists('user_benefit');
     }
 }

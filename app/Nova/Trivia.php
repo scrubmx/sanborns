@@ -63,18 +63,11 @@ class Trivia extends Resource
         return [
             Text::make('Title')
                 ->sortable()
-                ->rules('required', 'max:255'),
+                ->rules('required', 'max:191'),
 
             Text::make('Subtitle')
                 ->sortable()
-                ->rules('max:255')
-                ->hideFromIndex(),
-
-            DateTime::make('Published At')
-                ->exceptOnForms(),
-
-            Date::make('Valid To')
-                ->rules('required')
+                ->rules('max:191')
                 ->hideFromIndex(),
 
             Text::make('Web')
@@ -100,12 +93,19 @@ class Trivia extends Resource
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Index', 'index_image')
+            Imgix::make('Image Large', 'image_index')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Single', 'single_image')
+            Imgix::make('Image Small', 'image_show')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
+                ->hideFromIndex(),
+
+            DateTime::make('Published At')
+                ->exceptOnForms(),
+
+            Date::make('Expires At')
+                ->rules('required')
                 ->hideFromIndex(),
 
             HasMany::make('Questions', 'questions', TriviaQuestion::class),

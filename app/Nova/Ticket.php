@@ -66,9 +66,6 @@ class Ticket extends Resource
                 ->sortable()
                 ->rules('required', 'max:15'),
 
-            DateTime::make('Valido To')
-                ->rules('required'),
-
             Text::make('Precio', 'price')
                 ->sortable()
                 ->hideFromIndex(),
@@ -88,6 +85,9 @@ class Ticket extends Resource
             Text::make('Asiento', 'seat')
                 ->sortable()
                 ->hideFromIndex(),
+
+            DateTime::make('Expires At')
+                ->rules('required'),
         ];
     }
 }

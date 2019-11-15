@@ -73,7 +73,7 @@ class ArticleAuthor extends Resource
 
             Text::make('Name')
                 ->sortable()
-                ->rules('required', 'max:255'),
+                ->rules('required', 'max:191'),
 
             Text::make('Caption')
                 ->sortable()
@@ -87,7 +87,7 @@ class ArticleAuthor extends Resource
                 ->rows(3)
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'index_image')
+            Imgix::make('Image', 'image')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 

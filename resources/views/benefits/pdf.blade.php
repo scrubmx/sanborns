@@ -1,14 +1,14 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="es">
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <title>Imprime tu Beneficio</title>
-        <link href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
+        <title>Círculo Plus Sanborns »  {{ $benefit->present()->title }}</title>
+        <link rel='stylesheet' href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' type='text/css'>
     </head>
     <body style="font-family: 'Open Sans', sans-serif;">
         <table cellpadding="0" cellspacing="0" style="width: 100%;">
             <tr>
-                <th><img src="{{ public_path('images/logo.png') }}" style="margin-right: 50px; margin-bottom: 10px; width: 200px;"></th>
+                <th><img src="{{ public_path('images/logo.png') }}" style="margin-right: 50px; margin-bottom: 10px; width: 200px;" alt="Círculo Plus Sanborns"></th>
                 <th style="text-align: right;"><h3 style="color: #3b3b3d; display: inline;">Beneficio</h3></th>
             </tr>
         </table>
@@ -30,25 +30,24 @@
             <tbody>
                 <tr>
                     <th>
-                        <img src="{{ $benefit->present()->pdf_image }}">
+                        <img src="{{ $benefit->present()->image_index }}" alt="{{ $benefit->present()->title }}" style="border-radius: 15px">
                     </th>
-                    <th style="padding: 30px 8px 8px; width: 430px; vertical-align: top;">
-                        <p style="font-size: 13px; font-weight: normal; margin: 0;">
-                            <span style="font-weight: bold; margin-right: 24px;">Beneficio:</span>
-                            <span>{{ $benefit->present()->discount }}</span>
-                        </p>
-                        <p style="font-size: 13px; font-weight: normal; margin: 0;">
-                            <span style="font-weight: bold; margin-right: 41px">Cliente:</span>
-                            <span>{{ $user->present()->name }}</span>
-                        </p>
-                        <p style="font-size: 13px; font-weight: normal; margin: 0;">
-                            <span style="font-weight: bold; margin-right: 43px">Válido:</span>
-                            <span>{{ $benefit->present()->expires_at }}</span>
-                        </p>
-                        <p style="font-size: 13px; font-weight: normal; margin: 0;">
-                            <span style="font-weight: bold; margin-right: 20px;">Cobertura:</span>
-                            <span>{{ $benefit->present()->cities }}</span>
-                        </p>
+                    <th style="padding: 15px; width: 430px; vertical-align: top;">
+                        <h3>{{ $user->present()->name }}</h3>
+                        <table style="font-size: 13px; font-weight: normal;">
+                            <tr>
+                                <th style="padding-right: 15px;">Descripción</th>
+                                <td>{{ $benefit->present()->discount }}</td>
+                            </tr>
+                            <tr>
+                                <th style="padding-right: 15px;">Válido hasta</th>
+                                <td>{{ $benefit->present()->expires_at }}</td>
+                            </tr>
+                            <tr>
+                                <th style="padding-right: 15px;">Cobertura</th>
+                                <td>{{ $benefit->present()->cities }}</td>
+                            </tr>
+                        </table>
                     </th>
                 </tr>
             </tbody>
@@ -57,9 +56,8 @@
             <tbody>
                 <tr>
                     <td>
-                        <p style="font-size: 18px; font-weight: bold; margin: 0;">Legales</p>
-                        <div style="font-size: 13px;">{!! $benefit->present()->legal !!}</div>
-                        <p style="font-size: 12px; font-weight: bold; margin-top: 10px;">Copyright© Círculo Plus Sanborns {{ date('Y') }}. Derechos Reresrvados</p>
+                        <div style="font-size: 10px;">{!! $benefit->present()->legal !!}</div>
+                        <p style="font-size: 12px; font-weight: bold; margin-top: 10px;">Copyright &copy; {{ config('app.name') }} {{ now()->format('Y') }}. Derechos Reservados</p>
                     </td>
                 </tr>
             </tbody>

@@ -69,6 +69,19 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
 /*
  |--------------------------------------------------------------------------
+ | VueJS
+ |--------------------------------------------------------------------------
+ |
+ | Vue is a modern JavaScript library for building interactive web interfaces
+ | using reactive data binding and reusable components. Vue's API is clean
+ | and simple, leaving you to focus on building your next great project.
+ |
+ */
+
+window.Vue = require('vue');
+
+/*
+ |--------------------------------------------------------------------------
  | SweetAlert
  |--------------------------------------------------------------------------
  |

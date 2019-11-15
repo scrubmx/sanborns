@@ -2,10 +2,21 @@
 
 namespace App\Models\Traits;
 
+use App\Models\Scopes\UnexpiredScope;
 use Illuminate\Database\Eloquent\Builder;
 
 trait Expiration
 {
+    /**
+     * The "booting" method of the trait.
+     *
+     * @return void
+     */
+    public static function bootExpiration()
+    {
+        static::addGlobalScope(new UnexpiredScope);
+    }
+
     /**
      * Check if it is expired.
      *
@@ -34,7 +45,8 @@ trait Expiration
      */
     public function scopeExpired(Builder $query) : Builder
     {
-        return $query->whereDate('expires_at', '<=', $this->freshTimestamp())
+        return $query->withoutGlobalScope(UnexpiredScope::class)
+                     ->whereDate('expires_at', '<=', $this->freshTimestamp())
                      ->orWhereNull('expires_at');
     }
 
@@ -44,8 +56,20 @@ trait Expiration
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
      */
+    public function scopeUnexpired(Builder $query) : Builder
+    {
+        return $query->withoutGlobalScope(UnexpiredScope::class)
+                     ->whereDate('expires_at', '>', $this->freshTimestamp());
+    }
+
+    /**
+     * Alias of unexpired scope.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
     public function scopeNotExpired(Builder $query) : Builder
     {
-        return $query->whereDate('expires_at', '>', $this->freshTimestamp());
+        return $this->scopeUnexpired($query);
     }
 }

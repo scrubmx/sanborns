@@ -8,16 +8,24 @@ use Tests\TestCase;
 class ExperienceTest extends TestCase
 {
     /** @test */
-    public function it_can_be_soft_deleted()
+    public function it_uses_publishable_trait()
     {
         $experience = new Experience;
 
-        $this->assertContains(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($experience));
-        $this->assertContains('deleted_at', $experience->getDates());
+        $this->assertArrayHasKey(\App\Models\Traits\Publishable::class, class_uses($experience));
     }
 
     /** @test */
-    public function it_is_sluggable()
+    public function it_uses_presentable_trait()
+    {
+        $experience = new Experience;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($experience));
+        $this->assertInstanceOf(\App\Models\Presenters\ExperiencePresenter::class, $experience->present());
+    }
+
+    /** @test */
+    public function it_uses_sluggable_trait()
     {
         $experience = new Experience;
 
@@ -27,19 +35,27 @@ class ExperienceTest extends TestCase
     }
 
     /** @test */
-    public function it_is_publishable()
+    public function it_uses_soft_deletes_trait()
     {
         $experience = new Experience;
 
-        $this->assertArrayHasKey(\App\Models\Traits\Publishable::class, class_uses($experience));
+        $this->assertContains(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($experience));
+        $this->assertContains('deleted_at', $experience->getDates());
     }
 
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_has_fillable_properties()
     {
         $experience = new Experience;
 
-        $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($experience));
-        $this->assertInstanceOf(\App\Models\Presenters\ExperiencePresenter::class, $experience->present());
+        $this->assertEquals($experience->getFillable(), [
+            'title',
+            'description',
+            'location',
+            'category',
+            'legal',
+            'stock',
+            'expires_at',
+        ]);
     }
 }

@@ -3,10 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Notifications\Admin\UserRedeemedTicket;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 
 class EventController extends Controller
 {
+    /**
+     * EventController constructor.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth')->only('redeem');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -14,74 +26,44 @@ class EventController extends Controller
      */
     public function index()
     {
-        $events = Event::latest()->limit(6)->get();
+        $events = Event::with('tickets')->latest()->published()->unexpired()->limit(6)->get();
 
         return view('events.index', compact('events'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Display the specified resource.
      *
+     * @param  \App\Models\Event  $event
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function show(Event $event)
     {
-        //
+        return view('events.show', compact('event'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param  \App\Models\Event  $event
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function store(Request $request)
+    public function redeem(Request $request, Event $event)
     {
-        //
-    }
+        /** @var \App\Models\Ticket $ticket */;
+        if (! $ticket = $event->tickets()->whereNull('redeemed_at')->first()) {
+            return redirect()->back()->with('status', 'Los boletos para este evento se encuentran agotados.');
+        }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+        $this->authorize($ticket);
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+        $ticket->redeem(['user_id' => $request->user()->id]);
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+        Notification::route('mail', 'contacto@circuloplussanborns.com')
+                    ->notify(new UserRedeemedTicket($ticket));
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
+        return redirect()->back()->with('success', 'Se guardo el boleto correctamente.');
     }
 }

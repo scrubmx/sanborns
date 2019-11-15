@@ -3,10 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\Experience;
+use App\Notifications\Admin\UserRedeemedExperience;
+use App\Notifications\ExperienceRedeemed;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 
 class ExperienceController extends Controller
 {
+    /**
+     * ExperienceController constructor.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth')->only('redeem');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -20,68 +33,39 @@ class ExperienceController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Display the specified resource.
      *
+     * @param  \App\Models\Experience  $experience
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function show(Experience $experience)
     {
-        //
+        return view('experiences.show', compact('experience'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
+     * @param  \App\Models\Experience  $experience
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
+     * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function store(Request $request)
+    public function redeem(Request $request, Experience $experience)
     {
-        //
-    }
+        $this->authorize($experience);
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+        $request->user()->experiences()->syncWithoutDetaching($experience);
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+        if ($experience->stock) {
+            $experience->decrement('stock');
+        };
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+        $request->user()->notify(new ExperienceRedeemed($experience));
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
+        Notification::route('mail', 'contacto@circuloplussanborns.com')
+            ->notify(new UserRedeemedExperience($experience));
+
+        return redirect()->back()->with('success', 'La experiencia se guardo correctamente en tu cuenta.');
     }
 }

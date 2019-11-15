@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class TriviaAnswer extends Model
 {
+    use Traits\Presentable;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -43,6 +45,13 @@ class TriviaAnswer extends Model
      * @var bool
      */
     public $timestamps = false;
+
+    /**
+     * The model presenter full class path.
+     *
+     * @var string
+     */
+    protected $presenter = Presenters\TriviaAnswerPresenter::class;
 
     /*
     |--------------------------------------------------------------------------

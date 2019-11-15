@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $redeem_token
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
+ * @property \App\Models\Event $event
+ * @property \App\Models\User $user
  */
 class Ticket extends Model
 {
@@ -32,7 +34,6 @@ class Ticket extends Model
         'zone',
         'row',
         'seat',
-        'expires_at',
     ];
 
     /**
@@ -40,7 +41,7 @@ class Ticket extends Model
      *
      * @var array
      */
-    protected $dates = ['expires_at', 'redeemed_at'];
+    protected $dates = ['redeemed_at'];
 
     /**
      * The model presenter full class path.
@@ -48,6 +49,27 @@ class Ticket extends Model
      * @var string
      */
     protected $presenter = Presenters\TicketPresenter::class;
+
+    /**
+     * Mark the ticket as redeemed.
+     *
+     * @param  array  $options
+     * @return bool
+     */
+    public function redeem(array $options = []) : bool
+    {
+        $this->setAttribute('user_id', $options['user_id'] ?? $this->user_id);
+
+        if (! $this->user_id || $this->fireModelEvent('redeeming') === false) {
+            return false;
+        }
+
+        if ($saved = $this->forceFill(['redeemed_at' => $this->freshTimestamp()])->save($options)) {
+            $this->fireModelEvent('redeemed');
+        }
+
+        return $saved;
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -60,6 +82,14 @@ class Ticket extends Model
      */
     public function event() : BelongsTo
     {
-        return $this->belongsTo(Event::class, 'event_id');
+        return $this->belongsTo(Event::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function user() : BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

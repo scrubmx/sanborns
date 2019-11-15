@@ -8,13 +8,22 @@ use Tests\TestCase;
 class ArticleAuthorTest extends TestCase
 {
     /** @test */
-    public function it_is_sluggable()
+    public function it_uses_sluggable_trait()
     {
         $author = new ArticleAuthor;
 
         $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($author));
-        $this->assertEquals('name', $author->buildSlugFrom());
-        $this->assertEquals('slug', $author->saveSlugTo());
+        $this->assertContains('name', $author->buildSlugFrom());
+        $this->assertContains('slug', $author->saveSlugTo());
+    }
+
+    /** @test */
+    public function it_has_presenter_collaborator()
+    {
+        $author = new ArticleAuthor;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($author));
+        $this->assertInstanceOf(\App\Models\Presenters\ArticleAuthorPresenter::class, $author->present());
     }
 
     /** @test */
@@ -27,12 +36,15 @@ class ArticleAuthorTest extends TestCase
     }
 
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_has_fillable_properties()
     {
         $author = new ArticleAuthor;
 
-        $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($author));
-        $this->assertInstanceOf(\App\Models\Presenters\ArticleAuthorPresenter::class, $author->present());
+        $this->assertEquals($author->getFillable(), [
+            'name',
+            'caption',
+            'bio'
+        ]);
     }
 
     /** @test */

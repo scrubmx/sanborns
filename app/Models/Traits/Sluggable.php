@@ -113,4 +113,14 @@ trait Sluggable
             ->withoutGlobalScopes()
             ->exists();
     }
+
+    /**
+     * Get the route key for the model.
+     *
+     * @return string
+     */
+    public function getRouteKeyName()
+    {
+        return $this->saveSlugTo();
+    }
 }

@@ -2,17 +2,18 @@
 
 namespace App\Models\Relations;
 
+use App\Models\Traits\Immutables;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
  * @property int $user_id
  * @property int $ticket_id
  * @property \Illuminate\Support\Carbon $redeemed_at
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
  */
 class UserTicket extends Pivot
 {
+    use Immutables;
+
     /**
      * The table associated with the model.
      *
@@ -36,4 +37,35 @@ class UserTicket extends Pivot
      * @var array
      */
     protected $dates = ['redeemed_at'];
+
+    /**
+     * The attributes that should not be mutated once they are set.
+     *
+     * @var array
+     */
+    protected $immutables = ['redeemed_at'];
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    /**
+     * The "booting" method of the model.
+     *
+     * @overrides \Illuminate\Database\Eloquent\Relations\Pivot
+     *
+     * @return void
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        // Set a default value for the redeemed at column
+        static::creating(function (self $model) {
+            $model->redeemed_at = $model->redeemed_at ?? $model->freshTimestamp();
+        });
+    }
 }

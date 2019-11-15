@@ -3,6 +3,7 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
@@ -65,7 +66,7 @@ class ArticleCategory extends Resource
     public function fields(Request $request)
     {
         return [
-            ID::make('Id')
+            ID::make('ID')
                 ->sortable(),
 
             Text::make('Name')
@@ -74,6 +75,8 @@ class ArticleCategory extends Resource
             Text::make('Articles Count')
                 ->sortable()
                 ->onlyOnIndex(),
+
+            HasMany::make('Articles'),
         ];
     }
 }

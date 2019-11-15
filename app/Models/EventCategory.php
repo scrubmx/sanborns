@@ -62,22 +62,4 @@ class EventCategory extends Model
     {
         return $this->hasMany(Event::class, 'category_id');
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Eloquent Query Scopes
-    |--------------------------------------------------------------------------
-    */
-    /**
-     * Check if the category not empty.
-     *
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeOnlyWithTickets($query)
-    {
-        return $query->whereHas('tickets', function ($query) {
-            $query->latest()->future();
-        });
-    }
 }

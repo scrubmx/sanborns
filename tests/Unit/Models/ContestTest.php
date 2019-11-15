@@ -40,7 +40,7 @@ class ContestTest extends TestCase
         $contest = new Trivia;
 
         $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($contest));
-        $this->assertInstanceOf(\App\Models\Presenters\ContestPresenter::class, $contest->present());
+        $this->assertInstanceOf(\App\Models\Presenters\TriviaPresenter::class, $contest->present());
     }
 
     /** @test */

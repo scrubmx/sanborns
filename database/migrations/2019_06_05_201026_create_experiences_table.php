@@ -23,7 +23,7 @@ class CreateExperiencesTable extends Migration
             $table->string('location');
             $table->enum('category', ['tradicional', 'plus'])->default('tradicional');
             $table->boolean('reservable')->default(0);
-            $table->smallInteger('stock')->unsigned();
+            $table->smallInteger('stock')->unsigned()->default(0);
             $table->string('image_index')->nullable();
             $table->string('image_show')->nullable();
             $table->date('expires_at')->nullable();

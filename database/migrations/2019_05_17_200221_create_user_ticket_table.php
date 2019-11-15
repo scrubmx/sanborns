@@ -19,7 +19,6 @@ class CreateUserTicketTable extends Migration
             $table->integer('ticket_id')->unsigned()->index();
             $table->boolean('redeemed')->default(0);
             $table->string('redeem_token', 100)->nullable();
-            $table->timestamps();
             $table->softDeletes();
 
             $table->unique(['user_id', 'ticket_id']);

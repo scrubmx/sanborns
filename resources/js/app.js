@@ -24,6 +24,7 @@ require('./bootstrap');
  */
 
 require('./html/embeds');
+require('./html/isotope');
 require('./html/links');
 
 
@@ -38,10 +39,13 @@ require('./html/links');
  |
  */
 
-window.Vue = require('vue');
+import { VueMaskDirective } from 'v-mask';
 
-Vue.component('example-component', require('./components/ExampleComponent.vue'));
-
-const app = new Vue({
-    el: '#app'
-});
+new window.Vue({
+    components: {
+        BtnConfirm: require('./components/BtnConfirm').default,
+    },
+    directives: {
+        mask: VueMaskDirective,
+    }
+}).$mount('#app');

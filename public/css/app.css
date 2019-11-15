@@ -4575,7 +4575,7 @@ input[type=button].btn-block {
 }
 
 .nav-tabs {
-  border-bottom: 1px solid #dee2e6;
+  border-bottom: 1px solid #ced4da;
 }
 
 .nav-tabs .nav-item {
@@ -4590,7 +4590,7 @@ input[type=button].btn-block {
 
 .nav-tabs .nav-link:hover,
 .nav-tabs .nav-link:focus {
-  border-color: #e9ecef #e9ecef #dee2e6;
+  border-color: #e9ecef #e9ecef #ced4da;
 }
 
 .nav-tabs .nav-link.disabled {
@@ -4603,7 +4603,7 @@ input[type=button].btn-block {
 .nav-tabs .nav-item.show .nav-link {
   color: #495057;
   background-color: #f8f9fa;
-  border-color: #dee2e6 #dee2e6 #f8f9fa;
+  border-color: #ced4da #ced4da #f8f9fa;
 }
 
 .nav-tabs .dropdown-menu {
@@ -6414,7 +6414,7 @@ a.close.disabled {
   background-color: #fff;
   background-clip: padding-box;
   border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 1.25rem;
+  border-radius: 0.5rem;
   outline: 0;
 }
 
@@ -6445,8 +6445,8 @@ a.close.disabled {
           justify-content: space-between;
   padding: 1rem 1rem;
   border-bottom: 1px solid #dee2e6;
-  border-top-left-radius: 1.25rem;
-  border-top-right-radius: 1.25rem;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
 }
 
 .modal-header .close {
@@ -6475,8 +6475,8 @@ a.close.disabled {
           justify-content: flex-end;
   padding: 1rem;
   border-top: 1px solid #dee2e6;
-  border-bottom-right-radius: 1.25rem;
-  border-bottom-left-radius: 1.25rem;
+  border-bottom-right-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
 }
 
 .modal-footer > :not(:first-child) {
@@ -11477,12 +11477,6 @@ label {
   font-size: 0.875rem;
 }
 
-.svg-icon {
-  fill: currentColor;
-  width: 15px;
-  height: 15px;
-}
-
 .nav-pills .nav-link {
   font-size: 0.9rem;
   padding: 0.25rem 1rem;
@@ -11501,11 +11495,39 @@ label {
   color: #ea212e;
 }
 
+.nav-link-gray {
+  letter-spacing: 1px;
+}
+
+.nav-link-gray.active svg {
+  color: #f16770;
+}
+
+.nav-link-gray:not(.active) {
+  color: #6c757d;
+}
+
+.nav-link-gray:not(.active) svg {
+  color: #ced4da;
+}
+
+.nav-link-gray:not(.active):hover,
+.nav-link-gray:not(.active):focus,
+.nav-link-gray:not(.active):active {
+  color: #495057;
+}
+
+.nav-link-gray:not(.active):hover svg,
+.nav-link-gray:not(.active):focus svg,
+.nav-link-gray:not(.active):active svg {
+  color: #adb5bd;
+}
+
 .home {
   display: grid;
   grid-gap: 25px;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto auto;
   grid-template-areas: "featured featured-aside" "banner info";
 }
 

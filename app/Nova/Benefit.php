@@ -2,13 +2,13 @@
 
 namespace App\Nova;
 
-use App\Nova\Fields\Computed;
 use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Place;
+use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Fields\Trix;
@@ -64,15 +64,7 @@ class Benefit extends Resource
         return [
             Text::make('Title')
                 ->sortable()
-                ->rules('required', 'max:255'),
-
-            DateTime::make('Published At')
-                ->rules('required')
-                ->onlyOnForms(),
-
-            DateTime::make('Expires At')
-                ->rules('required')
-                ->hideFromIndex(),
+                ->rules('required', 'max:191'),
 
             Place::make('Cities')
                 ->sortable()
@@ -81,12 +73,17 @@ class Benefit extends Resource
 
             Text::make('Discount')
                 ->sortable()
-                ->rules('max:255')
+                ->rules('max:191')
                 ->hideFromIndex(),
 
             Boolean::make('Featured')
                 ->sortable()
                 ->hideFromIndex(),
+
+            Select::make('Type')->options([
+                'Plus' => 'Plus',
+                'Tradicional' => 'Tradicional',
+            ]),
 
             Text::make('Web')
                 ->sortable()
@@ -107,11 +104,19 @@ class Benefit extends Resource
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Small', 'image_show')
+            DateTime::make('Published At')
+                ->rules('required')
+                ->onlyOnForms(),
+
+            DateTime::make('Expires At')
+                ->rules('required')
+                ->hideFromIndex(),
+
+            Imgix::make('Image Small', 'image_show')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Large', 'image_index')
+            Imgix::make('Image Large', 'image_index')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

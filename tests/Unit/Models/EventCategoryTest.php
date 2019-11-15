@@ -8,7 +8,7 @@ use Tests\TestCase;
 class EventCategoryTest extends TestCase
 {
     /** @test */
-    public function it_is_sluggable()
+    public function it_uses_sluggable_trait()
     {
         $category = new EventCategory;
 
@@ -18,12 +18,20 @@ class EventCategoryTest extends TestCase
     }
 
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_uses_presentable_trait()
     {
         $category = new EventCategory;
 
         $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($category));
         $this->assertInstanceOf(\App\Models\Presenters\EventCategoryPresenter::class, $category->present());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $category = new EventCategory;
+
+        $this->assertEquals($category->getFillable(), ['name']);
     }
 
     /** @test */

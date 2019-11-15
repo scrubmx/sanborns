@@ -35,16 +35,18 @@
                 <li class="nav-item {{ request()->is('experiencias*') ? 'active' : '' }}">
                     <a class="nav-link" href="{{ route('experiences.index') }}">Experiencias</a>
                 </li>
-                <li class="nav-item {{ request()->is('trivias*') ? 'active' : '' }}">
-                    <a class="nav-link" href="{{ route('trivias.index') }}">Trivias</a>
+                <li class="nav-item {{ request()->is('concursos*') ? 'active' : '' }}">
+                    <a class="nav-link" href="{{ route('trivias.index') }}">Concursos</a>
                 </li>
             </ul>
             @guest
-                <a href="{{ route('login') }}" class="btn btn-outline-primary my-2 my-sm-0">Ingresar</a>
+                <a href="{{ route('login') }}" class="btn btn-primary my-2 my-sm-0">Ingresar</a>
             @else
                 <div class="btn-group">
-                    <button type="button" class="btn btn-outline-secondary dropdown-toggle my-2 my-sm-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        Menu
+                    <button type="button" class="btn btn-link dropdown-toggle my-2 my-sm-0 pl-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <svg class="d-inline-block" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path fill="currentColor" fill-rule="evenodd" d="M10 20c5.523 0 10-4.477 10-10S15.523 0 10 0 0 4.477 0 10s4.477 10 10 10zM7 6.002A3.003 3.003 0 0110 3c1.657 0 3 1.339 3 3.002v1.996A3.003 3.003 0 0110 11c-1.657 0-3-1.339-3-3.002V6.002zm-3.653 8.442A15.941 15.941 0 0110 13c2.374 0 4.627.517 6.653 1.444A7.992 7.992 0 0110 18a7.992 7.992 0 01-6.653-3.556z"></path>
+                        </svg>
                     </button>
                     <div class="dropdown-menu shadow border-0 mt-2">
                         <a class="dropdown-item" href="{{ route('account') }}">Mi cuenta</a>

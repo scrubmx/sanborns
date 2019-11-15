@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -28,8 +30,12 @@ use Laravel\Scout\Searchable;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at
- * @property \Illuminate\Support\Collection $roles
  * @property \App\Models\Subscription $subscription
+ * @property \Illuminate\Support\Collection $charges
+ * @property \Illuminate\Support\Collection $roles
+ * @property \Illuminate\Support\Collection $benefits
+ * @property \Illuminate\Support\Collection $experiences
+ * @property \Illuminate\Support\Collection $tickets
  */
 class User extends Authenticatable implements HasLocalePreference
 {
@@ -152,12 +158,33 @@ class User extends Authenticatable implements HasLocalePreference
     /**
      * Define a one-to-many relationship.
      *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function charges() : HasMany
+    {
+        return $this->hasMany(Charge::class, 'sanborns_id', 'sanborns_id')->latest();
+    }
+
+    /**
+     * Define a one-to-many relationship.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function tickets() : HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    /**
+     * Define a one-to-many relationship.
+     *
      * @return \Illuminate\Database\Eloquent\Relations\belongsToMany
      */
     public function experiences() : BelongsToMany
     {
-        return $this->belongsToMany(Experience::class, 'user_experiences')
-                    ->withPivot('redeemed_at', 'redeem_token');
+        return $this->belongsToMany(Experience::class, 'user_experience')
+                    ->using(Relations\UserExperience::class)
+                    ->withPivot('redeemed_at');
     }
 
     /**
@@ -169,7 +196,19 @@ class User extends Authenticatable implements HasLocalePreference
     {
         return $this->belongsToMany(Benefit::class, 'user_benefit')
                     ->using(Relations\UserBenefit::class)
-                    ->withPivot('redeemed_at');
+                    ->withPivot('redeemed_at', 'deleted_at');
+    }
+
+    /**
+     * Define a many-to-many relationship.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function trivias() : BelongsToMany
+    {
+        return $this->belongsToMany(Trivia::class, 'user_trivia')
+                    ->using(Relations\UserTrivia::class)
+                    ->withPivot('answered_at', 'score');
     }
 
     /**
@@ -180,18 +219,5 @@ class User extends Authenticatable implements HasLocalePreference
     public function roles() : BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'user_role');
-    }
-
-    /**
-     * Define a many-to-many relationship.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function tickets() : BelongsToMany
-    {
-        return $this->belongsToMany(Ticket::class, 'user_ticket')
-                    ->using(Relations\UserTicket::class)
-                    ->withPivot('redeemed', 'redeem_token', 'folio', 'created_at')
-                    ->orderBy('user_ticket.updated_at', 'desc');
     }
 }

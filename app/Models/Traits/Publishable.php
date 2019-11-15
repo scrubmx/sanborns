@@ -2,6 +2,7 @@
 
 namespace App\Models\Traits;
 
+use App\Models\Scopes\PublishedScope;
 use Illuminate\Database\Eloquent\Builder;
 
 trait Publishable
@@ -16,6 +17,16 @@ trait Publishable
         $this->addObservableEvents('publishing', 'published');
 
         $this->dates[] = 'published_at';
+    }
+
+    /**
+     * The "booting" method of the trait.
+     *
+     * @return void
+     */
+    public static function bootPublishable()
+    {
+        static::addGlobalScope(new PublishedScope);
     }
 
     /**
@@ -56,9 +67,19 @@ trait Publishable
      *
      * @return bool
      */
-    public function isNotPublished() : bool
+    public function isUnpublished() : bool
     {
         return ! $this->isPublished();
+    }
+
+    /**
+     * Alias for the is unpublished getter.
+     *
+     * @return bool
+     */
+    public function isNotPublished() : bool
+    {
+        return $this->isUnpublished();
     }
 
     /**
@@ -82,7 +103,8 @@ trait Publishable
      */
     public function scopePublished(Builder $query) : Builder
     {
-        return $query->whereDate('published_at', '<=', $this->freshTimestamp());
+        return $query->withoutGlobalScope(PublishedScope::class)
+                     ->where('published_at', '<=', $this->freshTimestamp());
     }
 
     /**
@@ -91,9 +113,21 @@ trait Publishable
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
      */
+    public function scopeUnpublished(Builder $query) : Builder
+    {
+        return $query->withoutGlobalScope(PublishedScope::class)
+                     ->whereDate('published_at', '>', $this->freshTimestamp())
+                     ->orWhereNull('published_at');
+    }
+
+    /**
+     * Alias for the unpublished scope.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
     public function scopeNotPublished(Builder $query) : Builder
     {
-        return $query->whereDate('published_at', '>', $this->freshTimestamp())
-                     ->orWhereNull('published_at');
+        return $this->scopeUnpublished($query);
     }
 }

@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $plan_id
  * @property \Illuminate\Support\Carbon $started_at
  * @property \Illuminate\Support\Carbon $trial_end
- * @property \Illuminate\Support\Carbon $billing_cycle_start
- * @property \Illuminate\Support\Carbon $billing_cycle_end
+ * @property \Illuminate\Support\Carbon $paid_at
+ * @property \Illuminate\Support\Carbon $paid_until
  * @property \Illuminate\Support\Carbon $canceled_at
  * @property \Illuminate\Support\Carbon $grace_period_until
  * @property \Illuminate\Support\Carbon $next_billing_date
@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \App\Models\Plan $plan
  * @property \App\Models\User $user
- * @property-write \Illuminate\Support\Carbon $next_payment_date
+ * @property-read \Illuminate\Support\Carbon $next_payment_date
  */
 class Subscription extends Model
 {
@@ -79,10 +79,9 @@ class Subscription extends Model
     protected $dates = [
         'started_at',
         'trial_end',
-        'billing_cycle_start',
-        'billing_cycle_end',
+        'paid_at',
+        'paid_until',
         'canceled_at',
-        'grace_period_until',
     ];
 
     /**
@@ -111,10 +110,7 @@ class Subscription extends Model
             return false;
         }
 
-        $this->forceFill([
-            'canceled_at' => now(),
-            'grace_period_until' => $this->isTrialing() ? $this->trial_end : $this->billing_cycle_end,
-        ]);
+        $this->forceFill(['canceled_at' => $this->freshTimestamp()]);
 
         if ($saved = $this->save($options)) {
             $this->fireModelEvent('canceled');
@@ -146,10 +142,9 @@ class Subscription extends Model
         }
 
         $saved = $this->forceFill([
-            'billing_cycle_start' => now(),
-            'billing_cycle_end' => now()->addMonthsWithOverflow($this->plan->frequency),
+            'paid_at' => now(),
+            'paid_until' => now()->addMonthsWithOverflow($this->plan->frequency),
             'canceled_at' => null,
-            'grace_period_until' => null,
         ])->save($options);
 
         if ($saved) {
@@ -184,8 +179,8 @@ class Subscription extends Model
         $this->forceFill([
             'started_at' => now(),
             'trial_end' => $trialDays ? now()->addDays($trialDays) : null   ,
-            'billing_cycle_start' => $trialDays ? now()->addDays($trialDays) : now(),
-            'billing_cycle_end' => $trialDays ? now()->addDays($trialDays)->addMonthsWithOverflow($this->plan->frequency) : now()->addMonthsWithOverflow($this->plan->frequency),
+            'paid_at' => $trialDays ? null : now(),
+            'paid_until' => $trialDays ? null : now()->addMonthsWithOverflow($this->plan->frequency),
         ]);
 
         if ($saved = $this->save($options)) {
@@ -216,7 +211,7 @@ class Subscription extends Model
      */
     public function isActive() : bool
     {
-        return optional($this->billing_cycle_end)->isFuture() || $this->isTrialing() || $this->isOnGracePeriod();
+        return $this->isPaid() || $this->isTrialing();
     }
 
     /**
@@ -225,6 +220,22 @@ class Subscription extends Model
     public function isNotActive() : bool
     {
         return ! $this->isActive();
+    }
+
+    /**
+     * @return bool
+     */
+    public function isPaid() : bool
+    {
+        return (bool) optional($this->paid_until)->isFuture();
+    }
+
+    /**
+     * @return bool
+     */
+    public function isNotPaid() : bool
+    {
+       return ! $this->isPaid();
     }
 
     /**
@@ -264,7 +275,7 @@ class Subscription extends Model
      */
     public function isOnGracePeriod() : bool
     {
-        return $this->isCanceled() && optional($this->grace_period_until)->isFuture();
+        return $this->isCanceled() && $this->isPaid();
     }
 
     /**
@@ -283,11 +294,11 @@ class Subscription extends Model
 
     /**
      * @used-by \App\Models\Subscription::$appends
-     * @return string|null
+     * @return \Illuminate\Support\Carbon|null
      */
-    protected function getNextPaymentDateAttribute() : ?string
+    protected function getNextPaymentDateAttribute()
     {
-        return $this->isTrialing() ? $this->trial_end : $this->billing_cycle_end;
+        return $this->isTrialing() ? $this->trial_end : $this->paid_until;
     }
 
     /*

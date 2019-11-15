@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -29,10 +28,10 @@ use Laravel\Scout\Searchable;
  */
 class Article extends Model
 {
-    use Traits\Sluggable,
-        Traits\Excludable,
+    use Traits\Excludable,
         Traits\Publishable,
         Traits\Presentable,
+        Traits\Sluggable,
         Searchable,
         SoftDeletes;
 
@@ -65,26 +64,6 @@ class Article extends Model
      * @var string
      */
     protected $presenter = Presenters\ArticlePresenter::class;
-
-    /**
-     * {@inheritdoc}
-     */
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::addGlobalScope(new Scopes\PublishedScope);
-    }
-
-    /**
-     * Get the route key for the model.
-     *
-     * @return string
-     */
-    public function getRouteKeyName()
-    {
-        return $this->saveSlugTo();
-    }
 
     /**
      * Determine if the model should be searchable.

@@ -15,19 +15,23 @@ class CreateTicketsTable extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('user_id')->unsigned()->nullable();
             $table->integer('event_id')->unsigned();
             $table->string('folio');
-            $table->integer('price')->unsigned()->default(0)->nullable();
+            $table->integer('price')->unsigned()->default(0);
+            $table->integer('service_charge')->unsigned()->default(0);
             $table->string('access')->nullable();
             $table->string('zone')->nullable();
             $table->string('row')->nullable();
             $table->string('seat')->nullable();
-            $table->date('expires_at')->nullable();
             $table->date('redeemed_at')->nullable();
             $table->timestamps();
 
             $table->unique(['event_id', 'folio']);
+            $table->unique(['event_id', 'user_id']);
+
             $table->foreign('event_id')->references('id')->on('events')->onUpdate('cascade')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade')->onDelete('cascade');
         });
     }
 

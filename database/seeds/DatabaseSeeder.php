@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             BenefitsTableSeeder::class,
             TriviaTableSeeder::class,
             EventsTableSeeder::class,
+            ExperiencesTableSeeder::class,
             RolesTableSeeder::class,
             UsersTableSeeder::class,
         ]);

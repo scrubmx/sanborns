@@ -8,16 +8,23 @@ use Tests\TestCase;
 class BenefitTest extends TestCase
 {
     /** @test */
-    public function it_can_be_soft_deleted()
+    public function it_uses_excludable_trait()
     {
         $benefit = new Benefit;
 
-        $this->assertContains(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($benefit));
-        $this->assertContains('deleted_at', $benefit->getDates());
+        $this->assertArrayHasKey(\App\Models\Traits\Excludable::class, class_uses($benefit));
     }
 
     /** @test */
-    public function it_is_sluggable()
+    public function it_uses_expiration_trait()
+    {
+        $benefit = new Benefit;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Expiration::class, class_uses($benefit));
+    }
+
+    /** @test */
+    public function it_uses_sluggable_trait()
     {
         $benefit = new Benefit;
 
@@ -27,7 +34,7 @@ class BenefitTest extends TestCase
     }
 
     /** @test */
-    public function it_is_publishable()
+    public function it_uses_publishable_trait()
     {
         $benefit = new Benefit;
 
@@ -35,7 +42,7 @@ class BenefitTest extends TestCase
     }
 
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_uses_presentable_trait()
     {
         $benefit = new Benefit;
 
@@ -44,11 +51,31 @@ class BenefitTest extends TestCase
     }
 
     /** @test */
-    public function it_has_expiration()
+    public function it_uses_soft_deletes_trait()
     {
         $benefit = new Benefit;
 
-        $this->assertArrayHasKey(\App\Models\Traits\Expiration::class, class_uses($benefit));
+        $this->assertContains(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($benefit));
+        $this->assertContains('deleted_at', $benefit->getDates());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $benefit = new Benefit;
+
+        $this->assertEquals($benefit->getFillable(), [
+            'title',
+            'web',
+            'content',
+            'excerpt',
+            'legal',
+            'cities',
+            'discount',
+            'type',
+            'featured',
+            'expires_at',
+        ]);
     }
 
     /** @test */

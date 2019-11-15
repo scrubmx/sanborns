@@ -27,9 +27,24 @@ $router->get('pages/terms', 'PageController@terms')->name('pages.terms');
 */
 
 $router->auth(['register' => false]);
+$router->get('login/{user}', 'Auth\LoginController@autoLogin')->name('login.auto');
 $router->get('password/create', 'Auth\PasswordController@create')->name('password.create');
 $router->post('password', 'Auth\PasswordController@store')->name('password.store');
 $router->permanentRedirect('ingresar', 'login');
+
+/*
+|--------------------------------------------------------------------------
+| Account
+|--------------------------------------------------------------------------
+*/
+
+$router->get('account', 'Account\ProfileController@edit')->name('account');
+$router->patch('account', 'Account\ProfileController@update')->name('account.update');
+$router->patch('account/password', 'Account\PasswordController@update')->name('account.password.update');
+$router->get('account/subscription', 'Account\SubscriptionController@edit')->name('account.subscription');
+$router->delete('account/subscription', 'Account\SubscriptionController@cancel')->name('account.subscription.cancel');
+$router->get('account/benefits', 'Account\BenefitController@index');
+$router->get('account/tickets', 'Account\TicketController@index');
 
 /*
 |--------------------------------------------------------------------------
@@ -39,34 +54,28 @@ $router->permanentRedirect('ingresar', 'login');
 
 $router->get('search', 'SearchController@index')->name('search.index');
 
-$router->get('account', 'AccountController@edit')->name('account');
-$router->patch('account', 'AccountController@update')->name('account.update');
-
 // ARTICLES
 $router->get('revista', 'ArticleController@index')->name('articles.index');
 $router->get('revista/{article}', 'ArticleController@show')->name('articles.show');
-// $router->get('revista/autores/{author}', 'ArticleAuthorController@index')->name('articles.authors.index');
 
 // BENEFITS
 $router->get('beneficios', 'BenefitController@index')->name('benefits.index');
 $router->get('beneficios/{benefit}', 'BenefitController@show')->name('benefits.show');
-//$router->post('beneficios/{benefit}', 'BenefitController@store')->name('benefits.store');
-//$router->get('beneficios/{benefit}/pdf', 'BenefitController@pdf')->name('benefits.pdf');
+$router->post('beneficios/{benefit}', 'BenefitController@redeem')->name('benefits.redeem');
+$router->get('beneficios/{benefit}/download', 'BenefitController@download')->name('benefits.download');
 
 // EXPERIENCES
 $router->get('experiencias', 'ExperienceController@index')->name('experiences.index');
 $router->get('experiencias/{experience}', 'ExperienceController@show')->name('experiences.show');
-//$router->post('experiencias/{slug}', 'ExperienceController@store')->name('experiences.store');
-//$router->get('experiencias/{ticket}/pdf', 'ExperienceController@pdf')->name('experiences.pdf');
+$router->post('experiencias/{experience}', 'ExperienceController@redeem')->name('experiences.redeem');
+// $router->get('experiencias/{experience}/pdf', 'ExperienceController@pdf')->name('experiences.pdf');
 
 // EVENTS
 $router->get('boletos', 'EventController@index')->name('events.index');
 $router->get('boletos/{event}', 'EventController@show')->name('events.show');
-//$router->post('boletos/{ticket}', 'EventController@store')->name('tickets.store');
-//$router->get('boletos/{ticket}/pdf', 'EventController@pdf')->name('tickets.pdf');
+$router->post('boletos/{event}', 'EventController@redeem')->name('events.redeem');
 
 // TRIVIA
-$router->get('trivias', 'TriviaController@index')->name('trivias.index');
-$router->get('trivias/{trivia}', 'TriviaController@show')->name('trivias.show');
-//$router->post('trivias/{trivia}', 'TriviaController@store')->name('trivias.store');
-
+$router->get('concursos', 'TriviaController@index')->name('trivias.index');
+$router->get('concursos/{trivia}', 'TriviaController@show')->name('trivias.show');
+$router->post('concursos/{trivia}', 'TriviaController@answer')->name('trivias.answer');

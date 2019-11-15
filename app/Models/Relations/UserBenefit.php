@@ -4,7 +4,6 @@ namespace App\Models\Relations;
 
 use App\Models\Traits\Immutables;
 use Illuminate\Database\Eloquent\Relations\Pivot;
-use Illuminate\Support\Carbon;
 
 /**
  * @property int $int
@@ -67,7 +66,7 @@ class UserBenefit extends Pivot
 
         // Set a default value for the redeemed at column
         static::creating(function (self $model) {
-            $model->redeemed_at = $model->redeemed_at ?? Carbon::now();
+            $model->redeemed_at = $model->redeemed_at ?? $model->freshTimestamp();
         });
     }
 }

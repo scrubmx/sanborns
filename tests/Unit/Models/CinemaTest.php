@@ -8,12 +8,25 @@ use Tests\TestCase;
 class CinemaTest extends TestCase
 {
     /** @test */
-    public function it_has_presenter_collaborator()
+    public function it_uses_presentable_trait()
     {
         $cinema = new Cinema;
 
         $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($cinema));
         $this->assertInstanceOf(\App\Models\Presenters\CinemaPresenter::class, $cinema->present());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $cinema = new Cinema;
+
+        $this->assertEquals($cinema->getFillable(), [
+            'user_id',
+            'folio',
+            'brand',
+            'expires_at',
+        ]);
     }
 
     /** @test */

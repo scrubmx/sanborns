@@ -63,7 +63,7 @@ class Event extends Resource
         return [
             Text::make('Title')
                 ->sortable()
-                ->rules('required', 'max:255'),
+                ->rules('required', 'max:191'),
 
             DateTime::make('Published At')
                 ->onlyOnIndex(),
@@ -98,11 +98,11 @@ class Event extends Resource
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen', 'image_index')
+            Imgix::make('Image Small', 'image_show')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen interna', 'image_show')
+            Imgix::make('Image Large', 'image_index')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 

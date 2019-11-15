@@ -11,7 +11,7 @@ $factory->define(Benefit::class, function (Faker $faker) {
         'content' => $faker->sentences($nb = 3, $asText = true),
         'legal' => $faker->sentence,
         'cities' => $faker->city,
-        'tag' => $faker->randomElement(['Plus', 'Tradicional']),
+        'type' => $faker->randomElement(['Plus', 'Tradicional']),
         'alliance_id' => factory(Alliance::class),
     ];
 });

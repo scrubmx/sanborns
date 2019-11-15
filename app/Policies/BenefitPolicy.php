@@ -16,16 +16,32 @@ class BenefitPolicy extends Policy
      */
     public function redeem(User $user, Benefit $benefit)
     {
-        return $benefit->isPublished() && $benefit->isNotExpired() && optional($user->subscription)->isActive();
+        return $benefit->isPublished() &&
+               $benefit->isNotExpired() &&
+               optional($user->subscription)->isActive();
+    }
+
+    /**
+     * Determine whether the user can redeem the benefit.
+     *
+     * @param  \App\Models\User  $user
+     * @param  \App\Models\Benefit  $benefit
+     * @return mixed
+     */
+    public function download(User $user, Benefit $benefit)
+    {
+        return $user->owns($benefit) &&
+               $benefit->isNotExpired() &&
+               optional($user->subscription)->isActive();
     }
 
     /**
      * Determine whether the user can view any benefits.
      *
-     * @param  \App\Models\Benefit  $benefit
+     * @param  \App\Models\User  $user
      * @return mixed
      */
-    public function viewAny(Benefit $benefit)
+    public function viewAny(User $user)
     {
         //
     }

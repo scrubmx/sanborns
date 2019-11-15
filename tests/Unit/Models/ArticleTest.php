@@ -8,21 +8,11 @@ use Tests\TestCase;
 class ArticleTest extends TestCase
 {
     /** @test */
-    public function it_uses_soft_deletes_trait()
+    public function it_uses_excludable_trait()
     {
         $article = new Article;
 
-        $this->assertArrayHasKey(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($article));
-        $this->assertContains('deleted_at', $article->getDates());
-    }
-
-    /** @test */
-    public function it_uses_presentable_trait()
-    {
-        $article = new Article;
-
-        $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($article));
-        $this->assertInstanceOf(\App\Models\Presenters\ArticlePresenter::class, $article->present());
+        $this->assertArrayHasKey(\App\Models\Traits\Excludable::class, class_uses($article));
     }
 
     /** @test */
@@ -35,6 +25,15 @@ class ArticleTest extends TestCase
     }
 
     /** @test */
+    public function it_uses_presentable_trait()
+    {
+        $article = new Article;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($article));
+        $this->assertInstanceOf(\App\Models\Presenters\ArticlePresenter::class, $article->present());
+    }
+
+    /** @test */
     public function it_uses_sluggable_trait()
     {
         $article = new Article;
@@ -42,6 +41,37 @@ class ArticleTest extends TestCase
         $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($article));
         $this->assertContains('title', $article->buildSlugFrom());
         $this->assertContains('slug', $article->saveSlugTo());
+    }
+
+    /** @test */
+    public function it_uses_searchable_trait()
+    {
+        $article = new Article;
+
+        $this->assertArrayHasKey(\Laravel\Scout\Searchable::class, class_uses($article));
+        $this->assertEquals($article->isPublished(), $article->shouldBeSearchable());
+    }
+
+    /** @test */
+    public function it_uses_soft_deletes_trait()
+    {
+        $article = new Article;
+
+        $this->assertArrayHasKey(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($article));
+        $this->assertContains('deleted_at', $article->getDates());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $article = new Article;
+
+        $this->assertEquals($article->getFillable(), [
+            'title',
+            'subtitle',
+            'excerpt',
+            'content',
+        ]);
     }
 
     /** @test */

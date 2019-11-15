@@ -30,7 +30,7 @@ class ArticlesTableSeeder extends Seeder
 
         foreach ($categories as $category) {
             factory(Article::class)
-                ->times(8)
+                ->times(20)
                 ->states('published')
                 ->create(['category_id' => $category->id]);
         }

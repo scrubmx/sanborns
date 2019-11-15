@@ -26,9 +26,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Experience extends Model
 {
-    use Traits\Sluggable,
-        Traits\Publishable,
+    use Traits\Publishable,
         Traits\Presentable,
+        Traits\Sluggable,
         SoftDeletes;
 
     /**
@@ -52,6 +52,15 @@ class Experience extends Model
      * @var array
      */
     protected $dates = ['expires_at'];
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'stock' => 'int',
+    ];
 
     /**
      * The model presenter full class path.

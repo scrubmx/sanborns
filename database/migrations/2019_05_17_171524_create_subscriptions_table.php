@@ -19,10 +19,9 @@ class CreateSubscriptionsTable extends Migration
             $table->string('plan_id');
             $table->timestamp('started_at')->nullable();
             $table->timestamp('trial_end')->nullable();
-            $table->timestamp('billing_cycle_start')->nullable();
-            $table->timestamp('billing_cycle_end')->nullable();
+            $table->timestamp('paid_at')->nullable();
+            $table->timestamp('paid_until')->nullable();
             $table->timestamp('canceled_at')->nullable();
-            $table->timestamp('grace_period_until')->nullable();
             $table->timestamps();
 
             $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade')->onDelete('cascade');

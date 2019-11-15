@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Http\Controllers;
 
+use App\Http\Controllers\ContactController;
 use App\Notifications\ContactFormSubmitted;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Http\Response;
@@ -63,5 +64,21 @@ class ContactControllerTest extends TestCase
              ->assertHeader('Retry-After', 600);
 
         Notification::assertNotSentTo(new AnonymousNotifiable, ContactFormSubmitted::class);
+    }
+
+    /** @test */
+    public function store_has_a_throttle_requests_middleware()
+    {
+        $middleware = (new ContactController)->getMiddleware();
+
+        foreach ($middleware as $item) {
+            if ($item['middleware'] === 'throttle:3,10') {
+                $this->assertEquals($item['options'], ['only' => ['store']]);
+
+                return true;
+            }
+        };
+
+        $this->fail('Did not found the expected middleware');
     }
 }

@@ -12,7 +12,17 @@ use Tests\TestCase;
 class SubscriptionTest extends TestCase
 {
     /** @test */
-    public function it_uses_presenters()
+    public function it_uses_immutables_trait()
+    {
+        $subscription = new Subscription;
+
+        $this->assertArrayHasKey(\App\Models\Traits\Immutables::class, class_uses($subscription));
+        $this->assertContains('id', $subscription->getImmutables());
+        $this->assertContains('started_at', $subscription->getImmutables());
+    }
+
+    /** @test */
+    public function it_uses_presentable_trait()
     {
         $subscription = new Subscription;
 
@@ -35,10 +45,9 @@ class SubscriptionTest extends TestCase
 
         $this->assertContains('started_at', $dates);
         $this->assertContains('trial_end', $dates);
-        $this->assertContains('billing_cycle_start', $dates);
-        $this->assertContains('billing_cycle_end', $dates);
+        $this->assertContains('paid_at', $dates);
+        $this->assertContains('paid_until', $dates);
         $this->assertContains('canceled_at', $dates);
-        $this->assertContains('grace_period_until', $dates);
     }
 
     /** @test */
@@ -99,7 +108,7 @@ class SubscriptionTest extends TestCase
     {
         $ongoing = (new Subscription)->forceFill([
             'started_at' => Carbon::yesterday(),
-            'billing_cycle_end' => Carbon::tomorrow(),
+            'paid_until' => Carbon::tomorrow(),
         ]);
 
         $onTrial = (new Subscription)->forceFill([
@@ -114,12 +123,12 @@ class SubscriptionTest extends TestCase
 
         $expired = (new Subscription)->forceFill([
             'started_at' => Carbon::yesterday(),
-            'billing_cycle_end' => Carbon::yesterday(),
+            'paid_until' => Carbon::yesterday(),
         ]);
 
         $unknown = (new Subscription)->forceFill([
             'started_at' => Carbon::yesterday(),
-            'billing_cycle_end' => null,
+            'paid_until' => null,
         ]);
 
         $this->assertTrue($ongoing->isActive());
@@ -230,8 +239,8 @@ class SubscriptionTest extends TestCase
         $subscription->renew();
 
         $this->assertTrue($subscription->isActive(), 'The subscription is not active as expected');
-        $this->assertEquals($subscription->billing_cycle_start->timestamp, Carbon::getTestNow()->timestamp);
-        $this->assertEquals($subscription->billing_cycle_end->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->duration)->timestamp);
+        $this->assertEquals($subscription->paid_at->timestamp, Carbon::getTestNow()->timestamp);
+        $this->assertEquals($subscription->paid_until->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->duration)->timestamp);
 
         $callback = function ($e, $model) use ($subscription) {
             return $subscription->is($model);
@@ -263,8 +272,8 @@ class SubscriptionTest extends TestCase
 
         $this->assertTrue($subscription->isStarted());
         $this->assertTrue($subscription->isActive(), 'The subscription is not active as expected');
-        $this->assertEquals($subscription->billing_cycle_start->timestamp, Carbon::getTestNow()->timestamp);
-        $this->assertEquals($subscription->billing_cycle_end->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->frequency)->timestamp);
+        $this->assertEquals($subscription->paid_at->timestamp, Carbon::getTestNow()->timestamp);
+        $this->assertEquals($subscription->paid_until->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->frequency)->timestamp);
 
         $callback = function ($e, $model) use ($subscription) {
             return $subscription->is($model);
@@ -298,8 +307,8 @@ class SubscriptionTest extends TestCase
 
         $this->assertTrue($subscription->isNotCanceled());
         $this->assertTrue($subscription->isActive(), 'The subscription is not active as expected');
-        $this->assertEquals($subscription->billing_cycle_start->timestamp, Carbon::getTestNow()->timestamp);
-        $this->assertEquals($subscription->billing_cycle_end->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->frequency)->timestamp);
+        $this->assertEquals($subscription->paid_at->timestamp, Carbon::getTestNow()->timestamp);
+        $this->assertEquals($subscription->paid_until->timestamp, Carbon::getTestNow()->addMonthsWithOverflow($subscription->plan->frequency)->timestamp);
 
         $callback = function ($e, $model) use ($subscription) {
             return $subscription->is($model);

@@ -14,7 +14,7 @@ class BenefitsTableSeeder extends Seeder
     {
         factory(Benefit::class)
             ->states('published', 'unexpired')
-            ->times(10)
+            ->times(20)
             ->create();
     }
 }

@@ -1,16 +1,14 @@
 <?php
 
 namespace App\Nova;
-
-use App\Nova\Fields\Computed;
 use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
+use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Place;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
-use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -62,17 +60,9 @@ class Experience extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Título', 'title')
+            Text::make('Title')
                 ->sortable()
-                ->rules('required', 'max:255'),
-
-            DateTime::make('Published At')
-                ->rules('required')
-                ->onlyOnForms(),
-
-            DateTime::make('Valid To')
-                ->rules('required')
-                ->hideFromIndex(),
+                ->rules('required', 'max:191'),
 
             Number::make('Stock')
                 ->min(0)
@@ -85,12 +75,12 @@ class Experience extends Resource
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Place::make('Location', 'location')
+            Place::make('Location')
                 ->sortable()
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Trix::make('Content', 'content')
+            Trix::make('Content')
                 ->rules('required')
                 ->hideFromIndex(),
 
@@ -98,11 +88,19 @@ class Experience extends Resource
                 ->rules('required')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Large', 'image_index')
+            DateTime::make('Published At')
+                ->rules('required')
+                ->onlyOnForms(),
+
+            Date::make('Expires At')
+                ->rules('required')
+                ->hideFromIndex(),
+
+            Imgix::make('Image Small', 'image_show')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            Imgix::make('Imagen Small', 'image_show')
+            Imgix::make('Image Large', 'image_index')
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
         ];

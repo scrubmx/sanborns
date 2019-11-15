@@ -19,6 +19,7 @@ class CreateUsersTable extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('phone')->nullable();
+            $table->enum('gender', ['male', 'female'])->nullable()->default(null);
             $table->date('birthday')->nullable();
             $table->string('password', 60)->nullable();
             $table->char('provisional_password', 8)->nullable();

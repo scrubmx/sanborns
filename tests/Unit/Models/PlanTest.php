@@ -8,12 +8,29 @@ use Tests\TestCase;
 class PlanTest extends TestCase
 {
     /** @test */
-    public function it_uses_presenters()
+    public function it_uses_presentable_trait()
     {
         $plan = new Plan;
 
         $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($plan));
         $this->assertInstanceOf(\App\Models\Presenters\PlanPresenter::class, $plan->present());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $plan = new Plan;
+
+        $this->assertEquals($plan->getFillable(), [
+            'id',
+            'sanborns_id',
+            'name',
+            'description',
+            'amount',
+            'interval',
+            'frequency',
+            'trial_days',
+        ]);
     }
 
     /** @test */

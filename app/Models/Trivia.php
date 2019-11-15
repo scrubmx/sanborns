@@ -16,8 +16,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $excerpt
  * @property string $web
  * @property string $legal
- * @property string $index_image
- * @property string $single_image
+ * @property string $image_index
+ * @property string $image_show
  * @property string $status
  * @property string $category
  * @property \Illuminate\Support\Carbon $expires_at
@@ -72,7 +72,7 @@ class Trivia extends Model
      *
      * @var string
      */
-    protected $presenter = Presenters\ContestPresenter::class;
+    protected $presenter = Presenters\TriviaPresenter::class;
 
     /*
     |--------------------------------------------------------------------------

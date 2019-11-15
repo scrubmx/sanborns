@@ -15,3 +15,28 @@
     }
   }
 }
+
+.nav-link-gray {
+  letter-spacing: 1px;
+
+  &.active {
+    svg {
+      color: lighten($primary, 15%);
+    }
+  }
+
+  &:not(.active) {
+    color: $gray-600;
+
+    svg {
+      color: $gray-400;
+    }
+
+    @include hover-focus-active {
+      color: $gray-700;
+      svg {
+        color: $gray-500;
+      }
+    }
+  }
+}

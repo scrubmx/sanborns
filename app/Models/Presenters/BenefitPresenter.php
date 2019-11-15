@@ -3,6 +3,7 @@
 namespace App\Models\Presenters;
 
 use App\Models\Traits\Imgix;
+use Illuminate\Support\Str;
 
 class BenefitPresenter extends Presenter
 {
@@ -12,6 +13,14 @@ class BenefitPresenter extends Presenter
      * @var \App\Models\Benefit
      */
     protected $model;
+
+    /**
+     * @return string
+     */
+    public function excerpt() : string
+    {
+        return $this->model->excerpt ?: Str::limit($this->model->content);
+    }
 
     /**
      * @return string

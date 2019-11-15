@@ -24,10 +24,12 @@
                         Sitio web: <a href="{{ $benefit->present()->web }}">{{ $benefit->present()->web }}</a>
                     </div>
                     <p class="card-text">{!! $benefit->present()->content !!}</p>
-                    <form>
+                    @can('redeem', $benefit)
+                    <form action="{{ route('benefits.redeem', $benefit) }}" method="POST" role="form">
                         <input type="hidden" name="_token" value="{{ csrf_token() }}">
                         <button type="submit" class="btn btn-primary">Obtener beneficio</button>
                     </form>
+                    @endcan
                 </div>
             </div>
         </div>
@@ -64,6 +66,7 @@
             </div>
             @each('benefits._benefit', $related, 'benefit')
         </div><!-- .row -->
-    </div>
-</div>
+
+    </div><!-- .card -->
+</div><!-- .container -->
 @endsection

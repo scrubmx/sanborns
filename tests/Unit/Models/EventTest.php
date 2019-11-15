@@ -8,26 +8,15 @@ use Tests\TestCase;
 class EventTest extends TestCase
 {
     /** @test */
-    public function it_can_be_soft_deleted()
+    public function it_uses_expirable_trait()
     {
         $event = new Event;
 
-        $this->assertContains(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($event));
-        $this->assertContains('deleted_at', $event->getDates());
+        $this->assertArrayHasKey(\App\Models\Traits\Expiration::class, class_uses($event));
     }
 
     /** @test */
-    public function it_is_sluggable()
-    {
-        $event = new Event;
-
-        $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($event));
-        $this->assertEquals('title', $event->buildSlugFrom());
-        $this->assertEquals('slug', $event->saveSlugTo());
-    }
-
-    /** @test */
-    public function it_is_publishable()
+    public function it_uses_publishable_trait()
     {
         $event = new Event;
 
@@ -44,11 +33,37 @@ class EventTest extends TestCase
     }
 
     /** @test */
-    public function it_has_expiration()
+    public function it_uses_sluggable_trait()
     {
         $event = new Event;
 
-        $this->assertArrayHasKey(\App\Models\Traits\Expiration::class, class_uses($event));
+        $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($event));
+        $this->assertEquals('title', $event->buildSlugFrom());
+        $this->assertEquals('slug', $event->saveSlugTo());
+    }
+
+    /** @test */
+    public function it_uses_soft_deletes_trait()
+    {
+        $event = new Event;
+
+        $this->assertContains(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($event));
+        $this->assertContains('deleted_at', $event->getDates());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $event = new Event;
+
+        $this->assertEquals($event->getFillable(), [
+            'title',
+            'content',
+            'city',
+            'legal',
+            'venue',
+            'address',
+        ]);
     }
 
     /** @test */

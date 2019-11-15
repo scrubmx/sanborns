@@ -3,9 +3,12 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
+use Laravel\Nova\Fields\Badge;
 use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Panel;
 
 class User extends Resource
 {
@@ -77,15 +80,11 @@ class User extends Resource
 
             Text::make('Name')
                 ->sortable()
-                ->rules('required', 'max:255'),
+                ->rules('required', 'max:191'),
 
             Text::make('Email')
                 ->sortable()
-                ->rules('required', 'email', 'max:254'),
-
-            Text::make('Location')
-                ->sortable()
-                ->hideFromIndex(),
+                ->rules('required', 'email', 'max:191'),
 
             Text::make('Phone')
                 ->sortable()
@@ -93,6 +92,76 @@ class User extends Resource
 
             Date::make('Created At')
                 ->exceptOnForms(),
+
+            new Panel('Subscription', $this->subscriptionFields()),
+
+            HasMany::make('Charges')
+                ->onlyOnDetail(),
+        ];
+    }
+
+    /**
+     * Get the subscription fields for the resource.
+     *
+     * @return array
+     */
+    protected function subscriptionFields()
+    {
+        /** @var \App\Models\Subscription $subscription */
+        if (! $subscription = $this->resource->subscription) {
+            return [];
+        }
+
+        return [
+            Text::make('ID',  function () use ($subscription) {
+                return $subscription->id;
+            })->onlyOnDetail(),
+
+            Badge::make('Status', function () use ($subscription) {
+                switch (true) {
+                    case $subscription->isTrialing():
+                        return 'trial';
+                    case $subscription->isCanceled() && $subscription->isPaid():
+                        return 'grace period';
+                    case $subscription->isPaid():
+                        return 'active';
+                    case $subscription->isCanceled():
+                        return 'canceled';
+                    case $subscription->isNotStarted():
+                    default:
+                        return 'none';
+                }
+            })->map([
+                'trial' => 'success',
+                'active' => 'success',
+                'grace period' => 'warning',
+                'canceled' => 'danger',
+                'none' => 'info',
+            ])->onlyOnDetail(),
+
+            Text::make('Started At',  function () use ($subscription) {
+                return optional($subscription->started_at)->format('Y-m-d') ?? '—';
+            })->onlyOnDetail(),
+
+            Text::make('Trial End',  function () use ($subscription) {
+                return optional($subscription->trial_end)->format('Y-m-d') ?? '—';
+            })->onlyOnDetail(),
+
+            Text::make('Paid At',  function () use ($subscription) {
+                return optional($subscription->paid_at)->format('Y-m-d') ?? '—';
+            })->onlyOnDetail(),
+
+            Text::make('Paid Until',  function () use ($subscription) {
+                return optional($subscription->paid_until)->format('Y-m-d') ?? '—';
+            })->onlyOnDetail(),
+
+            Text::make('Next Payment Date',  function () use ($subscription) {
+                return optional($subscription->next_payment_date)->format('Y-m-d') ?? '—';
+            })->onlyOnDetail(),
+
+            Text::make('Canceled At',  function () use ($subscription) {
+                return optional($subscription->canceled_at)->format('Y-m-d') ?? '—';
+            })->onlyOnDetail(),
         ];
     }
 

@@ -23,6 +23,7 @@
                         <a href="{{ route('pages.terms') }}" class="mr-3">Términos y condiciones</a>
                         <a href="{{ route('pages.privacy') }}" class="mr-3">Avisos de privacidad</a>
                         <a href="{{ route('pages.faq') }}" class="mr-3">Preguntas frecuentes</a>
+                        <a href="{{ route('contact.create') }}" class="mr-3">Contacto</a>
                     </nav>
                 </div>
 

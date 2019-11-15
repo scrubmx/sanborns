@@ -11,11 +11,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $trivia_id
  * @property string $text
  * @property int $order
- * @property \App\Models\Trivia $contest
+ * @property \App\Models\Trivia $trivia
  * @property \Illuminate\Support\Collection $answers
  */
 class TriviaQuestion extends Model
 {
+    use Traits\Presentable;
+
     /**
      * The attributes that are mass assignable.
      *
@@ -47,6 +49,13 @@ class TriviaQuestion extends Model
      * @var bool
      */
     public $timestamps = false;
+
+    /**
+     * The model presenter full class path.
+     *
+     * @var string
+     */
+    protected $presenter = Presenters\TriviaQuestionPresenter::class;
 
     /*
     |--------------------------------------------------------------------------

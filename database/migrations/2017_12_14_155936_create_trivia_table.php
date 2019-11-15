@@ -22,8 +22,8 @@ class CreateTriviaTable extends Migration
             $table->text('excerpt')->nullable();
             $table->string('web')->nullable();
             $table->text('legal');
-            $table->string('index_image')->nullable();
-            $table->string('single_image')->nullable();
+            $table->string('image_index')->nullable();
+            $table->string('image_show')->nullable();
             $table->enum('category', ['tradicional', 'plus'])->default('tradicional');
             $table->date('expires_at')->nullable();
             $table->timestamp('published_at')->nullable();

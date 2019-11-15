@@ -20,6 +20,7 @@ class EventPresenter extends Presenter
     {
         return $this->imgix($this->model->image_index, 800, 300);
     }
+
     /**
      * @return string
      */

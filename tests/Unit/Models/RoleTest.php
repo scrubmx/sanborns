@@ -18,6 +18,14 @@ class RoleTest extends TestCase
     }
 
     /** @test */
+    public function it_has_fillable_properties()
+    {
+        $role = new Role;
+
+        $this->assertEquals($role->getFillable(), ['name']);
+    }
+
+    /** @test */
     public function it_has_constants_for_the_admin_role_name()
     {
         $this->assertEquals('administrator', Role::ADMIN);

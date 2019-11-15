@@ -17,24 +17,24 @@ $factory->define(Subscription::class, function (Faker $faker) {
 $factory->state(Subscription::class, 'active', function (Faker $faker) {
     return [
         'trial_end' => null,
-        'billing_cycle_start' => $faker->dateTimeBetween('-1 month', '-1 day'),
-        'billing_cycle_end' => $faker->dateTimeBetween('+1 day', '+1 month'),
+        'paid_at' => $faker->dateTimeBetween('-1 month', '-1 day'),
+        'paid_until' => $faker->dateTimeBetween('+1 day', '+1 month'),
     ];
 });
 
 $factory->state(Subscription::class, 'trial', function (Faker $faker) {
     return [
         'trial_end' => $faker->dateTimeBetween('+1 day', '+1 month'),
-        'billing_cycle_start' => $faker->dateTimeBetween('+1 month', '+2 month'),
-        'billing_cycle_end' => $faker->dateTimeBetween('+2 month', '+3 month'),
+        'paid_at' => $faker->dateTimeBetween('+1 month', '+2 month'),
+        'paid_until' => $faker->dateTimeBetween('+2 month', '+3 month'),
     ];
 });
 
 $factory->state(Subscription::class, 'expired', function (Faker $faker) {
     return [
         'trial_end' => null,
-        'billing_cycle_start' => $faker->dateTimeBetween('-6 months', '-2 month'),
-        'billing_cycle_end' => $faker->dateTimeBetween('-1 month', '-1 day'),
+        'paid_at' => $faker->dateTimeBetween('-6 months', '-2 month'),
+        'paid_until' => $faker->dateTimeBetween('-1 month', '-1 day'),
     ];
 });
 

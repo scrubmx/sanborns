@@ -3,10 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\Trivia;
+use App\Models\TriviaAnswer;
 use Illuminate\Http\Request;
 
 class TriviaController extends Controller
 {
+    /**
+     * TriviaController constructor.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth')->only('answer');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -14,74 +25,43 @@ class TriviaController extends Controller
      */
     public function index()
     {
-        $trivias = Trivia::all();
+        $trivias = Trivia::published()->latest()->get();
 
         return view('trivias.index', compact('trivias'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Display the specified resource.
      *
+     * @param  \App\Models\Trivia  $trivia
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function show(Trivia $trivia)
     {
-        //
+        return view('trivias.show', compact('trivia'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param  \App\Models\Trivia  $trivia
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(Request $request)
+    public function answer(Request $request, Trivia $trivia)
     {
-        //
-    }
+        $this->authorize($trivia);
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+        $this->validate($request, ['questions' => 'required|array'], [
+            'questions.required' => 'Debes contestar todas las preguntas',
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
+        $request->user()->trivias()->attach($trivia, [
+            'score' => TriviaAnswer::whereIn('id', array_values($request->questions))->sum('correct'),
+        ]);
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
+        return redirect()->back()->with('success', 'Se guardaron tus respuestas correctamente.');
     }
 }

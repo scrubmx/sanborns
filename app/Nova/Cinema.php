@@ -61,17 +61,17 @@ class Cinema extends Resource
                 ->sortable()
                 ->rules('required', 'max:15'),
 
-            Date::make('Valido', 'expires_at')
+            Date::make('Expires At', 'expires_at')
                 ->rules('required'),
 
-            Select::make('Tipo de cine', 'type')->options([
+            Select::make('Type', 'type')->options([
                 'cinepolis' => 'Cinepolis',
                 'cinemex' => 'Cinemex',
             ])
-                ->rules('required')
-                ->hideFromIndex(),
+            ->rules('required')
+            ->hideFromIndex(),
 
-            Boolean::make('Disponible', function () {
+            Boolean::make('Available', function () {
                 return $this->user_id ? false : true;
             }),
         ];

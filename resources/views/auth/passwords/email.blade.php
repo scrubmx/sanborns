@@ -18,13 +18,13 @@
                             <form action="{{ route('password.email') }}" method="POST" role="form">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                 <div class="form-group">
-                                    <label for="login__email">Correo electrónico</label>
-                                    <input type="email" id="login__email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" maxlength="191" autocomplete="email" required autofocus>
+                                    <label for="email">Correo electrónico</label>
+                                    <input type="email" id="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" maxlength="191" autocomplete="email" required autofocus>
                                     @error('email')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
-                                <button type="submit" id="login__submit" class="btn btn-block btn-primary">Restablecer</button>
+                                <button type="submit" class="btn btn-block btn-primary">Restablecer</button>
                             </form>
                             <div class="text-center my-4">
                                 <p class="small text-muted">

@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $legal
  * @property string $cities
  * @property string $discount
- * @property string $tag
+ * @property string $type
  * @property bool $featured
  * @property int $alliance_id
  * @property string $image_index
@@ -50,7 +50,7 @@ class Benefit extends Model
         'legal',
         'cities',
         'discount',
-        'tag',
+        'type',
         'featured',
         'expires_at',
     ];
@@ -71,17 +71,6 @@ class Benefit extends Model
      * @var string
      */
     protected $presenter = Presenters\BenefitPresenter::class;
-
-    /**
-     * {@inheritdoc}
-     */
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::addGlobalScope(new Scopes\PublishedScope);
-        static::addGlobalScope(new Scopes\UnexpiredScope);
-    }
 
     /*
     |--------------------------------------------------------------------------

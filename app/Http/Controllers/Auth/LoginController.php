@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 
@@ -35,15 +36,29 @@ class LoginController extends Controller
      */
     public function __construct()
     {
+        $this->middleware('signed')->only('autoLogin');
         $this->middleware('guest')->except('logout');
+        $this->middleware('throttle:5')->only('login', 'autoLogin');
+    }
+
+    /**
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\User  $user
+     * @return \Illuminate\Http\Response
+     */
+    public function autoLogin(Request $request, User $user)
+    {
+        $this->guard()->login($user);
+
+        return $this->sendLoginResponse($request);
     }
 
     /**
      * The user has been authenticated.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  mixed  $user
-     * @return mixed
+     * @param  \App\Models\User  $user
+     * @return \Illuminate\Http\RedirectResponse
      */
     protected function authenticated(Request $request, $user)
     {
@@ -60,7 +75,7 @@ class LoginController extends Controller
      * The user has logged out of the application.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\RedirectResponse
      */
     protected function loggedOut(Request $request)
     {

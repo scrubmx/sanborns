@@ -20,26 +20,30 @@ $factory->define(Event::class, function (Faker $faker) {
         'venue' => $faker->streetAddress,
         'legal' => $faker->realText(),
         'category_id' => factory(EventCategory::class),
+        'expires_at' => $faker->dateTimeBetween('-2 months', '+2 months'),
         'published_at' => $faker->dateTimeBetween('-2 months', '+2 months'),
     ];
 });
 
-$factory->state(Event::class, 'unexpired', function (Faker $faker) {
-    return [
-        'expires_at' => $faker->dateTimeBetween('now', '+2 months'),
-    ];
+$factory->state(Event::class, 'published', function (Faker $faker) {
+    return ['published_at' => $faker->dateTimeBetween('-1 month', '-1 day')];
+});
+
+$factory->state(Event::class, 'unpublished', function (Faker $faker) {
+    return ['published_at' => $faker->dateTimeBetween('+1 day', '+1 month')];
 });
 
 $factory->state(Event::class, 'expired', function (Faker $faker) {
-    return [
-        'expires_at' => $faker->dateTimeBetween('-2 months', '-2 weeks'),
-    ];
+    return ['expires_at' => $faker->dateTimeBetween('-2 months', '-2 weeks')];
+});
+
+$factory->state(Event::class, 'unexpired', function (Faker $faker) {
+    return ['expires_at' => $faker->dateTimeBetween('+1 day', '+1 month')];
 });
 
 $factory->define(Ticket::class, function (Faker $faker) {
     return [
         'event_id' => factory(Event::class),
-        'folio' => $faker->randomNumber(8),
-        'expires_at' => $faker->dateTimeBetween('now', '+2 months'),
+        'folio' => $faker->unique()->randomNumber($nbDigits = 8),
     ];
 });

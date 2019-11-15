@@ -18,8 +18,7 @@ class CreateAlliancesTable extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('web')->unique();
-            $table->string('index_image')->nullable();
-            $table->string('single_image')->nullable();
+            $table->string('logo')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

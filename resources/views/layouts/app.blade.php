@@ -15,7 +15,9 @@
         <div id="app">
             @include('layouts._navbar')
 
-            @yield('content')
+            <main>
+                @yield('content')
+            </main>
 
             @include('layouts._footer')
         </div><!-- #app -->

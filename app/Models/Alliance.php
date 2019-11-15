@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Softdeletes;
  * @property string $name
  * @property string $slug
  * @property string $web
- * @property string $index_image
- * @property string $single_image
+ * @property string $image_index
+ * @property string $image_show
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \Illuminate\Support\Carbon $deleted_at

@@ -9,21 +9,6 @@ use Tests\TestCase;
 class UserTest extends TestCase
 {
     /** @test */
-    public function it_uses_notifiable_trait()
-    {
-        $this->assertArrayHasKey(\Illuminate\Notifications\Notifiable::class, class_uses(new User));
-    }
-
-    /** @test */
-    public function it_uses_soft_deletes_trait()
-    {
-        $user = new User;
-
-        $this->assertArrayHasKey(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($user));
-        $this->assertContains('deleted_at', $user->getDates());
-    }
-
-    /** @test */
     public function it_uses_broadcasts_trait()
     {
         $user = (new User)->setAttribute('id', 42);
@@ -51,12 +36,43 @@ class UserTest extends TestCase
     }
 
     /** @test */
-    public function it_has_the_first_login_and_last_login_in_the_dates_array()
+    public function it_uses_notifiable_trait()
     {
-        $dates = (new User)->getDates();
+        $this->assertArrayHasKey(\Illuminate\Notifications\Notifiable::class, class_uses(new User));
+    }
 
-        $this->assertContains('first_login', $dates);
-        $this->assertContains('last_login', $dates);
+    /** @test */
+    public function it_uses_searchable_trait()
+    {
+        $user = new User;
+
+        $this->assertArrayHasKey(\Laravel\Scout\Searchable::class, class_uses($user));
+        $this->assertTrue($user->shouldBeSearchable());
+    }
+
+    /** @test */
+    public function it_uses_soft_deletes_trait()
+    {
+        $user = new User;
+
+        $this->assertArrayHasKey(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses($user));
+        $this->assertContains('deleted_at', $user->getDates());
+    }
+
+    /** @test */
+    public function it_has_fillable_properties()
+    {
+        $user = new User;
+
+        $this->assertEquals($user->getFillable(), [
+            'sanborns_id',
+            'name',
+            'email',
+            'phone',
+            'birthday',
+            'password',
+            'provisional_password',
+        ]);
     }
 
     /** @test */
@@ -66,6 +82,15 @@ class UserTest extends TestCase
 
         $this->assertContains('password', $hidden);
         $this->assertContains('remember_token', $hidden);
+    }
+
+    /** @test */
+    public function it_has_the_first_login_and_last_login_in_the_dates_array()
+    {
+        $dates = (new User)->getDates();
+
+        $this->assertContains('first_login', $dates);
+        $this->assertContains('last_login', $dates);
     }
 
     /** @test */
@@ -114,6 +139,17 @@ class UserTest extends TestCase
     }
 
     /** @test */
+    public function it_has_many_events_tickets()
+    {
+        $relation = (new User)->tickets();
+
+        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
+        $this->assertSame('user_id', $relation->getForeignKeyName());
+        $this->assertSame('id', $relation->getLocalKeyName());
+        $this->assertEquals(new \App\Models\Ticket, $relation->getRelated());
+    }
+
+    /** @test */
     public function it_belongs_to_many_benefits()
     {
         $relation = (new User)->benefits();
@@ -125,15 +161,5 @@ class UserTest extends TestCase
         $this->assertSame('benefits', $relation->getRelationName());
     }
 
-    /** @test */
-    public function it_belongs_to_many_events_tickets()
-    {
-        $relation = (new User)->tickets();
 
-        $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsToMany::class, $relation);
-        $this->assertSame('user_ticket', $relation->getTable());
-        $this->assertSame('user_ticket.user_id', $relation->getQualifiedForeignPivotKeyName());
-        $this->assertSame('user_ticket.ticket_id', $relation->getQualifiedRelatedPivotKeyName());
-        $this->assertSame('tickets', $relation->getRelationName());
-    }
 }

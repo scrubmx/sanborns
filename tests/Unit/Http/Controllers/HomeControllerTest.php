@@ -9,10 +9,8 @@ class HomeControllerTest extends TestCase
     /** @test */
     public function it_displays_the_home_page()
     {
-        $this->followingRedirects()
-             ->get('/')
-             ->assertSuccessful()
-             ->assertSessionHasNoErrors()
+        $this->get('/')
+             ->assertOk()
              ->assertViewIs('home');
     }
 }
