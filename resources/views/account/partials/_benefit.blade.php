@@ -28,7 +28,7 @@
                         </svg>
                     </a>
                     -->
-                    <a href="{{ route('benefits.download', $benefit) }}" class="text-secondary mr-4" target="_blank" rel="noopener noreferrer nofollow" title="descargar">
+                    <a href="{{ route('benefits.pdf', $benefit) }}" class="text-secondary mr-4" target="_blank" rel="noopener noreferrer nofollow" title="descargar">
                         <svg width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                             <path fill="currentColor" fill-rule="evenodd" d="M16 16h4V6H0v10h4v-6h12v6zM4 10h12v10H4V10zm2 2h8v6H6v-6zM4 0h12v5H4V0zM2 8h2v2H2V8zm4 0h2v2H6V8z"></path>
                         </svg>

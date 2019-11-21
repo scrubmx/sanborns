@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Experience;
 use App\Notifications\Admin\UserRedeemedExperience;
 use App\Notifications\ExperienceRedeemed;
+use Barryvdh\DomPDF\Facade as PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
 
@@ -59,7 +60,7 @@ class ExperienceController extends Controller
 
         if ($experience->stock) {
             $experience->decrement('stock');
-        };
+        }
 
         $request->user()->notify(new ExperienceRedeemed($experience));
 
@@ -67,5 +68,23 @@ class ExperienceController extends Controller
             ->notify(new UserRedeemedExperience($experience));
 
         return redirect()->back()->with('success', 'La experiencia se guardo correctamente en tu cuenta.');
+    }
+
+    /**
+     * Display the pdf representation of the benefit.
+     *
+     * @param  \App\Models\Experience  $experience
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function pdf(Request  $request, Experience $experience)
+    {
+        $this->authorize('download', $experience);
+
+        return PDF::loadView('experiences.pdf', [
+            'user' => $request->user(),
+            'experience' => $experience,
+        ])->stream('benefits.pdf');
     }
 }

@@ -63,13 +63,13 @@ $router->get('revista/{article}', 'ArticleController@show')->name('articles.show
 $router->get('beneficios', 'BenefitController@index')->name('benefits.index');
 $router->get('beneficios/{benefit}', 'BenefitController@show')->name('benefits.show');
 $router->post('beneficios/{benefit}', 'BenefitController@redeem')->name('benefits.redeem');
-$router->get('beneficios/{benefit}/download', 'BenefitController@download')->name('benefits.download');
+$router->get('beneficios/{benefit}/pdf', 'BenefitController@pdf')->name('benefits.pdf');
 
 // EXPERIENCES
 $router->get('experiencias', 'ExperienceController@index')->name('experiences.index');
 $router->get('experiencias/{experience}', 'ExperienceController@show')->name('experiences.show');
 $router->post('experiencias/{experience}', 'ExperienceController@redeem')->name('experiences.redeem');
-// $router->get('experiencias/{experience}/pdf', 'ExperienceController@pdf')->name('experiences.pdf');
+$router->get('experiencias/{experience}/pdf', 'ExperienceController@pdf')->name('experiences.pdf');
 
 // EVENTS
 $router->get('boletos', 'EventController@index')->name('events.index');

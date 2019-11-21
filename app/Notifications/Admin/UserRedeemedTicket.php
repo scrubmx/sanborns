@@ -20,7 +20,8 @@ class UserRedeemedTicket extends Notification
     /**
      * Create a new notification instance.
      *
-     * @param \App\Models\Ticket $ticket
+     * @param  \App\Models\Ticket  $ticket
+     * @return void
      */
     public function __construct(Ticket $ticket)
     {

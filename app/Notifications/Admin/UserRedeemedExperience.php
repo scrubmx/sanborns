@@ -20,7 +20,8 @@ class UserRedeemedExperience extends Notification
     /**
      * Create a new notification instance.
      *
-     * @param \App\Models\Experience $experience
+     * @param  \App\Models\Experience  $experience
+     * @return void
      */
     public function __construct(Experience $experience)
     {

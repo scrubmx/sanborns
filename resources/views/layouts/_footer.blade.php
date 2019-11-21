@@ -27,7 +27,7 @@
                     </nav>
                 </div>
 
-                <a href="http://bit.ly/2mIJ3Qb" class="d-inline-flex align-items-center small text-center mx-3 mt-md-3 mt-lg-0">
+                <a href="{{ route('leads.create') }}" class="d-inline-flex align-items-center small text-center mx-3 mt-md-3 mt-lg-0">
                     <img src="/images/card.png" class="img-fluid mr-2" alt="Tarjeta Sanborns" width="75">
                     <span class="text-footer">Solicita tu tarjeta Sanborns</span>
                 </a>

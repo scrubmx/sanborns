@@ -10,7 +10,7 @@ class ChargeCollection extends Collection
     /**
      * @return string
      */
-    public function encode( ) : string
+    public function encode() : string
     {
         return parent::transform(function (Charge $charge) : string {
             return Reconciliation::encode($charge);

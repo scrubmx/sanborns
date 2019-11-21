@@ -268,21 +268,22 @@ $embed-responsive-aspect-ratios: join(
 // Typography
 //
 // Font, line-height, and color for body text, headings, and more.
-$fonts:
-  'Light' 200,
-  'Regular' 300,
-  'Medium' 400,
-  'SemiBold' 500,
-  'Bold' 600,
-  'ExtraBold' 700,
-  'Heavy' 800;
+$fonts: (
+  Light: 200,
+  Regular: 300,
+  Medium: 400,
+  SemiBold: 500,
+  Bold: 600,
+  ExtraBold: 700,
+  Heavy: 800
+);
 
-@each $weight in $fonts {
+@each $name, $weight in $fonts {
   @font-face {
     font-display: block;
     font-family: 'GreycliffCF';
-    font-weight: nth($weight, 2);
-    src: url('/fonts/GreycliffCF/GreycliffCF-#{nth($weight, 1)}.otf') format('opentype');
+    font-weight: $weight;
+    src: url('/fonts/GreycliffCF/GreycliffCF-#{$name}.otf') format('opentype');
   }
 }
 

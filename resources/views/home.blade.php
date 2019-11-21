@@ -63,7 +63,7 @@
                                 <dt class="font-weight-bold mb-1">20% de descuento <sup>*</sup></dt>
                                 <dd>Sanborns en Puntos Premier</dd>
                             </dl>
-                            <a href="http://bit.ly/2om42sf" class="btn btn-light">Saber más</a>
+                            <a href="{{ route('leads.create') }}" class="btn btn-light">Saber más</a>
                         </div>
                     </div>
                 </div>

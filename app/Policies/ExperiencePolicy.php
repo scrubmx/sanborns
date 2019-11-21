@@ -20,6 +20,18 @@ class ExperiencePolicy extends Policy
     }
 
     /**
+     * Determine whether the user can redeem the benefit.
+     *
+     * @param  \App\Models\User  $user
+     * @param  \App\Models\Experience  $experience
+     * @return mixed
+     */
+    public function download(User $user, Experience $experience)
+    {
+        return $user->owns($experience) && optional($user->subscription)->isActive();
+    }
+
+    /**
      * Determine whether the user can view any experiences.
      *
      * @param  \App\Models\User  $user

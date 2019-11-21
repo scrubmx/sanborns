@@ -1,4 +1,4 @@
 label {
-  font-weight: 500;
+  font-weight: map-get($fonts, SemiBold);
   @include font-size($font-size-sm);
 }
