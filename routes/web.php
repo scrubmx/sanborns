@@ -19,6 +19,7 @@ $router->get('errors/{code}', 'ErrorController@show')->name('errors.show');
 $router->get('pages/faq', 'PageController@faq')->name('pages.faq');
 $router->get('pages/privacy', 'PageController@privacy')->name('pages.privacy');
 $router->get('pages/terms', 'PageController@terms')->name('pages.terms');
+$router->get('solicitud', 'LeadController@create')->name('leads.create');
 
 /*
 |--------------------------------------------------------------------------
