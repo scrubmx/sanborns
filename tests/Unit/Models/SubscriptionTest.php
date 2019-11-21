@@ -39,6 +39,14 @@ class SubscriptionTest extends TestCase
     }
 
     /** @test */
+    public function it_casts_the_next_payment_date_as_a_date()
+    {
+        $subscription = (new Subscription)->setAttribute('next_payment_date', '2019-12-31');
+
+        $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $subscription->next_payment_date);
+    }
+
+    /** @test */
     public function it_mutates_date_columns_to_carbon()
     {
         $dates = (new Subscription)->getDates();
@@ -48,12 +56,6 @@ class SubscriptionTest extends TestCase
         $this->assertContains('paid_at', $dates);
         $this->assertContains('paid_until', $dates);
         $this->assertContains('canceled_at', $dates);
-    }
-
-    /** @test */
-    public function it_appends_next_payment_date_field_when_serializing_the_model()
-    {
-        $this->assertArrayHasKey('next_payment_date', (new Subscription)->toArray());
     }
 
     /** @test */

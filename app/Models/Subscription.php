@@ -14,8 +14,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \Illuminate\Support\Carbon $paid_at
  * @property \Illuminate\Support\Carbon $paid_until
  * @property \Illuminate\Support\Carbon $canceled_at
- * @property \Illuminate\Support\Carbon $grace_period_until
- * @property \Illuminate\Support\Carbon $next_billing_date
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  * @property \App\Models\Plan $plan
@@ -40,13 +38,6 @@ class Subscription extends Model
      * @var bool
      */
     public $incrementing = false;
-
-    /**
-     * The accessors to append to the model's array form.
-     *
-     * @var array
-     */
-    protected $appends = ['next_payment_date'];
 
     /**
      * The attributes that should not be mutated once they are set.
@@ -89,7 +80,10 @@ class Subscription extends Model
      *
      * @var array
      */
-    protected $casts = ['user_id' => 'int'];
+    protected $casts = [
+        'user_id' => 'int',
+        'next_payment_date' => 'date',
+    ];
 
     /**
      * The model presenter full class path.
@@ -284,21 +278,6 @@ class Subscription extends Model
     public function isNotOnGracePeriod() : bool
     {
         return ! $this->isOnGracePeriod();
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Eloquent Accessors and Mutators
-    |--------------------------------------------------------------------------
-    */
-
-    /**
-     * @used-by \App\Models\Subscription::$appends
-     * @return \Illuminate\Support\Carbon|null
-     */
-    protected function getNextPaymentDateAttribute()
-    {
-        return $this->isTrialing() ? $this->trial_end : $this->paid_until;
     }
 
     /*

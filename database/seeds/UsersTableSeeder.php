@@ -1,9 +1,11 @@
 <?php
 
+use App\Models\Plan;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UsersTableSeeder extends Seeder
 {
@@ -27,11 +29,22 @@ class UsersTableSeeder extends Seeder
      */
     public function run()
     {
+        $plan = Plan::findOrFail('monthly');
         $roles = Role::whereIn('slug', [Role::ADMIN, Role::DEVELOPER])->get();
 
         foreach ($this->users as $data) {
-            User::firstOrCreate($data, ['password' => Hash::make('password')])
-                 ->roles()->sync($roles);
+            /** @var \App\Models\User $user */
+            $user = User::firstOrCreate($data, ['password' => Hash::make('password')]);
+
+            $user->roles()->sync($roles);
+
+            $user->subscription()->create([
+                'id' => 'sub_'.Str::random(18),
+                'plan_id' => $plan->id,
+                'started_at' => now(),
+                'paid_at' => now(),
+                'paid_until' => now()->addMonthWithOverflow(),
+            ]);
         }
     }
 }

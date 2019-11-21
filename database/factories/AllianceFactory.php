@@ -7,6 +7,6 @@ use Faker\Generator as Faker;
 $factory->define(Alliance::class, function (Faker $faker) {
     return [
         'name' => $faker->company,
-        'web' => $faker->domainName,
+        'web' => $faker->url,
     ];
 });

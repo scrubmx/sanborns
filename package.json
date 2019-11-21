@@ -10,7 +10,9 @@
         "production": "cross-env NODE_ENV=production node_modules/webpack/bin/webpack.js --no-progress --hide-modules --config=node_modules/laravel-mix/setup/webpack.config.js",
         "build-reports": "cd nova-components/Reports && npm run dev",
         "build-reports-prod": "cd nova-components/Reports && npm run prod",
-        "test": "node_modules/jest/bin/jest.js /resources/js/__tests__"
+        "test": "node_modules/jest/bin/jest.js /resources/js/__tests__",
+        "build-active-users": "cd nova-components/ActiveUsers && npm run dev",
+        "build-active-users-prod": "cd nova-components/ActiveUsers && npm run prod"
     },
     "devDependencies": {
         "@babel/core": "^7.3.4",

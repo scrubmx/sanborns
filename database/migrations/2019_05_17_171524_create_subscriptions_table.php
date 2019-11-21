@@ -21,6 +21,9 @@ class CreateSubscriptionsTable extends Migration
             $table->timestamp('trial_end')->nullable();
             $table->timestamp('paid_at')->nullable();
             $table->timestamp('paid_until')->nullable();
+            $table->date('next_payment_date')
+                  ->virtualAs('NULLIF(GREATEST(IFNULL(paid_until, 0), IFNULL(trial_end, 0)), 0)')
+                  ->nullable();
             $table->timestamp('canceled_at')->nullable();
             $table->timestamps();
 

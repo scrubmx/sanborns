@@ -46,7 +46,7 @@ class BenefitPolicyTest extends TestCase
     /** @test */
     public function redeem_denies_users_without_an_active_subscriptions()
     {
-        $expired = factory(Subscription::class)->states('expired')->create();
+        $expired = factory(Subscription::class)->states('suspended')->create();
         $canceled = factory(Subscription::class)->states('canceled')->create();
         $benefit = factory(Benefit::class)->states('published', 'unexpired')->create();
 

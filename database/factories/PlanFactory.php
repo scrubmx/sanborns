@@ -6,10 +6,20 @@ use Faker\Generator as Faker;
 /* @var \Illuminate\Database\Eloquent\Factory $factory */
 $factory->define(Plan::class, function (Faker $faker) {
     return [
-        'id' => str_random(5),
-        'name' => ucfirst($faker->word),
-        'amount' => $faker->randomElement([100, 150, 200, 250, 300]),
+        'id' => $faker->md5,
+        'name' => $faker->domainWord,
+        'amount' => $faker->randomElement([7500, 10000, 15000, 20000]),
         'frequency' => $faker->randomElement([1, 3, 6, 12]),
+        'interval' => 'month',
+    ];
+});
+
+$factory->defineAs(Plan::class, 'monthly', function (Faker $faker) {
+    return [
+        'id' => 'monthly',
+        'name' => 'Monthly',
+        'amount' => 7500,
+        'frequency' => 1,
         'interval' => 'month',
     ];
 });
