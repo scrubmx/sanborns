@@ -44,8 +44,9 @@ $router->patch('account', 'Account\ProfileController@update')->name('account.upd
 $router->patch('account/password', 'Account\PasswordController@update')->name('account.password.update');
 $router->get('account/subscription', 'Account\SubscriptionController@edit')->name('account.subscription');
 $router->delete('account/subscription', 'Account\SubscriptionController@cancel')->name('account.subscription.cancel');
-$router->get('account/benefits', 'Account\BenefitController@index');
-$router->get('account/tickets', 'Account\TicketController@index');
+$router->get('account/benefits', 'Account\BenefitController@index')->name('account.benefits.index');
+$router->delete('account/benefits/{benefit}', 'Account\BenefitController@destroy')->name('account.benefits.destroy');
+$router->get('account/tickets', 'Account\TicketController@index')->name('account.tickets.index');
 
 /*
 |--------------------------------------------------------------------------

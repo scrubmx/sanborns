@@ -28,7 +28,7 @@ class ExperienceController extends Controller
      */
     public function index()
     {
-        $experiences = Experience::published()->latest()->limit(6)->get();
+        $experiences = Experience::latest()->get();
 
         return view('experiences.index', compact('experiences'));
     }

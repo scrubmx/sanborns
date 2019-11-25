@@ -2,8 +2,8 @@
 <html lang="es">
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <title>Círculo Plus Sanborns »  {{ $benefit->present()->title }}</title>
-        <link rel='stylesheet' href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' type='text/css'>
+        <title>Círculo Plus Sanborns » {{ $benefit->present()->title }}</title>
+        <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' type='text/css'>
     </head>
     <body style="font-family: 'Open Sans', sans-serif;">
         <table cellpadding="0" cellspacing="0" style="width: 100%;">

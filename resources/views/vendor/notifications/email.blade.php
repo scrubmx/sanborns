@@ -1,51 +1,51 @@
 @component('mail::message')
 {{-- Greeting --}}
-@if (! empty($greeting))
-# {{ $greeting }}
-@else
-@if ($level === 'error')
+@empty($greeting)
+@if($level === 'error')
 # @lang('Whoops!')
 @else
 # @lang('Hello!')
 @endif
-@endif
+@else
+# {{ $greeting }}
+@endempty
 
 {{-- Intro Lines --}}
-@foreach ($introLines as $line)
+@foreach($introLines as $line)
 {{ $line }}
 
 @endforeach
 
 {{-- Action Button --}}
 @isset($actionText)
-<?php
-    switch ($level) {
-        case 'success':
-        case 'error':
-            $color = $level;
-            break;
-        default:
-            $color = 'primary';
-    }
-?>
+
+@switch($level)
+    @case('success')
+    @case('error')
+        @php($color = $level)
+    @break
+    @default
+        @php($color = 'primary')
+@endswitch
+
 @component('mail::button', ['url' => $actionUrl, 'color' => $color])
 {{ $actionText }}
 @endcomponent
 @endisset
 
 {{-- Outro Lines --}}
-@foreach ($outroLines as $line)
+@foreach($outroLines as $line)
 {{ $line }}
 
 @endforeach
 
 {{-- Salutation --}}
-@if (! empty($salutation))
-{{ $salutation }}
-@else
+@empty($salutation)
 @lang('Regards'),<br>
 {{ config('app.name') }}
-@endif
+@else
+{{ $salutation }}
+@endempty
 
 {{-- Subcopy --}}
 @isset($actionText)

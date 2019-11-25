@@ -44,6 +44,6 @@ class PasswordController extends Controller
 
         $user->update(['password' => Hash::make($input['new_password'])]);
 
-        return redirect()->back()->with('success', 'Tu contraseña se actualizo correctamente.');
+        return redirect()->back()->with('success', 'La contraseña se actualizo correctamente.');
     }
 }

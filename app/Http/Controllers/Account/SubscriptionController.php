@@ -25,7 +25,7 @@ class SubscriptionController extends Controller
      */
     public function edit(Request $request)
     {
-        $subscription = $request->user()->subscription;
+        $subscription = $request->user()->subscription()->with('plan')->first();
 
         return view('account.subscription')->with(compact('subscription'));
     }
@@ -39,10 +39,8 @@ class SubscriptionController extends Controller
      */
     public function cancel(Request $request)
     {
-        /** @var \App\Models\User $user */
-        $user = $request->user();
-
-        $this->authorize($subscription = $user->subscription);
+        /** @var \App\Models\Subscription $subscription */
+        $this->authorize($subscription = $request->user()->subscription);
 
         $subscription->cancel();
 

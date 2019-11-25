@@ -8,9 +8,7 @@
         </div>
         <div class="col-lg-9">
             <div class="card bg-white shadow-sm">
-                <div class="card-header border-bottom px-5 py-3 text-uppercase">
-                    Beneficios
-                </div>
+                <div class="card-header border-bottom px-5 py-3 text-uppercase">Beneficios</div>
                 <div class="card-body p-5">
                     @each('account.partials._benefit', $user->benefits, 'benefit', 'account.partials._empty')
                 </div><!-- .card-body -->

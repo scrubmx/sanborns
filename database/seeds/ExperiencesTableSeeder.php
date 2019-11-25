@@ -14,7 +14,7 @@ class ExperiencesTableSeeder extends Seeder
     {
         factory(Experience::class)
             ->states('published', 'unexpired')
-            ->times(20)
+            ->times(8)
             ->create();
     }
 }

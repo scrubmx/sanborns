@@ -5,7 +5,6 @@ namespace Tests\Unit\Policies;
 use App\Models\Benefit;
 use App\Models\Subscription;
 use App\Policies\BenefitPolicy;
-use App\Policies\Policy;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -14,13 +13,15 @@ class BenefitPolicyTest extends TestCase
     use RefreshDatabase;
 
     /** @test */
-    public function it_extends_the_abstract_policy_class()
+    public function it_uses_handles_authorization_trait()
     {
-        $this->assertInstanceOf(Policy::class, new BenefitPolicy);
+        $policy = new BenefitPolicy;
+
+        $this->assertArrayHasKey(\Illuminate\Auth\Access\HandlesAuthorization::class, class_uses($policy));
     }
 
     /** @test */
-    public function it_has_necessary_methods_so_before_can_be_called()
+    public function it_has_all_the_default_methods()
     {
         $policy = new BenefitPolicy;
 

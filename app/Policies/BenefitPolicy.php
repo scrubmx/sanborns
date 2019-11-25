@@ -4,9 +4,12 @@ namespace App\Policies;
 
 use App\Models\Benefit;
 use App\Models\User;
+use Illuminate\Auth\Access\HandlesAuthorization;
 
-class BenefitPolicy extends Policy
+class BenefitPolicy
 {
+    use HandlesAuthorization;
+
     /**
      * Determine whether the user can redeem the benefit.
      *
@@ -18,6 +21,7 @@ class BenefitPolicy extends Policy
     {
         return $benefit->isPublished() &&
                $benefit->isNotExpired() &&
+               ! $user->benefits->contains($benefit) &&
                optional($user->subscription)->isActive();
     }
 
@@ -30,8 +34,9 @@ class BenefitPolicy extends Policy
      */
     public function download(User $user, Benefit $benefit)
     {
-        return $user->owns($benefit) &&
+        return $benefit->isPublished() &&
                $benefit->isNotExpired() &&
+               $user->benefits->contains($benefit) &&
                optional($user->subscription)->isActive();
     }
 
@@ -90,7 +95,7 @@ class BenefitPolicy extends Policy
      */
     public function delete(User $user, Benefit $benefit)
     {
-        //
+        return $user->benefits->contains($benefit);
     }
 
     /**

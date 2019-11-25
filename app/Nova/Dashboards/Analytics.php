@@ -2,7 +2,9 @@
 
 namespace App\Nova\Dashboards;
 
+use App\Nova\Metrics\NewSubscriptions;
 use App\Nova\Metrics\NewUsers;
+use App\Nova\Metrics\SubscriptionsPerDay;
 use App\Nova\Metrics\UsersPerDay;
 use Laravel\Nova\Dashboard;
 
@@ -16,8 +18,10 @@ class Analytics extends Dashboard
     public function cards()
     {
         return [
-            (new NewUsers)->width('1/3'),
-            (new UsersPerDay)->width('2/3'),
+            (new NewUsers)->width('2/5'),
+            (new UsersPerDay)->width('3/5'),
+            (new NewSubscriptions)->width('2/5'),
+            (new SubscriptionsPerDay)->width('3/5'),
         ];
     }
 

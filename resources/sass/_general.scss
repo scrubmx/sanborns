@@ -1,0 +1,15 @@
+html,
+body,
+#app {
+  height: 100vh;
+}
+
+
+//
+// Selected Text
+//
+
+::selection {
+  background: $gray-400;
+  text-shadow: none;
+}

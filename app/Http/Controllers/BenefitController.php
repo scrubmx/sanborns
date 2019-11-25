@@ -25,7 +25,7 @@ class BenefitController extends Controller
      */
     public function index()
     {
-        $benefits = Benefit::with('alliance')->published()->latest()->get();
+        $benefits = Benefit::with('alliance')->latest()->get();
 
         return view('benefits.index', compact('benefits'));
     }
@@ -39,7 +39,7 @@ class BenefitController extends Controller
      */
     public function show(Benefit $benefit)
     {
-        $related = Benefit::with('alliance')->published()->exclude($benefit)->latest()->limit(6)->get();
+        $related = Benefit::with('alliance')->exclude($benefit)->latest()->limit(6)->get();
 
         return view('benefits.show')->with(compact('benefit', 'related'));
     }

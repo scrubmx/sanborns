@@ -79,6 +79,19 @@ class BenefitTest extends TestCase
     }
 
     /** @test */
+    public function it_casts_attributes_to_native_types()
+    {
+        $casts = (new Benefit)->getCasts();
+
+        $this->assertSame([
+            'id' => 'int',
+            'alliance_id' => 'int',
+            'featured' => 'bool',
+            'expires_at' => 'date',
+        ], $casts);
+    }
+
+    /** @test */
     public function it_belongs_to_a_ally()
     {
         $relation = (new Benefit)->alliance();

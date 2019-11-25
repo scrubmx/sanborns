@@ -16,7 +16,7 @@ class EventController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth')->only('redeem');
+        $this->middleware('auth')->except('index', 'show');
     }
 
     /**
@@ -26,7 +26,7 @@ class EventController extends Controller
      */
     public function index()
     {
-        $events = Event::with('tickets')->latest()->published()->unexpired()->limit(6)->get();
+        $events = Event::with('tickets')->latest()->unexpired()->limit(6)->get();
 
         return view('events.index', compact('events'));
     }
@@ -64,6 +64,6 @@ class EventController extends Controller
         Notification::route('mail', 'contacto@circuloplussanborns.com')
                     ->notify(new UserRedeemedTicket($ticket));
 
-        return redirect()->back()->with('success', 'Se guardo el boleto correctamente.');
+        return redirect()->back()->with('success', 'El boleto se guardo correctamente en tu cuenta.');
     }
 }

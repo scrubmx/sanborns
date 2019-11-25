@@ -1,4 +1,4 @@
-@extends('layouts.error')
+@extends('layouts.error', ['code' => 503, 'summary' => 'Service Unavailable'])
 
 @section('content')
 <div class="text-center my-4">

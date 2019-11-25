@@ -18,6 +18,6 @@ class UnexpiredScope implements Scope
      */
     public function apply(Builder $builder, Model $model)
     {
-        $builder->whereDate('expires_at', '>', Carbon::now());
+        $builder->whereDate($model->getTable().'.expires_at', '>', Carbon::now());
     }
 }

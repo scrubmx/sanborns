@@ -46,8 +46,8 @@ trait Expiration
     public function scopeExpired(Builder $query) : Builder
     {
         return $query->withoutGlobalScope(UnexpiredScope::class)
-                     ->whereDate('expires_at', '<=', $this->freshTimestamp())
-                     ->orWhereNull('expires_at');
+                     ->whereDate($this->getTable().'.expires_at', '<=', $this->freshTimestamp())
+                     ->orWhereNull($this->getTable().'.expires_at');
     }
 
     /**
@@ -59,7 +59,7 @@ trait Expiration
     public function scopeUnexpired(Builder $query) : Builder
     {
         return $query->withoutGlobalScope(UnexpiredScope::class)
-                     ->whereDate('expires_at', '>', $this->freshTimestamp());
+                     ->whereDate($this->getTable().'.expires_at', '>', $this->freshTimestamp());
     }
 
     /**

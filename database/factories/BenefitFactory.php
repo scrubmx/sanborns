@@ -10,7 +10,14 @@ $factory->define(Benefit::class, function (Faker $faker) {
         'title' => $faker->sentence,
         'content' => $faker->sentences($nb = 3, $asText = true),
         'legal' => $faker->sentence,
-        'cities' => $faker->city,
+        'cities' => $faker->randomElement([
+            'Cancún',
+            'Ciudad de México',
+            'Estado de México, Jalisco, Nuevo León y Puebla',
+            'Guadalajara, Monterrey, Mérida, Puebla y Querétaro',
+            'Nacional',
+            'Tulum, Quintana Roo',
+        ]),
         'type' => $faker->randomElement(['Plus', 'Tradicional']),
         'alliance_id' => factory(Alliance::class),
     ];

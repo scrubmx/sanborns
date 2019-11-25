@@ -1,12 +1,11 @@
 <?php
 
-/* @var $factory \Illuminate\Database\Eloquent\Factory */
-
 use App\Models\Event;
 use App\Models\EventCategory;
 use App\Models\Ticket;
 use Faker\Generator as Faker;
 
+/* @var $factory \Illuminate\Database\Eloquent\Factory */
 $factory->define(EventCategory::class, function (Faker $faker) {
     return [
         'name' => $faker->sentence,

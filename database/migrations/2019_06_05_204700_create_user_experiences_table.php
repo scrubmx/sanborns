@@ -17,6 +17,7 @@ class CreateUserExperiencesTable extends Migration
             $table->integer('user_id')->unsigned();
             $table->integer('experience_id')->unsigned();
             $table->timestamp('redeemed_at')->nullable();
+            $table->softDeletes();
 
             $table->unique(['user_id', 'experience_id']);
             $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade')->onDelete('cascade');

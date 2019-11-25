@@ -10,7 +10,7 @@ class EventsTableSeeder extends Seeder
     /**
      * @var array
      */
-    protected $names = [
+    protected $categories = [
         ['name' => 'Cine'],
         ['name' => 'Deportivo'],
         ['name' => 'Especiales'],
@@ -23,25 +23,15 @@ class EventsTableSeeder extends Seeder
      */
     public function run()
     {
-        foreach ($this->names as $name) {
-            factory(EventCategory::class)->create($name);
-        }
+        foreach ($this->categories as $attributes) {
+            $category = factory(EventCategory::class)->create($attributes);
 
-        $categories = EventCategory::all();
-
-        foreach ($categories as $category) {
             factory(Event::class)
-                ->times(4)
                 ->states('published', 'unexpired')
-                ->create(['category_id' => $category->id]);
-        }
-
-        $events = Event::all();
-
-        foreach ($events as $event) {
-            factory(Ticket::class)
-                ->times(8)
-                ->create(['event_id' => $event->id]);
+                ->create(['category_id' => $category->id])
+                ->each(function (Event $event) {
+                    factory(Ticket::class)->times(4)->create(['event_id' => $event->id]);
+                });
         }
     }
 }

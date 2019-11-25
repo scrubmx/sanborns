@@ -20,7 +20,6 @@ class CreateUserTriviaTable extends Migration
             $table->timestamp('answered_at')->nullable();
 
             $table->unique(['user_id', 'trivia_id']);
-
             $table->foreign('user_id')->references('id')->on('users')->onUpdate('cascade')->onDelete('cascade');
             $table->foreign('trivia_id')->references('id')->on('trivia')->onUpdate('cascade')->onDelete('cascade');
         });

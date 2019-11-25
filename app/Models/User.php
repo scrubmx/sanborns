@@ -162,7 +162,8 @@ class User extends Authenticatable implements HasLocalePreference
      */
     public function charges() : HasMany
     {
-        return $this->hasMany(Charge::class, 'sanborns_id', 'sanborns_id')->latest();
+        return $this->hasMany(Charge::class, 'sanborns_id', 'sanborns_id')
+                    ->latest('charges.created_at');
     }
 
     /**
@@ -172,19 +173,8 @@ class User extends Authenticatable implements HasLocalePreference
      */
     public function tickets() : HasMany
     {
-        return $this->hasMany(Ticket::class);
-    }
-
-    /**
-     * Define a one-to-many relationship.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\belongsToMany
-     */
-    public function experiences() : BelongsToMany
-    {
-        return $this->belongsToMany(Experience::class, 'user_experience')
-                    ->using(Relations\UserExperience::class)
-                    ->withPivot('redeemed_at');
+        return $this->hasMany(Ticket::class)
+                    ->latest('tickets.redeemed_at');
     }
 
     /**
@@ -195,8 +185,24 @@ class User extends Authenticatable implements HasLocalePreference
     public function benefits() : BelongsToMany
     {
         return $this->belongsToMany(Benefit::class, 'user_benefit')
-                    ->using(Relations\UserBenefit::class)
-                    ->withPivot('redeemed_at', 'deleted_at');
+            ->using(Relations\UserBenefit::class)
+            ->withPivot('redeemed_at', 'deleted_at')
+            ->wherePivot('deleted_at', null)
+            ->latest('redeemed_at');
+    }
+
+    /**
+     * Define a one-to-many relationship.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function experiences() : BelongsToMany
+    {
+        return $this->belongsToMany(Experience::class, 'user_experience')
+                    ->using(Relations\UserExperience::class)
+                    ->withPivot('redeemed_at', 'deleted_at')
+                    ->wherePivot('deleted_at', null)
+                    ->latest('redeemed_at');
     }
 
     /**

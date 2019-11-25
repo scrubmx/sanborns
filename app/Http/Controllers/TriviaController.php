@@ -25,7 +25,7 @@ class TriviaController extends Controller
      */
     public function index()
     {
-        $trivias = Trivia::published()->latest()->get();
+        $trivias = Trivia::latest()->get();
 
         return view('trivias.index', compact('trivias'));
     }

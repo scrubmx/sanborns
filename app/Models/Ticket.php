@@ -4,21 +4,31 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $id
  * @property int $user_id
- * @property int $ticket_id
- * @property bool $redeemed
- * @property string $redeem_token
+ * @property string $event_id
+ * @property string $folio
+ * @property string $price
+ * @property string $service_charge
+ * @property string $access
+ * @property string $zone
+ * @property string $row
+ * @property string $seat
+ * @property \Illuminate\Support\Carbon $redeemed_at
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon $deleted_at
  * @property \App\Models\Event $event
  * @property \App\Models\User $user
  */
 class Ticket extends Model
 {
-    use Traits\Presentable;
+    use Traits\Immutables,
+        Traits\Presentable,
+        SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -26,14 +36,17 @@ class Ticket extends Model
      * @var array
      */
     protected $fillable = [
-        'event_id',
+        'id',
         'user_id',
+        'event_id',
         'folio',
         'price',
+        'service_charge',
         'access',
         'zone',
         'row',
         'seat',
+        'redeemed_at',
     ];
 
     /**
@@ -42,6 +55,13 @@ class Ticket extends Model
      * @var array
      */
     protected $dates = ['redeemed_at'];
+
+    /**
+     * The attributes that should not be mutated once they are set.
+     *
+     * @var array
+     */
+    protected $immutables = ['redeemed_at'];
 
     /**
      * The model presenter full class path.

@@ -24,8 +24,9 @@ class CreateTicketsTable extends Migration
             $table->string('zone')->nullable();
             $table->string('row')->nullable();
             $table->string('seat')->nullable();
-            $table->date('redeemed_at')->nullable();
+            $table->timestamp('redeemed_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique(['event_id', 'folio']);
             $table->unique(['event_id', 'user_id']);

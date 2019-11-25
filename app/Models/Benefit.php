@@ -61,8 +61,10 @@ class Benefit extends Model
      * @var array
      */
     protected $casts = [
-        'expires_at' => 'date',
+        'id' => 'int',
+        'alliance_id' => 'int',
         'featured' => 'bool',
+        'expires_at' => 'date',
     ];
 
     /**

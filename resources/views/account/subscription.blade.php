@@ -13,12 +13,12 @@
                 </div>
                 <div class="card-body p-5">
 
-                    @if($user->subscription)
+                    @if($subscription)
                         <div class="row">
                             <div class="col-lg-8">
                                 <p class="text-muted mb-0">
                                     Plan actual
-                                    @if($user->subscription->isCanceled())
+                                    @if($subscription->isCanceled())
                                         <span class="badge badge-primary font-weight-normal ml-2">Cancelado</span>
                                     @endif
                                 </p>
@@ -30,7 +30,7 @@
                                 <p class="text-muted small mt-1">Activa hasta: {{ $subscription->present()->next_payment_date }}</p>
                             </div>
                             <div class="col-lg-4">
-                                @if($user->subscription->isNotCanceled())
+                                @if($subscription->isNotCanceled())
                                 <form action="{{ route('account.subscription.cancel') }}" method="POST" role="form">
                                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                                     <input type="hidden" name="_method" value="DELETE">
@@ -53,7 +53,7 @@
                                         <dt class="font-weight-bold mb-1">20% de descuento <sup>*</sup></dt>
                                         <dd>Sanborns en Puntos Premier</dd>
                                     </dl>
-                                    <a href="http://bit.ly/2om42sf" class="btn btn-primary">Saber más</a>
+                                    <a href="{{ route('leads.create') }}" class="btn btn-primary">Saber más</a>
                                 </div>
                             </div>
                         </div><!-- .row -->

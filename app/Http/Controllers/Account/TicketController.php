@@ -26,7 +26,7 @@ class TicketController extends Controller
      */
     public function index(Request $request)
     {
-        $tickets = $request->user()->tickets;
+        $tickets = $request->user()->tickets()->get();
 
         return view('account.tickets', compact('tickets'));
     }

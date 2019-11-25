@@ -4,16 +4,18 @@ namespace App\Models\Relations;
 
 use App\Models\Traits\Immutables;
 use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int $int
  * @property int $user_id
  * @property int $experience_id
  * @property \Illuminate\Support\Carbon $redeemed_at
+ * @property \Illuminate\Support\Carbon $deleted_at
  */
 class UserExperience extends Pivot
 {
-    use Immutables;
+    use Immutables,
+        SoftDeletes;
 
     /**
      * The table associated with the model.
