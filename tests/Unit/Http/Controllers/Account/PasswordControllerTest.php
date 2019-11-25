@@ -18,7 +18,7 @@ class PasswordControllerTest extends TestCase
     {
         $middleware = (new PasswordController())->getMiddleware();
 
-        $this->assertContains('auth', $middleware[0]['middleware'] ?? []);
+        $this->assertEquals(['middleware' => 'auth', 'options' => []], $middleware[0] ?? []);
     }
 
     /** @test */

@@ -185,10 +185,10 @@ class User extends Authenticatable implements HasLocalePreference
     public function benefits() : BelongsToMany
     {
         return $this->belongsToMany(Benefit::class, 'user_benefit')
-            ->using(Relations\UserBenefit::class)
-            ->withPivot('redeemed_at', 'deleted_at')
-            ->wherePivot('deleted_at', null)
-            ->latest('redeemed_at');
+                    ->using(Relations\UserBenefit::class)
+                    ->withPivot('redeemed_at', 'deleted_at')
+                    ->wherePivot('deleted_at', null)
+                    ->latest('redeemed_at');
     }
 
     /**

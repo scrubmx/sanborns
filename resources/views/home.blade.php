@@ -5,7 +5,7 @@
 
     <section class="home-featured">
         <div class="card shadow bg-dark text-white">
-            <img class="card-img" src="https://circuloplussanborns.imgix.net/featured_image/2019/08/1094/Home-3.jpg?w=540&h=450&fit=crop&crop=faces" alt="Card image">
+            <img class="card-img" src="https://circuloplussanborns.imgix.net/featured_image/2019/11/2710/Home-Círculo-Plus_0005_Reloj--2.jpg?w=540&h=450&fit=crop&crop=faces" alt="Card image">
             <div class="card-img-overlay d-flex flex-column justify-content-end">
                 <h2 class="card-title font-weight-bold mb-2">Siempre a tiempo con estilo</h2>
                 <p class="card-text mb-2">10% de descuento adicional a miembros Círculo Plus Sanborns todos los lunes.</p>
@@ -17,32 +17,32 @@
         <div class="card shadow bg-dark text-white">
             <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/08/890/auario-inbursa.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
             <div class="card-img-overlay d-flex flex-column justify-content-end">
-                <h4 class="card-title font-weight-bold">Siempre a tiempo con estilo</h4>
-                <p class="card-text">10% de descuento adicional a miembros Círculo Plus Sanborns todos los lunes.</p>
+                <h4 class="card-title font-weight-bold">Acuario Inbursa</h4>
+                <p class="card-text">El más grande de toda Latinoamérica</p>
             </div>
         </div><!-- .card -->
 
         <div class="card shadow bg-dark text-white">
             <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/08/893/cinepolis.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
             <div class="card-img-overlay d-flex flex-column justify-content-end">
-                <h4 class="card-title font-weight-bold">Siempre a tiempo con estilo</h4>
-                <p class="card-text">10% de descuento adicional a miembros Círculo Plus Sanborns todos los lunes.</p>
+                <h4 class="card-title font-weight-bold">Cine gratis</h4>
+                <p class="card-text">Un boleto completamente gratis en Cinépolis sala tradicional</p>
             </div>
         </div><!-- .card -->
 
         <div class="card shadow bg-dark text-white">
             <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/09/1446/Estrella-de-Puebla-.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
             <div class="card-img-overlay d-flex flex-column justify-content-end">
-                <h4 class="card-title font-weight-bold">Siempre a tiempo con estilo</h4>
-                <p class="card-text">10% de descuento adicional a miembros Círculo Plus Sanborns todos los lunes.</p>
+                <h4 class="card-title font-weight-bold">Estrella de Puebla</h4>
+                <p class="card-text">La rueda de observación más grande de Puebla</p>
             </div>
         </div><!-- .card -->
 
         <div class="card shadow bg-dark text-white">
-            <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/06/275/simpson.png?w=255&h=210&fit=crop&crop=faces" alt="Card image">
+            <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/11/2711/Home-Círculo-Plus_0003_Cine-2.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
             <div class="card-img-overlay d-flex flex-column justify-content-end">
-                <h4 class="card-title font-weight-bold">Siempre a tiempo con estilo</h4>
-                <p class="card-text">10% de descuento adicional a miembros Círculo Plus Sanborns todos los lunes.</p>
+                <h4 class="card-title font-weight-bold">FIL GDL 2019</h4>
+                <p class="card-text">El evento anual más importante de su tipo en el mundo de habla hispana</p>
             </div>
         </div><!-- .card -->
     </section><!-- .home-featured-aside -->

@@ -15,12 +15,17 @@ mix.js('resources/js/app.js', 'public/js')
    .sass('resources/sass/app.scss', 'public/css')
    .webpackConfig({ devtool: 'source-map' })
    .sourceMaps()
-   .options({
-       uglify: {
-           parallel: 8,
-           uglifyOptions: {
-               compress: false,
-               mangle: true,
-           },
-       },
-   });
+   .extract([
+       'moment',
+       'lodash',
+       'popper.js',
+       'jquery',
+       'bootstrap',
+       'axios',
+       'vue',
+       'sweetalert',
+   ]);
+
+if (mix.inProduction()) {
+    mix.version();
+}

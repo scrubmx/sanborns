@@ -27,7 +27,6 @@ require('./html/embeds');
 require('./html/isotope');
 require('./html/links');
 
-
 /*
  |--------------------------------------------------------------------------
  | Setup The Vue Instance

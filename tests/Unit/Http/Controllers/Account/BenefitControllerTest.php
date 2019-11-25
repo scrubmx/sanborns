@@ -19,7 +19,7 @@ class BenefitControllerTest extends TestCase
     {
         $middleware = (new BenefitController)->getMiddleware();
 
-        $this->assertContains('auth', $middleware[0]['middleware'] ?? []);
+        $this->assertEquals(['middleware' => 'auth', 'options' => []], $middleware[0] ?? []);
     }
 
     /** @test */

@@ -39,8 +39,8 @@ class ArticleTest extends TestCase
         $article = new Article;
 
         $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($article));
-        $this->assertContains('title', $article->buildSlugFrom());
-        $this->assertContains('slug', $article->saveSlugTo());
+        $this->assertEquals('title', $article->buildSlugFrom());
+        $this->assertEquals('slug', $article->saveSlugTo());
     }
 
     /** @test */

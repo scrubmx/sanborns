@@ -9,7 +9,7 @@
         <meta name="description" content="La más completa aplicación para disfrutar de grandes beneficios.">
         <title>Círculo Plus Sanborns &raquo; </title>
         <link rel="icon" type="image/png" href="/images/favicon.png">
-        <link href="/css/app.css" rel="stylesheet">
+        <link href="{{ mix('/css/app.css') }}" rel="stylesheet">
     </head>
     <body>
         <div id="app">
@@ -22,7 +22,9 @@
             @include('layouts._footer')
         </div><!-- #app -->
 
-        <script src="/js/app.js"></script>
+        <script src="{{ mix('/js/manifest.js') }}"></script>
+        <script src="{{ mix('/js/vendor.js') }}"></script>
+        <script src="{{ mix('/js/app.js') }}"></script>
 
         @include('layouts._alert')
     </body>

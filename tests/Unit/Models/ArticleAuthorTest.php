@@ -13,8 +13,8 @@ class ArticleAuthorTest extends TestCase
         $author = new ArticleAuthor;
 
         $this->assertArrayHasKey(\App\Models\Traits\Sluggable::class, class_uses($author));
-        $this->assertContains('name', $author->buildSlugFrom());
-        $this->assertContains('slug', $author->saveSlugTo());
+        $this->assertEquals('name', $author->buildSlugFrom());
+        $this->assertEquals('slug', $author->saveSlugTo());
     }
 
     /** @test */

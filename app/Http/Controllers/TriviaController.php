@@ -59,7 +59,7 @@ class TriviaController extends Controller
         ]);
 
         $request->user()->trivias()->attach($trivia, [
-            'score' => TriviaAnswer::whereIn('id', array_values($request->questions))->sum('correct'),
+            'score' => TriviaAnswer::findMany(array_values($request->questions))->sum('correct'),
         ]);
 
         return redirect()->back()->with('success', 'Se guardaron tus respuestas correctamente.');

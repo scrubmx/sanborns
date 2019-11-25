@@ -2,9 +2,9 @@
     <div class="card h-100">
         <a href="{{ route('benefits.show', $benefit) }}" class="stretched-link" title="{{ $benefit->present()->title }}">
             <img class="card-img-top rounded" src="{{ $benefit->present()->image_index }}" alt="{{ $benefit->present()->title }}">
-            <a href="#" class="badge badge-primary font-weight-normal position-absolute sticky-top m-3 px-2">
+            <span class="badge badge-primary d-block font-weight-normal position-absolute sticky-top m-3 px-2">
                 {{ $benefit->present()->type }}
-            </a>
+            </span>
             <div class="card-body mt-2">
                 <div class="d-flex align-items-center mb-2">
                     <svg class="text-primary mr-1" width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">

@@ -73,6 +73,6 @@ export default class MessageBag {
      * @returns {Boolean}
      */
     isNotEmpty() {
-        return !this.isEmpty();
+        return ! this.isEmpty();
     }
 }

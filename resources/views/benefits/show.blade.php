@@ -23,7 +23,7 @@
                         </svg>
                         Sitio web: <a href="{{ $benefit->present()->web }}">{{ $benefit->present()->web }}</a>
                     </div>
-                    <p class="card-text">{!! $benefit->present()->content !!}</p>
+                    <p class="card-text">{!! $benefit->present()->excerpt !!}</p>
                     @can('download', $benefit)
                         <a href="{{ route('benefits.pdf', $benefit) }}" class="btn btn-outline-secondary" target="_blank" rel="noopener noreferrer nofollow">
                             <svg class="mt-n1" width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -54,8 +54,7 @@
                 <div class="tab-content">
                     <div class="tab-pane fade show active" id="content" role="tabpanel" aria-labelledby="content-tab">
                         <div class="p-4">
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                            <p>{!! $benefit->present()->content !!}</p>
                         </div>
                     </div>
                     <div class="tab-pane fade" id="legal" role="tabpanel" aria-labelledby="legal-tab">
