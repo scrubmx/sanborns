@@ -196,7 +196,7 @@ class User extends Resource
     public function lenses(Request $request)
     {
         return [
-            new ActiveUsers
+            new ActiveUsers,
         ];
     }
 

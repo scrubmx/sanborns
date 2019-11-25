@@ -21,9 +21,9 @@ class ActiveUsers extends Lens
     {
         return $request->withOrdering($request->withFilters(
             $query->join('subscriptions', 'users.id', '=', 'subscriptions.user_id')
-                ->whereNull('canceled_at')
-                ->where('paid_until', '>', now())
-                ->orWhere('trial_end', '>', now())
+                  ->whereNull('subscriptions.canceled_at')
+                  ->where('subscriptions.paid_until', '>', now())
+                  ->orWhere('subscriptions.trial_end', '>', now())
         ));
     }
 
@@ -50,11 +50,9 @@ class ActiveUsers extends Lens
 
             Text::make('Phone')
                 ->sortable(),
-
-
         ];
     }
-    
+
     /**
      * Get the cards available on the lens.
      *
@@ -86,13 +84,15 @@ class ActiveUsers extends Lens
     public function actions(Request $request)
     {
         return [
-            (new DownloadExcel)->withHeadings(
-                'Sanborns ID',
-                'Email',
-                'Nombre',
-                'Ubicación',
-                'Teléfono'
-            )
+            (new DownloadExcel)
+                ->withFilename('active_users.csv')
+                ->withHeadings(
+                    'Sanborns ID',
+                    'Email',
+                    'Nombre',
+                    'Ubicación',
+                    'Teléfono'
+                ),
         ];
     }
 
