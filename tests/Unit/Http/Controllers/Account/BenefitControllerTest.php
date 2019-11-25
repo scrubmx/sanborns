@@ -63,7 +63,7 @@ class BenefitControllerTest extends TestCase
         $this->assertDatabaseHas('user_benefit', [
             'user_id' => $subscription->user_id,
             'benefit_id' => $benefit->id,
-            'deleted_at' => Carbon::getTestNow()->format('Y-m-d h:i:s'),
+            'deleted_at' => Carbon::getTestNow()->format('Y-m-d H:i:s'),
         ]);
     }
 }
