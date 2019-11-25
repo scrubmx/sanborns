@@ -115,9 +115,9 @@ class BenefitControllerTest extends TestCase
              ->assertSessionHas('success', 'El beneficio se guardo correctamente en tu cuenta.');
 
         $this->assertDatabaseHas('user_benefit', [
-            'user_id' => (string) $subscription->user_id,
-            'benefit_id' => (string) $benefit->id,
-            'redeemed_at' => Carbon::   getTestNow()->format('Y-m-d H:i:s'),
+            'user_id' => $subscription->user_id,
+            'benefit_id' => $benefit->id,
+            'redeemed_at' => Carbon::getTestNow(),
             'deleted_at' => null,
         ]);
     }

@@ -28,7 +28,7 @@
                         <path fill="currentColor" fill-rule="evenodd" d="M1 3.995C1 2.893 1.893 2 2.995 2h14.01C18.107 2 19 2.893 19 3.995v14.01A1.995 1.995 0 0117.005 20H2.995A1.995 1.995 0 011 18.005V3.995zM3 6h14v12H3V6zm2-6h2v2H5V0zm8 0h2v2h-2V0zM5 9h2v2H5V9zm0 4h2v2H5v-2zm4-4h2v2H9V9zm0 4h2v2H9v-2zm4-4h2v2h-2V9zm0 4h2v2h-2v-2z"></path>
                     </svg>
                 </a>
-                <!--    
+                <!--
                 <a href="#" class="btn btn-outline-secondary px-2 mr-4" title="wallet">
                     <svg class="mt-n1" width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                         <path fill="currentColor" fill-rule="evenodd" d="M0 3.994C0 2.893.893 2 1.995 2h15.012c.548 0 .993.444.993 1v1H2v1h17.007c.548 0 .993.447.993.999v9.998A2.001 2.001 0 0118.01 18H1.99C.892 18 0 17.105 0 16.006V3.994zM16.5 13a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path>

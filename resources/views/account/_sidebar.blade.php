@@ -23,6 +23,12 @@
         </svg>
         <span class="ml-3 font-weight-normal">Boletos</span>
     </a>
+    <a href="/account/experience" class="nav-link nav-link-gray mb-3 {{ request()->is('account/experience*') ? 'active' : '' }}">
+        <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            <path fill="currentColor" fill-rule="evenodd" d="M20 12v5H0v-5a2 2 0 100-4V3h20v5a2 2 0 100 4zM3 5h14v10H3V5zm7 7.083l-2.924 2.035 1.031-3.41-2.839-2.152 3.562-.073L10 5.118l1.17 3.365 3.562.073-2.84 2.152 1.032 3.41L10 12.083z"></path>
+        </svg>
+        <span class="ml-3 font-weight-normal">Experiencias</span>
+    </a>
 </nav>
 
 <div class="d-block d-lg-none">

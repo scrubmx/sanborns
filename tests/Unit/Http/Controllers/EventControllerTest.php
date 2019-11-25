@@ -123,7 +123,7 @@ class EventControllerTest extends TestCase
             'id' => $ticket->id,
             'user_id' => $subscription->user_id,
             'event_id' => $event->id,
-            'redeemed_at' => Carbon::getTestNow()->format('Y-m-d H:i:s'),
+            'redeemed_at' => Carbon::getTestNow(),
             'deleted_at' => null,
         ]);
 

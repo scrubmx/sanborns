@@ -47,6 +47,8 @@ $router->delete('account/subscription', 'Account\SubscriptionController@cancel')
 $router->get('account/benefits', 'Account\BenefitController@index')->name('account.benefits.index');
 $router->delete('account/benefits/{benefit}', 'Account\BenefitController@destroy')->name('account.benefits.destroy');
 $router->get('account/tickets', 'Account\TicketController@index')->name('account.tickets.index');
+$router->get('account/experience', 'Account\ExperienceController@index')->name('account.experiences.index');
+$router->delete('account/experience/{experience}', 'Account\ExperienceController@destroy')->name('account.experiences.destroy');
 
 /*
 |--------------------------------------------------------------------------
