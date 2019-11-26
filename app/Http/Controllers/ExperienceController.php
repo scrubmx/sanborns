@@ -18,7 +18,7 @@ class ExperienceController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth')->only('redeem');
+        $this->middleware('auth')->only('redeem', 'download');
     }
 
     /**
@@ -71,20 +71,20 @@ class ExperienceController extends Controller
     }
 
     /**
-     * Display the pdf representation of the benefit.
+     * Display the pdf representation of the experience.
      *
      * @param  \App\Models\Experience  $experience
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function pdf(Request  $request, Experience $experience)
+    public function pdf(Request $request, Experience $experience)
     {
         $this->authorize('download', $experience);
 
         return PDF::loadView('experiences.pdf', [
             'user' => $request->user(),
             'experience' => $experience,
-        ])->stream('benefits.pdf');
+        ])->stream('experience.pdf');
     }
 }

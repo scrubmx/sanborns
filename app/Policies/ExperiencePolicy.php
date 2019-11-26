@@ -4,9 +4,13 @@ namespace App\Policies;
 
 use App\Models\Experience;
 use App\Models\User;
+use Illuminate\Auth\Access\HandlesAuthorization;
 
-class ExperiencePolicy extends Policy
+class ExperiencePolicy
 {
+
+    use HandlesAuthorization;
+
     /**
      * Determine whether the user can redeem the experience.
      *
@@ -16,7 +20,11 @@ class ExperiencePolicy extends Policy
      */
     public function redeem(User $user, Experience $experience)
     {
-        return $experience->isPublished() && optional($user->subscription)->isActive();
+        $canRedeem = $user->experiences()->wherePivot('redeemed_at', '>=', now()->startOfMonth())->doesntExist();
+
+        return $canRedeem &&
+               $experience->isPublished() &&
+               optional($user->subscription)->isActive();
     }
 
     /**
@@ -28,7 +36,8 @@ class ExperiencePolicy extends Policy
      */
     public function download(User $user, Experience $experience)
     {
-        return $user->owns($experience) && optional($user->subscription)->isActive();
+        return $user->experiences->contains($experience) &&
+               optional($user->subscription)->isActive();
     }
 
     /**

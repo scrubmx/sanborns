@@ -3,6 +3,8 @@
 namespace Tests\Unit\Http\Controllers;
 
 use App\Models\Experience;
+use App\Models\Subscription;
+use Barryvdh\DomPDF\Facade as PDF;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -62,5 +64,23 @@ class ExperienceControllerTest extends TestCase
         $this->get(route('experiences.show', $experience))
              ->assertNotFound()
              ->assertSessionHasNoErrors();
+    }
+
+    /** @test */
+    public function can_view_the_pdf_representation_of_the_experience()
+    {
+        PDF::shouldReceive('loadView->stream')->andReturn('THE PDF CONTENTS');
+
+        $experience = factory(Experience::class)->states('published', 'unexpired')->create();
+        $user = factory(Subscription::class)->state('active')->create()->user;
+
+        $user->experiences()->attach($experience);
+
+        $this->actingAs($user)
+             ->from(route('experiences.show', $experience))
+             ->get(route('experiences.pdf', $experience))
+             ->assertSuccessful()
+             ->assertSessionHasNoErrors()
+             ->assertSeeText('THE PDF CONTENTS');
     }
 }
