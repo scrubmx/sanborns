@@ -42,6 +42,7 @@ import { VueMaskDirective } from 'v-mask';
 
 new window.Vue({
     components: {
+        AddToCalendar: require('./components/AddToCalendar').default,
         BtnConfirm: require('./components/BtnConfirm').default,
     },
     directives: {
