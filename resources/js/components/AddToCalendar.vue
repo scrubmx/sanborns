@@ -10,11 +10,11 @@
                 </svg>
                 <span class="ml-2">Google</span>
             </a>
-            <a class="dropdown-item" :href="iCalUrl" target="_blank" rel="noopener noreferrer nofollow">
+            <a class="dropdown-item" :href="iCalUrl" download="event.ics" target="_self" rel="noopener noreferrer nofollow">
                 <svg class="text-black-50 mt-n1"  width="15" height="15" viewBox="0 0 13 13" xmlns="http://www.w3.org/2000/svg">
                     <path fill="currentColor" d="M10.0283 6.79057C10.0225 5.73771 10.4988 4.94303 11.4627 4.35779C10.9234 3.58607 10.1086 3.16148 9.03279 3.07828C8.01434 2.99795 6.90123 3.67213 6.49385 3.67213C6.06352 3.67213 5.07664 3.10697 4.30205 3.10697C2.70123 3.13279 1 4.38361 1 6.92828C1 7.67992 1.1377 8.45642 1.41311 9.25779C1.78033 10.3107 3.10574 12.8926 4.48852 12.8496C5.21148 12.8324 5.72213 12.3361 6.66311 12.3361C7.57541 12.3361 8.04877 12.8496 8.85492 12.8496C10.2492 12.8295 11.4484 10.4828 11.7984 9.42705C9.92787 8.54631 10.0283 6.84508 10.0283 6.79057V6.79057ZM8.40451 2.07992C9.1877 1.15041 9.11598 0.304098 9.09303 0C8.40164 0.0401639 7.60123 0.470492 7.14508 1.00123C6.64303 1.56926 6.34754 2.27213 6.41066 3.06393C7.15943 3.12131 7.84221 2.73689 8.40451 2.07992V2.07992Z"></path>
                 </svg>
-                <span class="ml-2">iCal</span>
+                <span class="ml-2"> iCal</span>
             </a>
             <a class="dropdown-item" :href="outlookUrl" target="_blank" rel="noopener noreferrer nofollow">
                 <svg class="text-black-50 mt-n1" height="15" width="15"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -45,18 +45,21 @@ export default {
         googleUrl() {
             return 'https://www.google.com/calendar/render?action=TEMPLATE&'+this.googleQueryString();
         },
-        iCalUrl() {
-            return 'http://example.com&'+this.iCalQueryString();
-        },
         outlookUrl() {
-            return 'http://example.com&'+this.outlookQueryString();
+            return 'http://calendar.live.com/calendar/calendar.aspx?rru=addevent&'+this.outlookQueryString();
         },
         yahooUrl() {
-            return 'http://example.com&'+this.yahooQueryString();
+            return 'https://calendar.yahoo.com/?v=60&'+this.yahooQueryString();
+        },
+        iCalUrl() {
+            return encodeURI('data:text/calendar;charset=utf8,'+this.iCalDocument());
         },
     },
 
     methods: {
+        toDateTime(date) {
+            return moment(date, 'YYYY-MM-DD HH:mm:ss').format('YMMDD\THHmmss');
+        },
         queryString(object) {
             return Object.keys(object)
                 .map((key) => key + '=' + encodeURIComponent(object[key]))
@@ -65,28 +68,47 @@ export default {
         googleQueryString() {
             return this.queryString({
                 text: this.event.title,
-                // dates: this.toGoogleDate(this.start)+'/'+this.toGoogleDate(this.end),
-                dates: moment('2018-11-28').format('YYYYMMDD') + '/' + moment('2018-11-28').format('YYYYMMDD'),
-                location: 'Ciudad de México',
-                details: 'Test Details',
+                dates: this.toDateTime(this.event.expires_at) + '/' + this.toDateTime(this.event.expires_at),
+                location: this.event.location,
+                details: this.event.excerpt,
                 sprop: ''
-            });
-        },
-        iCalQueryString() {
-            return this.queryString({
-                //
             });
         },
         outlookQueryString() {
             return this.queryString({
-                //
+                summary : this.event.title,
+                dtstart : this.toDateTime(this.event.expires_at),
+                dtend : this.toDateTime(this.event.expires_at),
+                location : this.event.location,
+                description : this.event.excerpt
             });
         },
         yahooQueryString() {
             return this.queryString({
-                //
+                title : this.event.title,
+                st : this.toDateTime(this.event.expires_at),
+                et : this.toDateTime(this.event.expires_at),
+                in_loc : this.event.location,
+                desc : this.event.exc
             });
         },
+        iCalDocument() {
+            return [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'BEGIN:VEVENT',
+                'URL:' + document.URL,
+                'LOCATION;LANGUAGE=es-MX',
+                'ORGANIZER;CN=CirculoPlusSanborns:MAILTO:contacto@circuloplussanborns.com',
+                'DTSTART:' + this.toDateTime(this.event.expires_at),
+                'DTEND:' + this.toDateTime(this.event.expires_at),
+                'SUMMARY:' + this.event.title,
+                'DESCRIPTION:' + this.event.excerpt,
+                'LOCATION:' + this.event.location,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\n');
+        }
     },
 };
 </script>

@@ -18,7 +18,7 @@ class ExperienceControllerTest extends TestCase
     {
         $middleware = (new ExperienceController)->getMiddleware();
 
-        $this->assertContains('auth', $middleware[0]['middleware'] ?? []);
+        $this->assertEquals(['middleware' => 'auth', 'options' => []], $middleware[0] ?? []);
     }
 
     /** @test */
