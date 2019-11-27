@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Billing;
+namespace App\Billing;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;

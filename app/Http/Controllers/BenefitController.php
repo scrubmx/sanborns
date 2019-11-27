@@ -69,7 +69,7 @@ class BenefitController extends Controller
      * @return \Illuminate\Http\Response
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function pdf(Request  $request, Benefit $benefit)
+    public function pdf(Request $request, Benefit $benefit)
     {
         $this->authorize('download', $benefit);
 

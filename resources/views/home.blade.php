@@ -39,7 +39,7 @@
         </div><!-- .card -->
 
         <div class="card shadow bg-dark text-white">
-            <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/11/2711/Home-Círculo-Plus_0003_Cine-2.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
+            <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/11/2512/india.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
             <div class="card-img-overlay d-flex flex-column justify-content-end">
                 <h4 class="card-title font-weight-bold">FIL GDL 2019</h4>
                 <p class="card-text">El evento anual más importante de su tipo en el mundo de habla hispana</p>
@@ -76,7 +76,7 @@
             <img class="card-img" src="/images/home/bg-info.png" alt="Sanborns Info">
             <div class="card-img-overlay d-flex flex-column align-items-center justify-content-center">
                 <h5 class="card-title">¿Quieres ser parte de Círculo Plus Sanborns?</h5>
-                <p class="card-text">Escríbenos estos datos y nosotros te contactaremos para informarte los pasos a seguir.</p>
+                <p class="card-text">Escríbenos estos datos y nosotros te contactaremos para informarte los pasos a seguir</p>
                 <form action="" method="POST" class="d-flex" role="form">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <div class="mr-3">

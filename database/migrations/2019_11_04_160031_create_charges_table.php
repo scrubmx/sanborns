@@ -18,13 +18,14 @@ class CreateChargesTable extends Migration
             $table->integer('sanborns_id')->unsigned();
             $table->mediumInteger('amount')->unsigned();
             $table->char('transaction_code', 3);
-            $table->char('response_code', 2);
+            $table->char('response_code', 2)->nullable();
+            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
             $table->char('store', 3);
             $table->char('sku', 3);
             $table->tinyInteger('defer_days')->default(0);
             $table->string('payment_plan');
             $table->string('sequence');
-            $table->string('reference');
+            $table->char('reference', 6);
             $table->date('sale_date')->nullable();
             $table->timestamps();
         });

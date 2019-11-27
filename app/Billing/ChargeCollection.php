@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support\Billing;
+namespace App\Billing;
 
 use App\Models\Charge;
 use Illuminate\Database\Eloquent\Collection;
