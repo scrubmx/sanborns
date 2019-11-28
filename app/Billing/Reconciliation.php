@@ -28,6 +28,8 @@ class Reconciliation
     }
 
     /**
+     * Import and decode the provided file or uploaded file instance.
+     *
      * @param  \Illuminate\Http\UploadedFile|string  $file
      * @param  string|null  $disk
      * @return \Illuminate\Support\Collection
@@ -41,6 +43,8 @@ class Reconciliation
     }
 
     /**
+     * Decode a the entire reconciliation file.
+     *
      * @param  string  $encoded
      * @return \Illuminate\Support\Collection[\App\Models\Charge]
      */
@@ -58,6 +62,8 @@ class Reconciliation
     }
 
     /**
+     * Decode a single charge row.
+     *
      * @param  string  $line
      * @return \App\Models\Charge
      */
@@ -79,6 +85,8 @@ class Reconciliation
     }
 
     /**
+     * Encode a collection of charges.
+     *
      * @param  \Illuminate\Support\Collection  $charges
      * @return string
      */
@@ -93,6 +101,8 @@ class Reconciliation
     }
 
     /**
+     * Encode a single charge instance.
+     *
      * @param  \App\Models\Charge  $charge
      * @return string
      */
@@ -124,6 +134,8 @@ class Reconciliation
     }
 
     /**
+     * Return an encoded string representation of the header.
+     *
      * @return string
      */
     protected function encodeHeader() : string
@@ -132,6 +144,8 @@ class Reconciliation
     }
 
     /**
+     * Return an encoded string representation of the trailer.
+     *
      * @param  \Illuminate\Support\Collection  $charges
      * @return string
      */

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Nova\Dashboards\Analytics;
+use App\Nova\Dashboards\Billing;
 use App\Nova\Dashboards\Reports;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Nova\Nova;
@@ -54,6 +55,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     {
         return [
             new Analytics,
+            new Billing,
             new Reports,
         ];
     }
