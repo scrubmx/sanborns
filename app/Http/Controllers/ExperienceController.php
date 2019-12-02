@@ -18,7 +18,7 @@ class ExperienceController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth')->only('redeem', 'download');
+        $this->middleware('auth')->except('index', 'show');
     }
 
     /**

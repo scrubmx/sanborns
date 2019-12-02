@@ -10,11 +10,11 @@
                 </svg>
                 <span class="ml-2">Google</span>
             </a>
-            <a class="dropdown-item" :href="iCalUrl" download="event.ics" target="_self" rel="noopener noreferrer nofollow">
+            <a class="dropdown-item" :href="iCalUrl" download="experience.ics" target="_self" rel="noopener noreferrer nofollow">
                 <svg class="text-black-50 mt-n1"  width="15" height="15" viewBox="0 0 13 13" xmlns="http://www.w3.org/2000/svg">
                     <path fill="currentColor" d="M10.0283 6.79057C10.0225 5.73771 10.4988 4.94303 11.4627 4.35779C10.9234 3.58607 10.1086 3.16148 9.03279 3.07828C8.01434 2.99795 6.90123 3.67213 6.49385 3.67213C6.06352 3.67213 5.07664 3.10697 4.30205 3.10697C2.70123 3.13279 1 4.38361 1 6.92828C1 7.67992 1.1377 8.45642 1.41311 9.25779C1.78033 10.3107 3.10574 12.8926 4.48852 12.8496C5.21148 12.8324 5.72213 12.3361 6.66311 12.3361C7.57541 12.3361 8.04877 12.8496 8.85492 12.8496C10.2492 12.8295 11.4484 10.4828 11.7984 9.42705C9.92787 8.54631 10.0283 6.84508 10.0283 6.79057V6.79057ZM8.40451 2.07992C9.1877 1.15041 9.11598 0.304098 9.09303 0C8.40164 0.0401639 7.60123 0.470492 7.14508 1.00123C6.64303 1.56926 6.34754 2.27213 6.41066 3.06393C7.15943 3.12131 7.84221 2.73689 8.40451 2.07992V2.07992Z"></path>
                 </svg>
-                <span class="ml-2"> iCal</span>
+                <span class="ml-2">iCal</span>
             </a>
             <a class="dropdown-item" :href="outlookUrl" target="_blank" rel="noopener noreferrer nofollow">
                 <svg class="text-black-50 mt-n1" height="15" width="15"  viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -39,6 +39,10 @@ export default {
             type: Object,
             required: true,
         },
+        organizer: {
+            type: Object,
+            required: true,
+        }
     },
 
     computed: {
@@ -99,7 +103,7 @@ export default {
                 'BEGIN:VEVENT',
                 'URL:' + document.URL,
                 'LOCATION;LANGUAGE=es-MX',
-                'ORGANIZER;CN=CirculoPlusSanborns:MAILTO:contacto@circuloplussanborns.com',
+                'ORGANIZER;CN='+ this.organizer.name +':MAILTO:' + this.organizer.mail,
                 'DTSTART:' + this.toDateTime(this.event.expires_at),
                 'DTEND:' + this.toDateTime(this.event.expires_at),
                 'SUMMARY:' + this.event.title,
