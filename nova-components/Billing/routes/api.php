@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::get('/endpoint', function (Request $request) {
-//     //
-// });
+Route::get('/charges/files', 'NovaComponents\Billing\BillingController@files');
+Route::post('/charges/encode', 'NovaComponents\Billing\BillingController@encode');
+Route::post('/charges/decode', 'NovaComponents\Billing\BillingController@decode');
+Route::post('/responses/decode', 'NovaComponents\Billing\ResponseController@decode');

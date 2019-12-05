@@ -3,16 +3,18 @@
 namespace App\Nova;
 
 use Illuminate\Http\Request;
-use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\Boolean;
+use Laravel\Nova\Fields\Date;
+use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
-class Ticket extends Resource
+class MovieTicket extends Resource
 {
     /**
      * The underlying model resource instance.
      *
-     * @var \App\Models\Ticket
+     * @var \App\Models\MovieTicket
      */
     public $resource;
 
@@ -21,7 +23,7 @@ class Ticket extends Resource
      *
      * @var string
      */
-    public static $model = \App\Models\Ticket::class;
+    public static $model = \App\Models\MovieTicket::class;
 
     /**
      * The logical group associated with the resource.
@@ -29,13 +31,6 @@ class Ticket extends Resource
      * @var string
      */
     public static $group = self::GROUP_REWARDS;
-
-    /**
-     * Indicates if the resource should be displayed in the sidebar.
-     *
-     * @var bool
-     */
-    public static $displayInNavigation = false;
 
     /**
      * The single value that should be used to represent the resource when being displayed.
@@ -62,32 +57,23 @@ class Ticket extends Resource
     public function fields(Request $request)
     {
         return [
-            Text::make('Folio')
+            Text::make('Folio', 'folio')
                 ->sortable()
                 ->rules('required', 'max:15'),
 
-            Text::make('Precio', 'price')
-                ->sortable()
-                ->hideFromIndex(),
-
-            Text::make('Acceso', 'access')
-                ->sortable()
-                ->hideFromIndex(),
-
-            Text::make('Zona', 'zone')
-                ->sortable()
-                ->hideFromIndex(),
-
-            Text::make('Fila', 'row')
-                ->sortable()
-                ->hideFromIndex(),
-
-            Text::make('Asiento', 'seat')
-                ->sortable()
-                ->hideFromIndex(),
-
-            DateTime::make('Expires At')
+            Date::make('Expires At', 'expires_at')
                 ->rules('required'),
+
+            Select::make('Type', 'type')->options([
+                'cinepolis' => 'Cinepolis',
+                'cinemex' => 'Cinemex',
+            ])
+            ->rules('required')
+            ->hideFromIndex(),
+
+            Boolean::make('Available', function () {
+                return $this->user_id ? false : true;
+            }),
         ];
     }
 }

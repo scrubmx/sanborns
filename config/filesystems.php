@@ -68,9 +68,10 @@ return [
             'driver' => 'sftp',
             'host' => env('SFTP_HOST'),
             'username' => env('SFTP_USERNAME'),
+            'privateKey' => env('SFTP_PRIVATE_KEY'),
             'password' => env('SFTP_PASSWORD'),
             'port' => 22,
-            'root' => '',
+            'root' => '/public',
             'timeout' => 30,
         ],
 

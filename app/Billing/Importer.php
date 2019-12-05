@@ -11,7 +11,7 @@ class Importer
     /**
      * @param  \Illuminate\Http\UploadedFile|string  $file
      * @param  string|null  $disk
-     * @return \Illuminate\Support\Collection
+     * @return string
      * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     public function import($file, ?string $disk = null) : string

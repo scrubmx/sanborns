@@ -27,6 +27,7 @@
                                 <button type="submit" class="btn btn-block btn-primary">Restablecer</button>
                             </form>
                             <div class="text-center my-4">
+                                <a href="{{ route('login') }}">Iniciar sesión con otra cuenta</a>
                                 <p class="small text-muted">
                                     Si tienes problemas para acceder con tu cuenta ponerte en contacto con nosotros.
                                     <a href="mailto:contacto@circuloplussanborns.com" tabindex="-1">contacto@circuloplussanborns.com</a>

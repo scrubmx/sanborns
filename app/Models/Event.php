@@ -78,7 +78,7 @@ class Event extends Model
      */
     public function tickets() : HasMany
     {
-        return $this->hasMany(Ticket::class, 'event_id');
+        return $this->hasMany(EventTicket::class, 'event_id');
     }
 
     /**

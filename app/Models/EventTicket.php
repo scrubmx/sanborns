@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property \App\Models\Event $event
  * @property \App\Models\User $user
  */
-class Ticket extends Model
+class EventTicket extends Model
 {
     use Traits\Immutables,
         Traits\Presentable,
@@ -68,7 +68,7 @@ class Ticket extends Model
      *
      * @var string
      */
-    protected $presenter = Presenters\TicketPresenter::class;
+    protected $presenter = Presenters\EventTicketPresenter::class;
 
     /**
      * Mark the ticket as redeemed.

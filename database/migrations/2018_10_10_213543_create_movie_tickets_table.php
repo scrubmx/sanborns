@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateCinemaTable extends Migration
+class CreateMovieTicketsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateCinemaTable extends Migration
      */
     public function up()
     {
-        Schema::create('cinema', function (Blueprint $table) {
+        Schema::create('movie_tickets', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('user_id')->unsigned()->nullable();
             $table->string('folio');
@@ -31,6 +31,6 @@ class CreateCinemaTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('cinema');
+        Schema::dropIfExists('movie_tickets');
     }
 }

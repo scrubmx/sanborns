@@ -160,11 +160,7 @@ class Subscription extends Model
      */
     public function start(array $options = []) : bool
     {
-        if ($this->isStarted()) {
-            return false;
-        }
-
-        if ($this->fireModelEvent('starting') === false) {
+        if ($this->isStarted() || $this->fireModelEvent('starting') === false) {
             return false;
         }
 
@@ -172,7 +168,7 @@ class Subscription extends Model
 
         $this->forceFill([
             'started_at' => now(),
-            'trial_end' => $trialDays ? now()->addDays($trialDays) : null   ,
+            'trial_end' => $trialDays ? now()->addDays($trialDays) : null,
             'paid_at' => $trialDays ? null : now(),
             'paid_until' => $trialDays ? null : now()->addMonthsWithOverflow($this->plan->frequency),
         ]);
@@ -269,7 +265,7 @@ class Subscription extends Model
      */
     public function isOnGracePeriod() : bool
     {
-        return $this->isCanceled() && $this->isPaid();
+        return $this->isCanceled() && $this->isActive();
     }
 
     /**

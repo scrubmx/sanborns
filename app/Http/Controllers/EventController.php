@@ -52,7 +52,7 @@ class EventController extends Controller
      */
     public function redeem(Request $request, Event $event)
     {
-        /** @var \App\Models\Ticket $ticket */;
+        /** @var \App\Models\EventTicket $ticket */;
         if (! $ticket = $event->tickets()->whereNull('redeemed_at')->first()) {
             return redirect()->back()->with('status', 'Los boletos para este evento se encuentran agotados.');
         }

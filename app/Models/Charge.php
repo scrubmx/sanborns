@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 
 /**
@@ -18,10 +19,15 @@ use Illuminate\Support\Carbon;
  * @property int $amount
  * @property int $defer_days
  * @property string $reference
+ * @property string $filename_uploaded
+ * @property string $filename_response
  * @property \Illuminate\Support\Carbon $sale_date
  */
 class Charge extends Model
 {
+    use Traits\Immutables,
+        Traits\Presentable;
+
     const SKU = 860;
     const STORE = 860;
 
@@ -45,6 +51,20 @@ class Charge extends Model
     ];
 
     /**
+     * The attributes that should not be mutated once they are set.
+     *
+     * @var array
+     */
+    protected $immutables = [
+        'sanborns_id',
+        'transaction_code',
+        'response_code',
+        'amount',
+        'filename_uploaded',
+        'filename_response',
+    ];
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array
@@ -62,6 +82,8 @@ class Charge extends Model
         'amount',
         'defer_days',
         'reference',
+        'filename_uploaded',
+        'filename_response',
     ];
 
     /**
@@ -70,6 +92,7 @@ class Charge extends Model
      * @var array
      */
     protected $casts = [
+        'id' => 'int',
         'sanborns_id' => 'int',
         'store' => 'int',
         'transaction_code' => 'int',
@@ -78,6 +101,40 @@ class Charge extends Model
         'defer_days' => 'int',
         'sale_date' => 'date',
     ];
+
+    /**
+     * Response code dictionary.
+     *
+     * @var array
+     */
+    public $response_codes = [
+        '00' => self::STATUS_APPROVED,
+        '01' => self::STATUS_REJECTED,
+        '02' => self::STATUS_REJECTED,
+        '03' => self::STATUS_REJECTED,
+        '04' => self::STATUS_REJECTED,
+        '05' => self::STATUS_REJECTED,
+        '06' => self::STATUS_REJECTED,
+        '07' => self::STATUS_REJECTED,
+        '08' => self::STATUS_REJECTED,
+        '09' => self::STATUS_REJECTED,
+        '10' => self::STATUS_REJECTED,
+        '11' => self::STATUS_REJECTED,
+        '12' => self::STATUS_REJECTED,
+        '13' => self::STATUS_REJECTED,
+        '14' => self::STATUS_REJECTED,
+        '15' => self::STATUS_REJECTED,
+        '16' => self::STATUS_REJECTED,
+        '17' => self::STATUS_REJECTED,
+        '18' => self::STATUS_REJECTED,
+    ];
+
+    /**
+     * The model presenter full class path.
+     *
+     * @var string
+     */
+    protected $presenter = Presenters\ChargePresenter::class;
 
     /**
      * Set a given attribute on the model.
@@ -130,6 +187,19 @@ class Charge extends Model
         }
 
         $this->attributes['sale_date'] = $value;
+
+        return $this;
+    }
+
+    /**
+     * @param  string|null  $value
+     * @return \App\Models\Charge
+     */
+    public function setResponseCodeAttribute($value) : self
+    {
+        $this->attributes['status'] = Arr::get($this->response_codes, $value, self::STATUS_PENDING);
+
+        $this->attributes['response_code'] = $value;
 
         return $this;
     }

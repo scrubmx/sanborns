@@ -23,7 +23,7 @@
         </div><!-- .card -->
 
         <div class="card shadow bg-dark text-white">
-            <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/08/893/cinepolis.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
+            <img class="card-img" src="https://circuloplussanborns.imgix.net/small_image/2019/11/2711/Home-Círculo-Plus_0003_Cine-2.jpg?w=255&h=210&fit=crop&crop=faces" alt="Card image">
             <div class="card-img-overlay d-flex flex-column justify-content-end">
                 <h4 class="card-title font-weight-bold">Cine gratis</h4>
                 <p class="card-text">Un boleto completamente gratis en Cinépolis sala tradicional</p>
@@ -57,7 +57,7 @@
                     <div class="col-8 ">
                         <div class="card-body text-white d-flex flex-column align-items-start justify-content-center ml-3">
                             <h5 class="card-title">¿Quieres saber más del crédito Sanborns?</h5>
-                            <dl>
+                            <dl class="card-text">
                                 <dt>Sin cargos</dt>
                                 <dd>Sin cargos por apertura, anualidad y tarjetas adicionales</dd>
                                 <dt class="font-weight-bold mb-1">20% de descuento <sup>*</sup></dt>

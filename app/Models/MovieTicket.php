@@ -14,19 +14,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \Illuminate\Support\Carbon $redeemed_at
  * @property \App\Models\User $user
  */
-class Cinema extends Model
+class MovieTicket extends Model
 {
     use Traits\Presentable;
 
     public const BRAND_CINEMEX = 'cinemex';
     public const BRAND_CINEPOLIS = 'cinepolis';
-
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'cinema';
 
     /**
      * The attributes that are mass assignable.
@@ -72,7 +65,7 @@ class Cinema extends Model
      *
      * @var string
      */
-    protected $presenter = Presenters\CinemaPresenter::class;
+    protected $presenter = Presenters\MovieTicketPresenter::class;
 
     /*
     |--------------------------------------------------------------------------

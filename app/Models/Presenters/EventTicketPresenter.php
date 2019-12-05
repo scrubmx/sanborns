@@ -2,10 +2,10 @@
 
 namespace App\Models\Presenters;
 
-class TicketPresenter extends Presenter
+class EventTicketPresenter extends Presenter
 {
     /**
-     * @var \App\Models\Ticket
+     * @var \App\Models\EventTicket
      */
     protected $model;
 }

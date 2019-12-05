@@ -20,7 +20,7 @@ use Laravel\Scout\Searchable;
  * @property string $name
  * @property string $email
  * @property string $phone
- * @property string $location
+ * @property string $state
  * @property string $password
  * @property string $provisional_password
  * @property string $remember_token
@@ -56,6 +56,7 @@ class User extends Authenticatable implements HasLocalePreference
         'name',
         'email',
         'phone',
+        'state',
         'birthday',
         'password',
         'provisional_password',
@@ -173,8 +174,8 @@ class User extends Authenticatable implements HasLocalePreference
      */
     public function tickets() : HasMany
     {
-        return $this->hasMany(Ticket::class)
-                    ->latest('tickets.redeemed_at');
+        return $this->hasMany(EventTicket::class)
+                    ->latest('event_tickets.redeemed_at');
     }
 
     /**

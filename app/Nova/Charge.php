@@ -5,6 +5,7 @@ namespace App\Nova;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\Status;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -56,19 +57,39 @@ class Charge extends Resource
     public function fields(Request $request)
     {
         return [
-            ID::make()->sortable(),
+            ID::make()->hideFromIndex(),
 
             Text::make('Sanborns ID')->sortable(),
 
-            Text::make('Amount'),
+            Text::make('Amount')->displayUsing(function () {
+                return $this->resource->present()->amount;
+            }),
 
-            Date::make('Sale Date'),
+            Text::make('Response Code')
+                ->hideFromIndex(),
 
-            Text::make('Transaction Code'),
+            Status::make('Status')
+                ->loadingWhen(['pending'])
+                ->failedWhen(['rejected'])
+                ->sortable(),
 
-            Text::make('Response Code'),
+            Date::make('Sale Date')
+                ->sortable(),
 
-            Text::make('Reference'),
+            Text::make('Reference')
+                ->hideFromIndex(),
+
+            Text::make('Filename Uploaded')
+                ->onlyOnDetail(),
+
+            Text::make('Filename Response')
+                ->onlyOnDetail(),
+
+            Date::make('Created At')
+                ->onlyOnDetail(),
+
+            Date::make('Updated At')
+                ->onlyOnDetail(),
         ];
     }
 

@@ -6,40 +6,17 @@ use App\Models\Charge;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
-class Reconciliation
+class Billing extends Sanborns
 {
-    const CHAR_BLANK = '';
-    const CHAR_SPACE = ' ';
-    const CHAR_EOL = PHP_EOL;
-
     /**
-     * @var \App\Billing\Importer
-     */
-    private $importer;
-
-    /**
-     * Reconciliation constructor.
+     * Get the billing filename for the provided date.
      *
-     * @param \App\Billing\Importer $importer
+     * @param  \Illuminate\Support\Carbon|string|null
+     * @return string
      */
-    public function __construct(Importer $importer)
+    public function filename($date) : string
     {
-        $this->importer = $importer;
-    }
-
-    /**
-     * Import and decode the provided file or uploaded file instance.
-     *
-     * @param  \Illuminate\Http\UploadedFile|string  $file
-     * @param  string|null  $disk
-     * @return \Illuminate\Support\Collection
-     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
-     */
-    public function import($file, ?string $disk = null) : Collection
-    {
-        $fileContents = $this->importer->import($file, $disk);
-
-        return $this->decode($fileContents);
+        return sprintf("CGOWS_%d.txt", Date::encode($date));
     }
 
     /**
@@ -50,6 +27,8 @@ class Reconciliation
      */
     public function decode(string $encoded) : Collection
     {
+        $encoded = preg_replace('/\\r/', '', $encoded);
+
         $lines = explode(self::CHAR_EOL, $encoded);
 
         return collect($lines)
@@ -79,7 +58,7 @@ class Reconciliation
             (?P<sku>\d{8})
             (?P<amount>\d{10})
             (?P<defer_days>\d{3})
-            (?P<reference>\d{13})$/Sx', $line, $matches, PREG_UNMATCHED_AS_NULL);
+            (?P<reference>\d{13})/Sx', $line, $matches, PREG_UNMATCHED_AS_NULL);
 
         return new Charge($matches);
     }
@@ -87,15 +66,16 @@ class Reconciliation
     /**
      * Encode a collection of charges.
      *
-     * @param  \Illuminate\Support\Collection  $charges
+     * @param  \Illuminate\Support\Collection|string|null  $charges
+     * @param  \DateTime|string|null  $date
      * @return string
      */
-    public function encode(Collection $charges) : string
+    public function encode(Collection $charges, $date = null) : string
     {
         return $charges->filter()
             ->transform([$this, 'encodeCharge'])
-            ->prepend($this->encodeHeader())
-            ->push($this->encodeTrailer($charges))
+            ->prepend($this->encodeHeader($date))
+            ->push($this->encodeTrailer($charges, $date))
             ->push(self::CHAR_BLANK)
             ->join(self::CHAR_EOL);
     }
@@ -136,27 +116,31 @@ class Reconciliation
     /**
      * Return an encoded string representation of the header.
      *
+     * @param  \DateTime|string|null  $date
      * @return string
      */
-    protected function encodeHeader() : string
+    protected function encodeHeader($date = null) : string
     {
-        return sprintf('HEADER'.date('Ymd').'%+ 55s', self::CHAR_SPACE);
+        return sprintf("HEADER%d%+ 55s", Date::encode($date), self::CHAR_SPACE);
     }
 
     /**
      * Return an encoded string representation of the trailer.
      *
      * @param  \Illuminate\Support\Collection  $charges
+     * @param  \DateTime|string|null  $date
      * @return string
      */
-    protected function encodeTrailer(Collection $charges) : string
+    protected function encodeTrailer(Collection $charges, $date = null) : string
     {
         return vsprintf(
-            'TRAILER'.date('Ymd').
+            'TRAILER'.
+            '%+08u'  . // date (length: 8)
             '%+06u'  . // records (length: 6)
             '%+010u' . // amount (length: 10)
             '%+ 38s'   // filler (length: 38)
         , [
+            Date::encode($date),
             $charges->count(),
             $charges->sum('amount'),
             self::CHAR_SPACE,

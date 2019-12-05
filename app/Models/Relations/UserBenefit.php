@@ -4,7 +4,6 @@ namespace App\Models\Relations;
 
 use App\Models\Traits\Immutables;
 use Illuminate\Database\Eloquent\Relations\Pivot;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property int $user_id
@@ -14,8 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class UserBenefit extends Pivot
 {
-    use Immutables,
-        SoftDeletes;
+    use Immutables;
 
     /**
      * The table associated with the model.
@@ -39,7 +37,7 @@ class UserBenefit extends Pivot
      *
      * @var array
      */
-    protected $dates = ['redeemed_at'];
+    protected $dates = ['redeemed_at', 'deleted_at'];
 
     /**
      * The attributes that should not be mutated once they are set.

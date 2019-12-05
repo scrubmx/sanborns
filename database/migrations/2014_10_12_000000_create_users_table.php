@@ -20,6 +20,7 @@ class CreateUsersTable extends Migration
             $table->string('email')->unique();
             $table->char('phone', 10)->nullable();
             $table->enum('gender', ['male', 'female'])->nullable()->default(null);
+            $table->char('state', 2)->nullable();
             $table->date('birthday')->nullable();
             $table->string('password', 60)->nullable();
             $table->char('provisional_password', 8)->nullable();
@@ -28,6 +29,12 @@ class CreateUsersTable extends Migration
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('state')
+                  ->references('id')
+                  ->on('states')
+                  ->onUpdate('cascade')
+                  ->onDelete('set null');
         });
     }
 

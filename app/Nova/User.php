@@ -76,6 +76,7 @@ class User extends Resource
     {
         return [
             Text::make('Sanborns ID')
+                ->help('Sanborns internet number')
                 ->sortable(),
 
             Text::make('Name')
@@ -86,12 +87,24 @@ class User extends Resource
                 ->sortable()
                 ->rules('required', 'email', 'max:191'),
 
-            Text::make('Phone')
-                ->sortable()
+
+            Text::make('Gender')
                 ->onlyOnDetail(),
+
+            Text::make('Phone')
+                ->onlyOnDetail(),
+
+            Text::make('State')
+                ->onlyOnDetail(),
+
+            Date::make('Birthday')
+                ->exceptOnForms(),
 
             Date::make('Created At')
                 ->exceptOnForms(),
+
+            Date::make('Updated At')
+                ->onlyOnDetail(),
 
             new Panel('Subscription', $this->subscriptionFields()),
 

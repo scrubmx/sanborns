@@ -72,7 +72,7 @@ class EventTest extends TestCase
         $relation = (new Event)->tickets();
 
         $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
-        $this->assertInstanceOf(\App\Models\Ticket::class, $relation->getRelated());
+        $this->assertInstanceOf(\App\Models\EventTicket::class, $relation->getRelated());
         $this->assertEquals('event_id', $relation->getForeignKeyName());
     }
 

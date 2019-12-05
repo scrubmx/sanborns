@@ -14,9 +14,8 @@
 }
 
 .card-img-overlay {
-  text-shadow: 1px 1px 2px $gray-700;
-
-  .btn {
-    text-shadow: none;
+  .card-title,
+  .card-text {
+    text-shadow: 1px 1px 2px $gray-700;
   }
 }

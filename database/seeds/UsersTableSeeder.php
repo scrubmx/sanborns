@@ -30,7 +30,12 @@ class UsersTableSeeder extends Seeder
         $roles = Role::whereIn('slug', [Role::ADMIN, Role::DEVELOPER])->get();
 
         foreach ($this->users as $data) {
-            User::firstOrCreate($data, ['password' => Hash::make('password')])->roles()->sync($roles);
+            User::firstOrCreate($data, [
+                'state' => 'DF',
+                'gender' => 'male',
+                'provisional_password' => 'password',
+                'password' => Hash::make('password'),
+            ])->roles()->sync($roles);
         }
     }
 }

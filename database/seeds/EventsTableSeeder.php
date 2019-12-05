@@ -2,7 +2,7 @@
 
 use App\Models\Event;
 use App\Models\EventCategory;
-use App\Models\Ticket;
+use App\Models\EventTicket;
 use Illuminate\Database\Seeder;
 
 class EventsTableSeeder extends Seeder
@@ -30,7 +30,7 @@ class EventsTableSeeder extends Seeder
                 ->states('published', 'unexpired')
                 ->create(['category_id' => $category->id])
                 ->each(function (Event $event) {
-                    factory(Ticket::class)->times(4)->create(['event_id' => $event->id]);
+                    factory(EventTicket::class)->times(4)->create(['event_id' => $event->id]);
                 });
         }
     }

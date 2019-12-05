@@ -2,7 +2,7 @@
 
 use App\Models\Event;
 use App\Models\EventCategory;
-use App\Models\Ticket;
+use App\Models\EventTicket;
 use Faker\Generator as Faker;
 
 /* @var $factory \Illuminate\Database\Eloquent\Factory */
@@ -40,7 +40,7 @@ $factory->state(Event::class, 'unexpired', function (Faker $faker) {
     return ['expires_at' => $faker->dateTimeBetween('+1 day', '+1 month')];
 });
 
-$factory->define(Ticket::class, function (Faker $faker) {
+$factory->define(EventTicket::class, function (Faker $faker) {
     return [
         'event_id' => factory(Event::class),
         'folio' => $faker->unique()->randomNumber($nbDigits = 8),

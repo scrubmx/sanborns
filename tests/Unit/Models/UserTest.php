@@ -69,6 +69,7 @@ class UserTest extends TestCase
             'name',
             'email',
             'phone',
+            'state',
             'birthday',
             'password',
             'provisional_password',
@@ -146,7 +147,7 @@ class UserTest extends TestCase
         $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\HasMany::class, $relation);
         $this->assertSame('user_id', $relation->getForeignKeyName());
         $this->assertSame('id', $relation->getLocalKeyName());
-        $this->assertEquals(new \App\Models\Ticket, $relation->getRelated());
+        $this->assertEquals(new \App\Models\EventTicket, $relation->getRelated());
     }
 
     /** @test */
@@ -160,6 +161,4 @@ class UserTest extends TestCase
         $this->assertSame('user_benefit.benefit_id', $relation->getQualifiedRelatedPivotKeyName());
         $this->assertSame('benefits', $relation->getRelationName());
     }
-
-
 }

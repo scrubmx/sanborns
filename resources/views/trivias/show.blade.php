@@ -31,7 +31,7 @@
             <div class="col-md-5">
                 <div class="card bg-white shadow-sm p-4">
                     <h5 class="card-header">Términos y condiciones</h5>
-                    <div class="card-text">
+                    <div class="card-text my-3">
                       {!! $trivia->present()->legal !!}
                     </div>
                 </div>

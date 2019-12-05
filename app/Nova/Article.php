@@ -5,7 +5,7 @@ namespace App\Nova;
 use App\Nova\Fields\Imgix;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
-use Laravel\Nova\Fields\DateTime;
+use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Textarea;
 use Laravel\Nova\Fields\Trix;
@@ -67,9 +67,8 @@ class Article extends Resource
                 ->sortable()
                 ->hideFromIndex(),
 
-            DateTime::make('Published At')
-                ->rules('required')
-                ->onlyOnForms(),
+            Date::make('Published At')
+                ->rules('required'),
 
             BelongsTo::make('Author', 'author', ArticleAuthor::class)
                 ->sortable()

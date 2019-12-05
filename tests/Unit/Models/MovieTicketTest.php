@@ -2,24 +2,24 @@
 
 namespace Test\Unit\Models;
 
-use App\Models\Cinema;
+use App\Models\MovieTicket;
 use Tests\TestCase;
 
-class CinemaTest extends TestCase
+class MovieTicketTest extends TestCase
 {
     /** @test */
     public function it_uses_presentable_trait()
     {
-        $cinema = new Cinema;
+        $cinema = new MovieTicket;
 
         $this->assertArrayHasKey(\App\Models\Traits\Presentable::class, class_uses($cinema));
-        $this->assertInstanceOf(\App\Models\Presenters\CinemaPresenter::class, $cinema->present());
+        $this->assertInstanceOf(\App\Models\Presenters\MovieTicketPresenter::class, $cinema->present());
     }
 
     /** @test */
     public function it_has_fillable_properties()
     {
-        $cinema = new Cinema;
+        $cinema = new MovieTicket;
 
         $this->assertEquals($cinema->getFillable(), [
             'user_id',
@@ -32,7 +32,7 @@ class CinemaTest extends TestCase
     /** @test */
     public function it_belongs_to_a_user()
     {
-        $relation = (new Cinema)->user();
+        $relation = (new MovieTicket)->user();
 
         $this->assertInstanceOf(\Illuminate\Database\Eloquent\Relations\BelongsTo::class, $relation);
         $this->assertInstanceOf(\App\Models\User::class, $relation->getRelated());

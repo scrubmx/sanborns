@@ -15,7 +15,7 @@ class Billing extends Dashboard
     public function cards()
     {
         return [
-            (new BillingCard)->width('full'),
+            new BillingCard,
         ];
     }
 

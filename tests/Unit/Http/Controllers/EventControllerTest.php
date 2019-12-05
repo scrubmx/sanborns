@@ -5,7 +5,7 @@ namespace Tests\Unit\Http\Controllers;
 use App\Http\Controllers\EventController;
 use App\Models\Event;
 use App\Models\Subscription;
-use App\Models\Ticket;
+use App\Models\EventTicket;
 use App\Notifications\Admin\UserRedeemedTicket;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -109,7 +109,7 @@ class EventControllerTest extends TestCase
         Carbon::setTestNow('now');
 
         $event = factory(Event::class)->states('published', 'unexpired')->create();
-        $ticket = factory(Ticket::class)->create(['event_id' => $event->id]);
+        $ticket = factory(EventTicket::class)->create(['event_id' => $event->id]);
         $subscription = factory(Subscription::class)->state('active')->create();
 
         $this->actingAs($subscription->user)
@@ -119,7 +119,7 @@ class EventControllerTest extends TestCase
              ->assertSessionHasNoErrors()
              ->assertSessionHas('success', 'El boleto se guardo correctamente en tu cuenta.');
 
-        $this->assertDatabaseHas('tickets', [
+        $this->assertDatabaseHas('event_tickets', [
             'id' => $ticket->id,
             'user_id' => $subscription->user_id,
             'event_id' => $event->id,
@@ -150,7 +150,7 @@ class EventControllerTest extends TestCase
         $event = factory(Event::class)->states('published', 'unexpired')->create();
         $subscription = factory(Subscription::class)->state('suspended')->create();
 
-        factory(Ticket::class)->create(['event_id' => $event->id]);
+        factory(EventTicket::class)->create(['event_id' => $event->id]);
 
         $this->actingAs($subscription->user)
              ->from(route('events.index'))

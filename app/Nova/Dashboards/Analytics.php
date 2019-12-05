@@ -11,6 +11,16 @@ use Laravel\Nova\Dashboard;
 class Analytics extends Dashboard
 {
     /**
+     * Get the displayable name of the dashboard.
+     *
+     * @return string
+     */
+    public static function label()
+    {
+        return 'Analytics';
+    }
+
+    /**
      * Get the cards for the dashboard.
      *
      * @return array

@@ -1,3 +1,9 @@
+.navbar {
+  .dropdown-menu {
+    z-index: 9999;
+  }
+}
+
 .nav-pills {
   .nav-link {
     font-size: $font-size-base * 0.9;

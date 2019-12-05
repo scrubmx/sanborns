@@ -2,7 +2,7 @@
 
 namespace App\Notifications\Admin;
 
-use App\Models\Ticket;
+use App\Models\EventTicket;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -13,17 +13,17 @@ class UserRedeemedTicket extends Notification
     use Queueable;
 
     /**
-     * @var \App\Models\Ticket
+     * @var \App\Models\EventTicket
      */
     private $ticket;
 
     /**
      * Create a new notification instance.
      *
-     * @param  \App\Models\Ticket  $ticket
+     * @param  \App\Models\EventTicket  $ticket
      * @return void
      */
-    public function __construct(Ticket $ticket)
+    public function __construct(EventTicket $ticket)
     {
         $this->ticket = $ticket;
     }
