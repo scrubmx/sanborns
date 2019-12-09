@@ -106,7 +106,7 @@ class Event extends Resource
                 ->rules('image', 'mimes:jpg,jpeg,png', 'nullable')
                 ->hideFromIndex(),
 
-            HasMany::make('Tickets'),
+            HasMany::make('EventTickets'),
         ];
     }
 }

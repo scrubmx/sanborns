@@ -11,12 +11,21 @@ class Billing extends Sanborns
     /**
      * Get the billing filename for the provided date.
      *
-     * @param  \Illuminate\Support\Carbon|string|null
+     * @param  \Illuminate\Support\Carbon|string|null  $date
+     * @param  int|null  $transaction
      * @return string
      */
-    public function filename($date) : string
+    public function filename($date, ?int $transaction = null) : string
     {
-        return sprintf("CGOWS_%d.txt", Date::encode($date));
+        if (is_null($transaction) || $transaction === Charge::TRANSACTION_CODE_SALE) {
+            $prefix = 'CGOWS_';
+        }
+
+        if ($transaction === Charge::TRANSACTION_CODE_CANCEL) {
+            $prefix = 'DEVWS_';
+        }
+
+        return sprintf("%s_%d.txt", $prefix, Date::encode($date));
     }
 
     /**

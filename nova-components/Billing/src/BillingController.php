@@ -77,7 +77,7 @@ class BillingController extends Controller
             ->values();
 
         $encoded = $this->billing->encode($charges, $request->charges_date);
-        $filename = $this->billing->filename($request->charges_date);
+        $filename = $this->billing->filename($request->charges_date, $request->charges_transaction);
 
         return new Download($encoded, $filename);
     }

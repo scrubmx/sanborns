@@ -54,8 +54,8 @@
                         <a class="dropdown-item" href="{{ route('leads.create') }}">Solicita tu tarjeta</a>
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" href="{{ route('logout') }}" data-method="POST">Cerrar sesión</a>
-                        <div class="dropdown-divider"></div>
                         @can('viewDashboard')
+                            <div class="dropdown-divider"></div>
                             <a class="dropdown-item" href="{{ url('admin') }}">Dashboard</a>
                         @endcan
                     </div>

@@ -48,5 +48,5 @@ new window.Vue({
     },
     directives: {
         mask: VueMaskDirective,
-    }
+    },
 }).$mount('#app');
