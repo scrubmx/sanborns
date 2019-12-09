@@ -44,6 +44,7 @@ new window.Vue({
     components: {
         AddToCalendar: require('./components/AddToCalendar').default,
         BtnConfirm: require('./components/BtnConfirm').default,
+        PasswordToggle: require('./components/PasswordToggle').default,
     },
     directives: {
         mask: VueMaskDirective,
