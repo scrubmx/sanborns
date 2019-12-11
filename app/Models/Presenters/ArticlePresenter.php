@@ -18,7 +18,7 @@ class ArticlePresenter extends Presenter
      */
     public function imageIndex() : string
     {
-        return $this->imgix($this->model->image_index, 350, 200);
+        return $this->imgix($this->model->image_index, 500, 300);
     }
 
     /**

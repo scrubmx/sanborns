@@ -2,6 +2,12 @@ html,
 body,
 #app {
   height: 100vh;
+  @include media-breakpoint-up(gt) {
+    font-size: 1.15rem;
+  }
+  @include media-breakpoint-down(xl) {
+    font-size: 1rem;
+  }
 }
 
 .overflow-visible {

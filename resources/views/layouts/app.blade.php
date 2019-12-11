@@ -26,6 +26,10 @@
         <script src="{{ mix('/js/vendor.js') }}"></script>
         <script src="{{ mix('/js/app.js') }}"></script>
 
+        <!-- Scripts to force the view of social media in the single views -->
+        <script async src="//www.instagram.com/embed.js"></script>
+        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
         @include('layouts._alert')
     </body>
 </html>
