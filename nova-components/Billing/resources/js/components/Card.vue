@@ -78,8 +78,9 @@
                                     <span class="text-gray-50 select-none">{{ labelChargesCsv }}</span>
                                     <p class="help-text help-text mt-2">
                                         CSV file containing:
-                                        <code class="d-inline-block bg-40 text-90 rounded px-2">sanborns_id</code> and
-                                        <code class="d-inline-block bg-40 text-90 rounded px-2">amount</code></p>
+                                        <code class="d-inline-block bg-40 text-90 rounded px-1">sanborns_id</code> and
+                                        <code class="d-inline-block bg-40 text-90 rounded px-1">amount</code> columns.
+                                    </p>
                                 </div>
                             </div>
 

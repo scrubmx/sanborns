@@ -18,11 +18,11 @@ class Billing extends Sanborns
     public function filename($date, ?int $transaction = null) : string
     {
         if (is_null($transaction) || $transaction === Charge::TRANSACTION_CODE_SALE) {
-            $prefix = 'CGOWS_';
+            $prefix = 'CGOWS';
         }
 
         if ($transaction === Charge::TRANSACTION_CODE_CANCEL) {
-            $prefix = 'DEVWS_';
+            $prefix = 'DEVWS';
         }
 
         return sprintf("%s_%d.txt", $prefix, Date::encode($date));

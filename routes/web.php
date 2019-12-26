@@ -15,7 +15,7 @@
 $router->get('/', 'HomeController@index')->name('home');
 $router->get('contact', 'ContactController@create')->name('contact.create');
 $router->post('contact', 'ContactController@store')->name('contact.store');
-$router->get('errors/{code}', 'ErrorController@show')->name('errors.show');
+$router->get('errors/{code}', 'ErrorController@show')->name('errors.show')->where('code', '[0-9]+');
 $router->get('pages/faq', 'PageController@faq')->name('pages.faq');
 $router->get('pages/privacy', 'PageController@privacy')->name('pages.privacy');
 $router->get('pages/terms', 'PageController@terms')->name('pages.terms');

@@ -3253,7 +3253,7 @@ var render = function() {
                             "code",
                             {
                               staticClass:
-                                "d-inline-block bg-40 text-90 rounded px-2"
+                                "d-inline-block bg-40 text-90 rounded px-1"
                             },
                             [_vm._v("sanborns_id")]
                           ),
@@ -3262,10 +3262,11 @@ var render = function() {
                             "code",
                             {
                               staticClass:
-                                "d-inline-block bg-40 text-90 rounded px-2"
+                                "d-inline-block bg-40 text-90 rounded px-1"
                             },
                             [_vm._v("amount")]
-                          )
+                          ),
+                          _vm._v(" columns.")
                         ])
                       ])
                     ]),
