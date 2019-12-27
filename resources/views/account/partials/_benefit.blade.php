@@ -23,11 +23,6 @@
                         <path fill="currentColor" d="M9.26 13a2 2 0 0 1 .01-2.01A3 3 0 0 0 9 5H5a3 3 0 0 0 0 6h.08a6.06 6.06 0 0 0 0 2H5A5 5 0 0 1 5 3h4a5 5 0 0 1 .26 10zm1.48-6a2 2 0 0 1-.01 2.01A3 3 0 0 0 11 15h4a3 3 0 0 0 0-6h-.08a6.06 6.06 0 0 0 0-2H15a5 5 0 0 1 0 10h-4a5 5 0 0 1-.26-10z"></path>
                     </svg>
                 </a>
-                <a href="#" class="btn btn-outline-secondary px-2 mr-4" title="Calendario">
-                    <svg class="mt-n1" width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                        <path fill="currentColor" fill-rule="evenodd" d="M1 3.995C1 2.893 1.893 2 2.995 2h14.01C18.107 2 19 2.893 19 3.995v14.01A1.995 1.995 0 0117.005 20H2.995A1.995 1.995 0 011 18.005V3.995zM3 6h14v12H3V6zm2-6h2v2H5V0zm8 0h2v2h-2V0zM5 9h2v2H5V9zm0 4h2v2H5v-2zm4-4h2v2H9V9zm0 4h2v2H9v-2zm4-4h2v2h-2V9zm0 4h2v2h-2v-2z"></path>
-                    </svg>
-                </a>
                 <a href="{{ route('benefits.pdf', $benefit) }}" class="btn btn-outline-secondary px-2 mr-4" target="_blank" rel="noopener noreferrer nofollow" title="Imprimir">
                     <svg class="mt-n1 mr" width="15" height="15" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                         <path fill="currentColor" fill-rule="evenodd" d="M16 16h4V6H0v10h4v-6h12v6zM4 10h12v10H4V10zm2 2h8v6H6v-6zM4 0h12v5H4V0zM2 8h2v2H2V8zm4 0h2v2H6V8z"></path>

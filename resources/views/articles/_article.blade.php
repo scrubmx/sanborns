@@ -6,7 +6,9 @@
                 {{ $article->category->present()->name }}
             </a>
             <div class="card-body">
-                <time class="card-text text-muted" datetime="{{ $article->published_at }}">{{ $article->present()->published_at }}</time>
+                <time class="card-text text-muted" datetime="{{ $article->published_at }}">
+                    {{ $article->present()->published_at }}
+                </time>
                 <h5 class="card-title" title="{{ $article->present()->title }}">{{ $article->present()->title }}</h5>
             </div>
         </a>

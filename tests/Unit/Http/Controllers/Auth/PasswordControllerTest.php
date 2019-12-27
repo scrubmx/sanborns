@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Http\Controllers\Auth;
 
+use App\Http\Controllers\Auth\PasswordController;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -11,9 +12,17 @@ class PasswordControllerTest extends TestCase
     use RefreshDatabase;
 
     /** @test */
+    public function it_uses_auth_middleware_for_index_and_show_routes()
+    {
+        $middleware = (new PasswordController())->getMiddleware();
+
+        $this->assertEquals(['middleware' => 'auth', 'options' => []], $middleware[0] ?? []);
+    }
+
+    /** @test */
     public function create_redirects_guests_to_the_login_page()
     {
-        $this->get('password/create')
+        $this->get(route('password.create'))
              ->assertRedirect('/login');
     }
 
@@ -23,7 +32,7 @@ class PasswordControllerTest extends TestCase
         $user = factory(User::class)->create(['provisional_password' => 'secret', 'password' => null]);
 
         $this->actingAs($user)
-             ->get('password/create')
+             ->get(route('password.create'))
              ->assertSuccessful()
              ->assertViewIs('auth.passwords.create');
     }
@@ -31,7 +40,7 @@ class PasswordControllerTest extends TestCase
     /** @test */
     public function store_redirects_guests_to_the_login_page()
     {
-        $this->post('password', ['password' => 'updated', 'password_confirmation' => 'updated'])
+        $this->post('password', ['password' => 'different', 'password_confirmation' => 'different'])
              ->assertRedirect('/login');
     }
 
@@ -41,9 +50,9 @@ class PasswordControllerTest extends TestCase
         $user = factory(User::class)->create(['provisional_password' => 'secret', 'password' => null]);
 
         $this->actingAs($user)
-             ->from('password/create')
+             ->from(route('password.create'))
              ->post('password', ['password' => null])
-             ->assertRedirect('password/create')
+             ->assertRedirect(route('password.create'))
              ->assertSessionHasErrors([
                  'password' => trans('validation.required', [
                      'attribute' => trans('validation.attributes.password'),
@@ -57,9 +66,9 @@ class PasswordControllerTest extends TestCase
         $user = factory(User::class)->create(['provisional_password' => 'secret', 'password' => null]);
 
         $this->actingAs($user)
-             ->from('password/create')
+             ->from(route('password.create'))
              ->post('password', ['password' => 'four'])
-             ->assertRedirect('password/create')
+             ->assertRedirect(route('password.create'))
              ->assertSessionHasErrors([
                  'password' => trans('validation.min.string', [
                      'attribute' => trans('validation.attributes.password'),
@@ -74,9 +83,9 @@ class PasswordControllerTest extends TestCase
         $user = factory(User::class)->create(['provisional_password' => 'secret', 'password' => null]);
 
         $this->actingAs($user)
-             ->from('password/create')
-             ->post('password', ['password' => 'updated'])
-             ->assertRedirect('password/create')
+             ->from(route('password.create'))
+             ->post('password', ['password' => 'different'])
+             ->assertRedirect(route('password.create'))
              ->assertSessionHasErrors([
                  'password' => trans('validation.confirmed', [
                      'attribute' => trans('validation.attributes.password'),
@@ -90,14 +99,14 @@ class PasswordControllerTest extends TestCase
         $user = factory(User::class)->create(['provisional_password' => 'secret']);
 
         $this->actingAs($user)
-             ->from('password/create')
-             ->post('password', ['password' => 'updated', 'password_confirmation' => 'updated'])
+             ->from(route('password.create'))
+             ->post('password', ['password' => 'different', 'password_confirmation' => 'different'])
              ->assertRedirect()
              ->assertSessionHasNoErrors()
              ->assertSessionHas(['success' => 'Tu contraseña se actualizo correctamente']);
 
         $this->assertNull($user->provisional_password);
-        $this->assertCredentials(['email' => $user->email, 'password' => 'updated']);
+        $this->assertCredentials(['email' => $user->email, 'password' => 'different']);
     }
 
     /** @test */
@@ -107,8 +116,8 @@ class PasswordControllerTest extends TestCase
 
         $this->actingAs($user)
              ->withSession(['url.intended' => $intended = url('/')])
-             ->from('password/create')
-             ->post('password', ['password' => 'updated', 'password_confirmation' => 'updated'])
+             ->from(route('password.create'))
+             ->post('password', ['password' => 'different', 'password_confirmation' => 'different'])
              ->assertRedirect('/');
     }
 }

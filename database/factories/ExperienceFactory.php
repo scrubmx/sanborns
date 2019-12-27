@@ -8,7 +8,7 @@ $factory->define(Experience::class, function (Faker $faker) {
     return [
         'title' => $faker->sentence,
         'content' => $faker->text(),
-        'legal' => $faker->realText(),
+        'legal' => $faker->paragraph,
         'excerpt' => $faker->text(),
         'location' => $faker->city,
         'stock' => 0,

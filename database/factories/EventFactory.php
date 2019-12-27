@@ -17,7 +17,7 @@ $factory->define(Event::class, function (Faker $faker) {
         'title' => $faker->sentence,
         'city' => $faker->city,
         'venue' => $faker->streetAddress,
-        'legal' => $faker->realText(),
+        'legal' => $faker->paragraph,
         'category_id' => factory(EventCategory::class),
         'expires_at' => $faker->dateTimeBetween('-2 months', '+2 months'),
         'published_at' => $faker->dateTimeBetween('-2 months', '+2 months'),

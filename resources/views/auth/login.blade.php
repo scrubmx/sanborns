@@ -37,7 +37,7 @@
                                 <button type="submit" id="login__submit" class="btn btn-block btn-primary">Ingresar</button>
                             </form>
                             <div class="text-center my-3">
-                                <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
+                                <a href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a>
                                 <p class="small text-muted">
                                     Si tienes problemas para acceder con tu cuenta ponerte en contacto con nosotros.
                                     <a href="mailto:contacto@circuloplussanborns.com" tabindex="-1">contacto@circuloplussanborns.com</a>

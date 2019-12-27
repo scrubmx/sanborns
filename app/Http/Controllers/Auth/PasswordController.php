@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\RedirectsUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -16,7 +17,7 @@ class PasswordController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/';
+    protected $redirectTo = RouteServiceProvider::HOME;
 
     /**
      * SetPasswordController constructor.
@@ -47,7 +48,7 @@ class PasswordController extends Controller
      */
     public function store(Request $request)
     {
-        $input = $this->validate($request, ['password' => 'required|confirmed|string|min:8']);
+        $input = $this->validate($request, ['password' => 'required|string|min:8|confirmed']);
 
         $request->user()->update([
             'password' => Hash::make($input['password']),

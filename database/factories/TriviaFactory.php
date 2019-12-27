@@ -11,7 +11,7 @@ $factory->define(Trivia::class, function (Faker $faker) {
         'title' => $faker->sentence,
         'subtitle' => $faker->sentence,
         'content' => $faker->text(),
-        'legal' => $faker->realText(),
+        'legal' => $faker->paragraph,
         'expires_at' => $faker->dateTimeBetween('-2 months', '+2 months'),
         'published_at' => $faker->dateTimeBetween('-2 months', '+2 months'),
     ];
