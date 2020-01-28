@@ -62,13 +62,12 @@
                     <div class="col-sm-7 col-md-8 ">
                         <div class="card-body text-white d-flex flex-column align-items-start justify-content-center ml-3">
                             <h5 class="card-title">¿Quieres saber más del crédito Sanborns?</h5>
+                            <p class="m-0">Gana beneficios únicos, sin cargos por apertura ni anualidades y con la posibilidad de solicitar tarjetas adicionales.</p>
                             <dl class="card-text">
-                                <dt>Sin cargos</dt>
-                                <dd>Sin cargos por apertura, anualidad y tarjetas adicionales</dd>
-                                <dt class="font-weight-bold mb-1">20% de descuento <sup>*</sup></dt>
-                                <dd>Sanborns en Puntos Premier</dd>
+                                <dt class="mt-2">20% de descuento en tu primera compra.</dt>
+                                <dt class="mt-2">Hasta 10% de descuento adicional en tiendas Sanborns a la cuenta revolvente.</dt>
                             </dl>
-                            <a href="{{ route('leads.create') }}" class="btn btn-light">Saber más</a>
+                            <a href="{{ route('leads.create') }}" class="btn btn-light mt-2">Saber más</a>
                         </div>
                     </div>
                 </div>
