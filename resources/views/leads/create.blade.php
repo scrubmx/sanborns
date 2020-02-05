@@ -14,9 +14,9 @@
         </div><!-- .col -->
 
         <div class="col-12">
-            <div class="row align-items-center">
+            <div class="row align-items-start">
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/reward.svg') }}" width="50" alt="Icono beneficio">
                         </div>
@@ -28,7 +28,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/secure.svg') }}" width="50" alt="Icono beneficio">
                         </div>
@@ -39,7 +39,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/restore.svg') }}" width="50" alt="Icono beneficio">
                         </div>
@@ -50,7 +50,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/card.svg') }}" width="50" alt="Icono beneficio">
                         </div>
@@ -61,7 +61,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/shop.svg') }}" width="50" alt="Icono beneficio">
                         </div>
@@ -73,7 +73,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/transfer.svg') }}" width="50" alt="Icono beneficio">
                         </div>
@@ -83,7 +83,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/plan.svg') }}" width="50" alt="Icono beneficio">
                         </div>
@@ -94,7 +94,7 @@
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mt-3">
-                    <div class="d-flex align-items-center rounded p-3">
+                    <div class="d-flex align-items-start rounded p-3">
                         <div class="bg-white rounded-circle flex-shrink-0 p-3">
                             <img src="{{ asset('images/icons/discount.svg') }}" width="50" alt="Icono beneficio">
                         </div>
