@@ -16,3 +16,8 @@ body,
   background: $gray-400;
   text-shadow: none;
 }
+
+.link-disabled {
+  opacity: .3;
+  pointer-events: none;
+}

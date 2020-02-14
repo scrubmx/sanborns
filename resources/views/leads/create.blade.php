@@ -79,6 +79,7 @@
                         </div>
                         <div class="pl-3">
                             <h6 class="mb-2">Transfiere tus puntos</h6>
+                            <p class="text-secondary m-0">Tus puntos Sanborns pueden ser puntos premiere.</p>
                         </div>
                     </div>
                 </div>
