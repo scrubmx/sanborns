@@ -11,7 +11,7 @@
                 <div class="card-header border-bottom px-5 py-3 text-uppercase">
                     Mi Cuenta
                 </div>
-                <div class="card-body p-5">
+                <div class="card-body p-4 p-sm-5">
                     <div class="row">
                         <div class="col-lg-4">
                             <h5 class="text-uppercase small mb-3">Información personal</h5>

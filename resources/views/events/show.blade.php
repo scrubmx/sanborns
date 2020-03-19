@@ -48,12 +48,12 @@
                 </ul>
                 <div class="tab-content">
                     <div class="tab-pane fade show active" id="content" role="tabpanel" aria-labelledby="content-tab">
-                        <div class="p-4">
+                        <div class="p-3 p-md-4">
                             <p>{!! $event->present()->content !!}</p>
                         </div>
                     </div>
                     <div class="tab-pane fade" id="legal" role="tabpanel" aria-labelledby="legal-tab">
-                        <div class="p-4">
+                        <div class="p-3 p-md-4">
                             <p>{!! $event->present()->legal !!}</p>
                         </div>
                     </div>

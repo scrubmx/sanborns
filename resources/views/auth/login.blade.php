@@ -2,15 +2,15 @@
 
 @section('content')
 <div class="container pt-5">
-    <div class="row">
-        <div class="col-lg-10 offset-lg-1">
+    <div class="row justify-content-lg-center">
+        <div class="col-lg-10">
             <div class="card bg-white shadow mb-3">
                 <div class="row no-gutters">
                     <div class="col-sm-5 d-none d-sm-block">
                         <img class="card-img-left" src="/images/login.png" alt="Sanborns Ingresar">
                     </div>
                     <div class="col-sm-7">
-                        <div class="card-body px-5 py-3">
+                        <div class="card-body px-3 px-md-5 py-3">
                             <h5 class="card-title text-primary font-weight-bold">Ingresar</h5>
                             <form action="{{ route('login') }}" method="POST" role="form">
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}">

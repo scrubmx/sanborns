@@ -9,7 +9,7 @@
         <div class="col-lg-9">
             <div class="card bg-white shadow-sm">
                 <div class="card-header border-bottom px-5 py-3 text-uppercase">Boletos</div>
-                <div class="card-body p-5">
+                <div class="card-body p-4 p-sm-5">
                     @each('account.partials._ticket', $user->tickets, 'ticket', 'account.partials._empty')
                 </div><!-- .card-body -->
             </div><!-- .card -->

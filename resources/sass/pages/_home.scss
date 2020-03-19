@@ -1,14 +1,14 @@
 .home {
   display: grid;
   grid-gap: 25px;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto;
-  grid-template-areas: "featured featured-aside" "banner info";
-
-  @include media-breakpoint-down(md) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr 1fr;
-    grid-template-areas: "featured" "featured-aside" "banner" "info";
+  @include media-breakpoint-up(lg) {
+    grid-template: "featured featured-aside" auto "banner info" auto / 1fr 1fr;
+  }
+  @include media-breakpoint-between(sm, md) {
+    grid-template: "featured" auto "featured-aside" auto "banner" 1fr "info" 1fr / 1fr;
+  }
+  @include media-breakpoint-down(xs) {
+    grid-template: "featured" auto "featured-aside" auto "banner" 470px "info" 300px / 1fr;
   }
 }
 
@@ -19,10 +19,15 @@
 
 .home-featured-aside {
   display: grid;
-  grid-gap: 25px;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
   grid-area: featured-aside;
+  grid-gap: 25px;
+  
+  @include media-breakpoint-up(md) {
+    grid-template: minmax(210px, auto) minmax(210px, auto) / 1fr 1fr
+  }
+  @include media-breakpoint-down(sm) {
+    grid-template: 1fr / 1fr;
+  }
 
   > div {
     @include scale-animation-variant;
@@ -32,19 +37,6 @@
       @include scale-animation-variant(0.3s);
     }
   }
-
-  @include media-breakpoint-only(lg) {
-    .card-text {
-      display: none;
-    }
-  }
-
-  /*
-  @include media-breakpoint-down(sm) {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr 1fr 1fr;
-  }
-  */
 }
 
 .home-banner {
@@ -56,7 +48,14 @@
     background-color: $primary;
     background-image: url("/images/home/bg-banner.svg");
   }
+
+  @include media-breakpoint-down(xs) {
+    img {
+      width: 230px;
+    }
+  }
 }
+
 .home-info {
   grid-area: info;
   @include scale-animation-variant;

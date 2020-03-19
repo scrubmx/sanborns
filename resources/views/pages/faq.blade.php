@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="container mt-5">
-    <div class="row">
-        <div class="col-md-10 offset-md-1">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
             <h3 class="mb-4">Preguntas frecuentes</h3>
 
             <h5 class="text-primary">¿Cómo cancelo mi cuenta?</h5>
@@ -15,7 +15,7 @@
             <h5 class="text-primary">¿Qué hago si olvidé mi contraseña?</h5>
             <p>Para cambiar tu contraseña sigue los siguientes pasos:</p>
             <ol class="ml-3">
-                <li>Visita la página de <a href="{{ route('login') }}">www.circuloplussanborns.com/ingresar</a></li>
+                <li>Visita la página de <a href="{{ route('login') }}" class="text-break">www.circuloplussanborns.com/ingresar</a></li>
                 <li>Haz clic en "¿Olvidaste tu contraseña?"</li>
                 <li>Ingresa tu correo electrónico y presiona "Restablecer"</li>
                 <li>Te llegará un correo electrónico a la dirección de que registraste con un link que te permitirá restablecer tu contraseña</li>
@@ -26,7 +26,7 @@
             <h5 class="text-primary">¿Cómo puedo modificar mis datos?</h5>
             <p>Para modificar tu información sigue los siguientes pasos:</p>
             <ol class="ml-3">
-                <li>Visita la página de <a href="{{ route('home') }}">www.circuloplussanborns.com</a></li>
+                <li>Visita la página de <a href="{{ route('home') }}" class="text-break">www.circuloplussanborns.com</a></li>
                 <li>Haz clic en "Iniciar sesión"</li>
                 <li>Haz clic en "Ingresar"</li>
                 <li>Haz clic en "Ir a mi cuenta"</li>

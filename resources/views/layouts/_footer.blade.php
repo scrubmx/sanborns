@@ -7,15 +7,15 @@
                 </a>
 
                 <div class="mx-4">
-                    <p class="small mb-0">
+                    <p class="small mb-0 text-center text-md-left">
                         Centro de atención a clientes <strong>Círculo Plus Sanborns</strong>: <a href="tel:5555406843">(55) 5540-6843</a>.<br>
                         De lunes a viernes de 9:00 a 21:00 horas, sábado y domingo de 9:00 a 20:00 horas.
                     </p>
-                    <nav class="nav small mt-3 mt-lg-0">
-                        <a href="{{ route('pages.terms') }}" class="mr-3">Términos y condiciones</a>
-                        <a href="{{ route('pages.privacy') }}" class="mr-3">Avisos de privacidad</a>
-                        <a href="{{ route('pages.faq') }}" class="mr-3">Preguntas frecuentes</a>
-                        <a href="{{ route('contact.create') }}" class="mr-3">Contacto</a>
+                    <nav class="nav small mt-3 mt-lg-0 flex-md-row flex-column align-items-md-start align-items-center">
+                        <a href="{{ route('pages.terms') }}" class="mr-md-3">Términos y condiciones</a>
+                        <a href="{{ route('pages.privacy') }}" class="mr-md-3">Avisos de privacidad</a>
+                        <a href="{{ route('pages.faq') }}" class="mr-md-3">Preguntas frecuentes</a>
+                        <a href="{{ route('contact.create') }}" class="mr-md-3">Contacto</a>
                     </nav>
                 </div>
 

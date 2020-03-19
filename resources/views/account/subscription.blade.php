@@ -11,7 +11,7 @@
                 <div class="card-header border-bottom px-5 py-3 text-uppercase">
                     Suscripción
                 </div>
-                <div class="card-body p-5">
+                <div class="card-body p-4 p-sm-5">
 
                     @if($subscription)
                         <div class="row">
