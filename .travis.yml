@@ -1,6 +1,6 @@
 language: php
 
-dist: xenial
+dist: bionic
 sudo: required
 
 addons:
@@ -13,7 +13,10 @@ node_js:
 matrix:
   fast_finish: true
   include:
+    - php: '7.3'
     - php: '7.4'
+  allow_failures:
+    - php: '7.3'
 
 cache:
   directories:
@@ -23,6 +26,7 @@ cache:
 before_install:
   - mysql -u root -e 'CREATE DATABASE dusk;'
   - phpenv config-rm xdebug.ini
+  - composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_PASSWORD}
   - composer self-update
   - cp .env.travis .env
 
@@ -45,15 +49,10 @@ script:
 notifications:
   email:
     recipients:
-      - jgonzalez@datacreativa.rocks
-      - rosenblum@datacreativa.rocks
-      - pgonzalez@datacreativa.rocks
-      - chernandez@datacreativa.rocks
-      - mruiz@datacreativa.rocks
-      - armandocalderon@thehiveteam.com
-      - alejandrosuarez@thehiveteam.com
-      - rodrigocampos@thehiveteam.com
-      - jzarate@mediakey.com.mx
+    - rosenblum@datacreativa.rocks
+    - pgonzalez@datacreativa.rocks
+    - alejandrosuarez@thehiveteam.com
+    - juliomartinez@thehiveteam.com
 
 deploy:
   provider: script
