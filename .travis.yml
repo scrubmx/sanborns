@@ -4,7 +4,7 @@ dist: bionic
 sudo: required
 
 addons:
-  mariadb: '10.4'
+  mariadb: '10.2'
   chrome: 'stable'
 
 node_js:
@@ -13,10 +13,7 @@ node_js:
 matrix:
   fast_finish: true
   include:
-    - php: '7.3'
     - php: '7.4'
-  allow_failures:
-    - php: '7.3'
 
 cache:
   directories:
